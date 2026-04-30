@@ -1,0 +1,90 @@
+import { Link, NavLink } from "react-router-dom";
+import { Phone, Menu, X } from "lucide-react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { SITE, SERVICES } from "@/lib/site";
+import logo from "@/assets/logo.png";
+
+const nav = [
+  { to: "/", label: "Home" },
+  { to: "/services", label: "Services" },
+  { to: "/areas", label: "Service Areas" },
+  { to: "/about", label: "About" },
+  { to: "/contact", label: "Contact" },
+];
+
+export const Header = () => {
+  const [open, setOpen] = useState(false);
+  return (
+    <header className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-border">
+      <div className="bg-primary text-primary-foreground text-xs">
+        <div className="container-prose flex justify-between items-center h-8">
+          <span className="hidden sm:inline">{SITE.hours} · Licensed & insured</span>
+          <a href={`mailto:${SITE.email}`} className="hover:text-accent transition-colors">{SITE.email}</a>
+        </div>
+      </div>
+      <div className="container-prose flex items-center justify-between h-20">
+        <Link to="/" className="flex items-center gap-2" aria-label={SITE.name}>
+          <img src={logo} alt={`${SITE.name} logo`} className="h-10 w-auto" width={200} height={100} />
+        </Link>
+        <nav className="hidden lg:flex items-center gap-8" aria-label="Primary">
+          {nav.map((n) => (
+            <NavLink
+              key={n.to}
+              to={n.to}
+              end={n.to === "/"}
+              className={({ isActive }) =>
+                `text-sm font-medium transition-colors hover:text-accent ${isActive ? "text-accent" : "text-foreground"}`
+              }
+            >
+              {n.label}
+            </NavLink>
+          ))}
+        </nav>
+        <div className="flex items-center gap-3">
+          <Button asChild variant="default" className="hidden md:inline-flex bg-accent hover:bg-accent/90 shadow-[var(--shadow-cta)]">
+            <a href={`tel:${SITE.phone.replace(/\s/g, "")}`}>
+              <Phone className="mr-2 h-4 w-4" /> {SITE.phoneDisplay}
+            </a>
+          </Button>
+          <button
+            className="lg:hidden p-2 text-primary"
+            onClick={() => setOpen(!open)}
+            aria-label="Toggle menu"
+          >
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
+      </div>
+      {open && (
+        <div className="lg:hidden border-t border-border bg-background">
+          <nav className="container-prose py-4 flex flex-col gap-1" aria-label="Mobile">
+            {nav.map((n) => (
+              <NavLink
+                key={n.to}
+                to={n.to}
+                end={n.to === "/"}
+                onClick={() => setOpen(false)}
+                className={({ isActive }) =>
+                  `py-2 px-2 rounded-md text-sm font-medium ${isActive ? "bg-secondary text-accent" : "text-foreground hover:bg-secondary"}`
+                }
+              >
+                {n.label}
+              </NavLink>
+            ))}
+            <div className="border-t border-border my-2" />
+            <p className="px-2 text-xs uppercase tracking-wider text-muted-foreground">Services</p>
+            {SERVICES.map((s) => (
+              <Link key={s.slug} to={`/services/${s.slug}`} onClick={() => setOpen(false)} className="py-2 px-2 text-sm text-muted-foreground hover:text-accent">
+                {s.title}
+              </Link>
+            ))}
+            <Button asChild className="mt-3 bg-accent hover:bg-accent/90">
+              <a href={`tel:${SITE.phone.replace(/\s/g, "")}`}><Phone className="mr-2 h-4 w-4" />{SITE.phoneDisplay}</a>
+            </Button>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+};
