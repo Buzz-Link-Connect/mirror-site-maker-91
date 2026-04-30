@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://joplumbing.com.au/</loc><priority>1.0</priority></url>
+  <url><loc>https://joplumbing.com.au/about</loc><priority>0.7</priority></url>
+  <url><loc>https://joplumbing.com.au/services</loc><priority>0.9</priority></url>
+  <url><loc>https://joplumbing.com.au/services/blocked-drains</loc><priority>0.8</priority></url>
+  <url><loc>https://joplumbing.com.au/services/hot-water</loc><priority>0.8</priority></url>
+  <url><loc>https://joplumbing.com.au/services/leak-detection</loc><priority>0.8</priority></url>
+  <url><loc>https://joplumbing.com.au/services/taps-toilets</loc><priority>0.8</priority></url>
+  <url><loc>https://joplumbing.com.au/services/gas-fitting</loc><priority>0.8</priority></url>
+  <url><loc>https://joplumbing.com.au/services/emergency</loc><priority>0.9</priority></url>
+  <url><loc>https://joplumbing.com.au/services/commercial</loc><priority>0.7</priority></url>
+  <url><loc>https://joplumbing.com.au/areas</loc><priority>0.7</priority></url>
+  <url><loc>https://joplumbing.com.au/contact</loc><priority>0.9</priority></url>
+</urlset>
