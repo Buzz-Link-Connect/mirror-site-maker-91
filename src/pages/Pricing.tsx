@@ -99,8 +99,8 @@ const FAQS = [
     a: "The call-out covers our travel, time on site and the written quote — that work has real value, so it isn't refunded. But if you DO go ahead with the repair, the full call-out fee is credited toward the job. Most customers do.",
   },
   {
-    q: "Why are your hot water replacements $1,800–$3,800?",
-    a: "Honest answer: it depends on the unit. A standard 50L electric is at the bottom end. A 6-star gas continuous-flow is in the middle. A heat pump (which can pay itself back in 3–4 years on power bills) is at the top. We'll show you 2–3 options at different price points before you decide.",
+    q: "Why are your hot water replacements $1,900–$4,800?",
+    a: "Honest answer: it depends on the unit. A standard electric storage is at the bottom end (~$1,900). A 6-star gas continuous-flow sits mid-range (~$2,400–$3,800). A heat pump is at the top (~$4,400–$6,300) but can pay itself back in 3–4 years on power bills and is eligible for VEU rebates. These ranges match the verified Victorian market average — we'll show you 2–3 options at different price points before you decide.",
   },
   {
     q: "Do you charge more on weekends?",
