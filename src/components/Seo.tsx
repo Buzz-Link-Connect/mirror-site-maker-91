@@ -5,6 +5,11 @@ interface SeoProps {
   description: string;
   path?: string;
   jsonLd?: Record<string, unknown>;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+  canonical?: string;
+  keywords?: string[];
 }
 
 function setMeta(name: string, content: string, attr: "name" | "property" = "name") {
@@ -27,14 +32,34 @@ function setLink(rel: string, href: string) {
   el.setAttribute("href", href);
 }
 
-export const Seo = ({ title, description, path, jsonLd }: SeoProps) => {
+export const Seo = ({
+  title,
+  description,
+  path,
+  jsonLd,
+  ogTitle,
+  ogDescription,
+  ogImage,
+  canonical,
+  keywords,
+}: SeoProps) => {
   useEffect(() => {
     document.title = title;
     setMeta("description", description);
-    setMeta("og:title", title, "property");
-    setMeta("og:description", description, "property");
-    const url = `https://joplumbing.com.au${path ?? window.location.pathname}`;
+    if (keywords && keywords.length) setMeta("keywords", keywords.join(", "));
+
+    const url = canonical || `https://joplumbing.com.au${path ?? window.location.pathname}`;
+    setMeta("og:title", ogTitle || title, "property");
+    setMeta("og:description", ogDescription || description, "property");
     setMeta("og:url", url, "property");
+    setMeta("og:type", "article", "property");
+    if (ogImage) setMeta("og:image", ogImage, "property");
+
+    setMeta("twitter:card", ogImage ? "summary_large_image" : "summary");
+    setMeta("twitter:title", ogTitle || title);
+    setMeta("twitter:description", ogDescription || description);
+    if (ogImage) setMeta("twitter:image", ogImage);
+
     setLink("canonical", url);
 
     let script = document.getElementById("page-jsonld") as HTMLScriptElement | null;
@@ -49,6 +74,6 @@ export const Seo = ({ title, description, path, jsonLd }: SeoProps) => {
     } else if (script) {
       script.remove();
     }
-  }, [title, description, path, jsonLd]);
+  }, [title, description, path, jsonLd, ogTitle, ogDescription, ogImage, canonical, keywords]);
   return null;
 };
