@@ -286,6 +286,30 @@ const Pricing = () => (
       </div>
     </section>
 
+    {/* WHAT CHANGES AN ESTIMATE — deep-dive FAQ on the four cost drivers + how on-site quotes are confirmed */}
+    <section className="section bg-secondary/40">
+      <div className="container-prose max-w-3xl">
+        <div className="text-center mb-10">
+          <p className="eyebrow">From estimate to fixed quote</p>
+          <h2 className="mb-3">What changes an estimate — and how we lock the price on site</h2>
+          <p className="text-muted-foreground">
+            The figures above are <strong>Victorian market estimates</strong>. Here's exactly what
+            moves the number up or down once we're on site, and the 4-step process we use to confirm
+            your fixed price <em>before</em> any work starts.
+          </p>
+        </div>
+        <Faq items={ESTIMATE_FAQS} />
+        <div className="mt-8 p-5 bg-card border border-border rounded-xl flex items-start gap-3">
+          <ShieldCheck className="h-5 w-5 text-success flex-shrink-0 mt-0.5" />
+          <p className="text-sm text-muted-foreground">
+            <strong className="text-primary">Our promise:</strong> the number on your written quote is the maximum.
+            If the job runs smaller, the invoice runs smaller. If we find something behind the wall, we stop and
+            re-quote in writing — you decide before any extra work or extra cost happens.
+          </p>
+        </div>
+      </div>
+    </section>
+
     {/* RED FLAGS — the part competitors won't write */}
     <section className="bg-secondary section">
       <div className="container-prose">
