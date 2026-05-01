@@ -1,15 +1,15 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Droplets, Flame, Wrench, AlertTriangle, Search, Toilet, ArrowRight } from "lucide-react";
+import { Droplets, Flame, Wrench, AlertTriangle, Search, Toilet, Camera, Pipette, ArrowRight } from "lucide-react";
 
 const PROBLEMS = [
-  { icon: AlertTriangle, label: "Burst or leaking pipe", to: "/services/emergency", urgent: true },
+  { icon: AlertTriangle, label: "Burst or leaking pipe", to: "/services/burst-pipes", urgent: true },
   { icon: Droplets, label: "Blocked drain or toilet", to: "/services/blocked-drains" },
-  { icon: Flame, label: "No hot water", to: "/services/hot-water" },
+  { icon: Camera, label: "Need a CCTV inspection", to: "/services/cctv-drain-inspections" },
+  { icon: Pipette, label: "Cracked / collapsed drain", to: "/services/drain-relining" },
   { icon: Search, label: "Hidden water leak", to: "/services/leak-detection" },
-  { icon: Toilet, label: "Toilet running or broken", to: "/services/toilet-repairs" },
-  { icon: Flame, label: "Gas leak or appliance", to: "/services/gas-fitting" },
-  { icon: Wrench, label: "Tap or fixture issue", to: "/services/toilet-repairs" },
+  { icon: Flame, label: "Gas leak or appliance", to: "/services/gas-repairs" },
+  { icon: Toilet, label: "Leaking tap or toilet", to: "/services/leaking-taps-toilets" },
   { icon: Wrench, label: "Something else", to: "/contact" },
 ];
 

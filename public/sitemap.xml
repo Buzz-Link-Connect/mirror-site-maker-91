@@ -3,14 +3,14 @@
   <url><loc>https://joplumbing.com.au/</loc><priority>1.0</priority></url>
   <url><loc>https://joplumbing.com.au/about</loc><priority>0.7</priority></url>
   <url><loc>https://joplumbing.com.au/services</loc><priority>0.9</priority></url>
-  <url><loc>https://joplumbing.com.au/services/blocked-drains</loc><priority>0.8</priority></url>
-  <url><loc>https://joplumbing.com.au/services/hot-water</loc><priority>0.8</priority></url>
+  <url><loc>https://joplumbing.com.au/services/blocked-drains</loc><priority>0.9</priority></url>
+  <url><loc>https://joplumbing.com.au/services/cctv-drain-inspections</loc><priority>0.9</priority></url>
+  <url><loc>https://joplumbing.com.au/services/drain-relining</loc><priority>0.9</priority></url>
+  <url><loc>https://joplumbing.com.au/services/burst-pipes</loc><priority>0.9</priority></url>
   <url><loc>https://joplumbing.com.au/services/leak-detection</loc><priority>0.8</priority></url>
-  <url><loc>https://joplumbing.com.au/services/gas-fitting</loc><priority>0.8</priority></url>
-  <url><loc>https://joplumbing.com.au/services/emergency</loc><priority>0.9</priority></url>
-  <url><loc>https://joplumbing.com.au/services/toilet-repairs</loc><priority>0.8</priority></url>
-  <url><loc>https://joplumbing.com.au/services/cctv-drain-inspections</loc><priority>0.8</priority></url>
-  <url><loc>https://joplumbing.com.au/services/dishwasher-installation</loc><priority>0.8</priority></url>
+  <url><loc>https://joplumbing.com.au/services/gas-repairs</loc><priority>0.8</priority></url>
+  <url><loc>https://joplumbing.com.au/services/gas-installations</loc><priority>0.8</priority></url>
+  <url><loc>https://joplumbing.com.au/services/leaking-taps-toilets</loc><priority>0.8</priority></url>
   <url><loc>https://joplumbing.com.au/areas</loc><priority>0.7</priority></url>
   <url><loc>https://joplumbing.com.au/areas/dandenong</loc><priority>0.7</priority></url>
   <url><loc>https://joplumbing.com.au/areas/berwick</loc><priority>0.7</priority></url>
