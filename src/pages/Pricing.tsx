@@ -1,71 +1,132 @@
 import { Link } from "react-router-dom";
-import { Check, Phone } from "lucide-react";
+import { Check, Phone, AlertTriangle, ShieldCheck, HelpCircle, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Seo } from "@/components/Seo";
 import { CtaBand } from "@/components/CtaBand";
+import { Faq } from "@/components/Faq";
 import { SITE } from "@/lib/site";
+
+// "They Ask, You Answer" — Sheridan's Big 5: Cost is #1.
+// We answer it directly, transparently, and with the reasons WHY prices vary.
 
 const TIERS = [
   {
     name: "Standard call-out",
-    price: "From $99",
-    blurb: "Mon–Fri business hours. Includes diagnosis, written quote and fix-on-the-spot where possible.",
-    items: ["Licensed plumber on site", "Upfront fixed quote before work starts", "Workmanship guaranteed", "No surprise fees"],
+    price: "$99",
+    when: "Mon–Fri, 7am–5pm",
+    blurb: "Diagnosis, written quote, and fix-on-the-spot where possible. Call-out is credited toward the job if you go ahead.",
+    items: ["Licensed plumber on site", "Upfront fixed quote before work starts", "Workmanship guarantee", "No surprise fees"],
   },
   {
     name: "After-hours / Weekend",
-    price: "From $149",
-    blurb: "Evenings, weekends and public holidays. Same fair pricing, just outside standard hours.",
+    price: "$149",
+    when: "Evenings, weekends & public holidays",
+    blurb: "Same fair pricing — just outside standard business hours. No 'weekend tax', no inflated rates.",
     items: ["Available evenings & weekends", "Fast response across south-east Melbourne", "Fixed-price quote on arrival", "All major repairs covered"],
     featured: true,
   },
   {
     name: "Emergency 24/7",
-    price: "From $199",
-    blurb: "Burst pipes, gas leaks, no hot water, flooding — we respond around the clock.",
-    items: ["Available 24/7/365", "Priority dispatch", "On-the-spot temporary fixes if needed", "No inflated 'emergency' surcharges"],
+    price: "$199",
+    when: "Burst pipes, gas leaks, flooding",
+    blurb: "Around-the-clock response for genuine emergencies. We won't gouge you because it's 2am.",
+    items: ["Available 24/7/365", "Priority dispatch", "Temporary fixes on the spot if needed", "No inflated 'emergency' surcharges"],
   },
 ];
 
 const COMMON = [
-  { job: "Tap washer replacement", price: "$120 – $180" },
-  { job: "Toilet cistern repair", price: "$180 – $320" },
-  { job: "Blocked drain (basic)", price: "$220 – $440" },
-  { job: "Drain jetting + CCTV", price: "$440 – $880" },
-  { job: "Hot water service repair", price: "$180 – $550" },
-  { job: "Hot water unit replacement", price: "$1,800 – $3,800" },
-  { job: "Gas appliance connection", price: "$220 – $480" },
-  { job: "Dishwasher install", price: "$220 – $380" },
-  { job: "Leak detection (non-invasive)", price: "$330 – $660" },
-  { job: "Toilet suite replacement", price: "$650 – $1,200" },
+  { job: "Tap washer replacement", price: "$120 – $180", note: "Single tap, accessible" },
+  { job: "Toilet cistern repair", price: "$180 – $320", note: "Inlet/outlet valve, flush mech" },
+  { job: "Blocked drain (basic)", price: "$220 – $440", note: "Single fixture, plunger or hand-snake" },
+  { job: "Drain jetting + CCTV", price: "$440 – $880", note: "Mainline blockage, full inspection" },
+  { job: "Hot water service repair", price: "$180 – $550", note: "Element, thermostat, valve" },
+  { job: "Hot water unit replacement", price: "$1,800 – $3,800", note: "Like-for-like; gas/electric/heat pump varies" },
+  { job: "Gas appliance connection", price: "$220 – $480", note: "Cooktop, heater — certificate included" },
+  { job: "Dishwasher install", price: "$220 – $380", note: "Standard kitchen, isolation tap fitted" },
+  { job: "Leak detection (non-invasive)", price: "$330 – $660", note: "Thermal & acoustic, no wall damage" },
+  { job: "Toilet suite replacement", price: "$650 – $1,200", note: "Like-for-like, supply + install" },
+];
+
+const PRICE_DRIVERS = [
+  { t: "Access", d: "A tap under a vanity is quick. The same tap behind a tiled wall isn't. We always show you what we see before quoting." },
+  { t: "Parts quality", d: "We fit parts with proper warranties (Caroma, Rheem, Reece). Cheap eBay parts fail in 12 months — we won't fit them." },
+  { t: "Compliance", d: "Some work legally requires a certificate (gas, hot water, backflow). That paperwork costs us time, and protects your insurance." },
+  { t: "What's behind the wall", d: "Old copper, lead joints, or non-standard pipework adds time. We'll show you photos and explain before any extra work." },
+];
+
+const RED_FLAGS = [
+  "A 'free quote' over the phone without seeing the job",
+  "A price that's 40%+ below everyone else (someone's cutting corners)",
+  "No written quote before work starts",
+  "No license number on the invoice or van",
+  "Cash-only with no GST receipt",
+  "Pressure to decide on the spot for a 'today only' discount",
+];
+
+const FAQS = [
+  {
+    q: "Why won't you give me an exact price over the phone?",
+    a: "Because we'd be guessing — and a guess that's too low means we either lose money or hit you with extras later. Both are bad for you. We give you a tight range over the phone, then a fixed written price the moment we've seen the job. Diagnosis is part of the call-out fee, and the call-out is credited if you go ahead.",
+  },
+  {
+    q: "Is your call-out fee refunded if I don't go ahead?",
+    a: "The call-out covers our travel, time on site and the written quote — that work has real value, so it isn't refunded. But if you DO go ahead with the repair, the full call-out fee is credited toward the job. Most customers do.",
+  },
+  {
+    q: "Why are your hot water replacements $1,800–$3,800?",
+    a: "Honest answer: it depends on the unit. A standard 50L electric is at the bottom end. A 6-star gas continuous-flow is in the middle. A heat pump (which can pay itself back in 3–4 years on power bills) is at the top. We'll show you 2–3 options at different price points before you decide.",
+  },
+  {
+    q: "Do you charge more on weekends?",
+    a: "Yes — but only the call-out portion ($149 vs $99). The hourly rate and parts cost the same. Some plumbers double their hourly on weekends. We don't.",
+  },
+  {
+    q: "Can I get it cheaper from someone else?",
+    a: "Almost certainly yes. There are plumbers in Melbourne $50–$150 cheaper on most jobs. What you're paying us extra for: licensed tradespeople (not subcontracted backpackers), proper parts with warranties, written guarantees, and the fact that we'll come back and fix it for free if something goes wrong in the warranty period. If the price difference matters more than that, we totally understand — get three quotes.",
+  },
+  {
+    q: "Do you offer payment plans?",
+    a: "Yes — for jobs over $1,500 we can split into 2–4 payments interest-free, or connect you with Zip / Afterpay for longer terms. Just ask before we start.",
+  },
 ];
 
 const Pricing = () => (
   <>
     <Seo
-      title="Plumbing Pricing Guide Melbourne | Upfront Fixed Quotes | JO Plumbing"
-      description="Transparent, upfront plumbing prices across Melbourne. See indicative call-out fees and common job prices — no surprises, fixed quotes before work starts."
+      title="Plumbing Pricing Melbourne | Real Prices, No Surprises | JO Plumbing"
+      description="Honest plumbing prices for Melbourne. See real call-out fees, common job ranges, why prices vary, and red flags to avoid. Fixed written quotes before any work starts."
       path="/pricing"
     />
 
+    {/* HERO — direct answer */}
     <section className="bg-[image:var(--gradient-hero)] text-primary-foreground">
       <div className="container-prose py-20 md:py-28">
-        <p className="eyebrow text-accent">Pricing</p>
-        <h1 className="text-primary-foreground max-w-3xl mb-4">Honest, upfront plumbing pricing</h1>
-        <p className="text-lg text-primary-foreground/85 max-w-2xl">
-          You get a fixed-price quote before any work starts — never a nasty surprise on the invoice. Here's what most jobs in Melbourne look like.
+        <p className="eyebrow text-accent">Pricing — the honest version</p>
+        <h1 className="text-primary-foreground max-w-3xl mb-4">What plumbing actually costs in Melbourne</h1>
+        <p className="text-lg text-primary-foreground/85 max-w-2xl mb-2">
+          Most plumbers won't publish their prices. We will. Below you'll see real call-out fees, real ranges for common jobs, why prices vary, and the red flags to watch for in cheap quotes.
+        </p>
+        <p className="text-primary-foreground/70 max-w-2xl">
+          You get a fixed written quote before any work starts. Always.
         </p>
       </div>
     </section>
 
+    {/* CALL-OUT TIERS */}
     <section className="section">
       <div className="container-prose">
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <p className="eyebrow">Step 1 — the call-out</p>
+          <h2 className="mb-3">Our call-out fees</h2>
+          <p className="text-muted-foreground">This is what gets a licensed plumber to your door, on time, with a fully-stocked van. It's credited toward the job if you go ahead.</p>
+        </div>
         <div className="grid md:grid-cols-3 gap-6">
           {TIERS.map((t) => (
             <div key={t.name} className={`bg-card rounded-2xl p-7 border ${t.featured ? "border-accent shadow-[var(--shadow-elevated)] ring-1 ring-accent" : "border-border shadow-[var(--shadow-card)]"}`}>
               {t.featured && <p className="eyebrow !mb-2">Most common</p>}
               <h3 className="mb-1">{t.name}</h3>
-              <p className="text-3xl font-bold text-accent mb-3">{t.price}</p>
+              <p className="text-3xl font-bold text-accent mb-1">{t.price}</p>
+              <p className="text-xs text-muted-foreground mb-3">{t.when}</p>
               <p className="text-sm text-muted-foreground mb-5">{t.blurb}</p>
               <ul className="space-y-2 mb-6">
                 {t.items.map((i) => (
@@ -79,37 +140,115 @@ const Pricing = () => (
       </div>
     </section>
 
+    {/* COMMON JOBS */}
     <section className="bg-secondary section">
       <div className="container-prose">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <p className="eyebrow">Common jobs</p>
-          <h2 className="mb-3">Indicative pricing</h2>
-          <p className="text-muted-foreground">These are typical price ranges. Your written quote is always fixed before work starts.</p>
+          <p className="eyebrow">Step 2 — the job itself</p>
+          <h2 className="mb-3">Real prices for common jobs</h2>
+          <p className="text-muted-foreground">These are the actual ranges we charge across south-east Melbourne. Your written quote is always fixed before work starts.</p>
         </div>
         <div className="bg-card rounded-xl border border-border overflow-hidden max-w-3xl mx-auto">
           {COMMON.map((c, i) => (
-            <div key={c.job} className={`flex items-center justify-between gap-4 p-4 ${i % 2 ? "bg-secondary/40" : ""}`}>
-              <span className="font-medium text-primary">{c.job}</span>
-              <span className="text-accent font-semibold whitespace-nowrap">{c.price}</span>
+            <div key={c.job} className={`flex items-start justify-between gap-4 p-4 ${i % 2 ? "bg-secondary/40" : ""}`}>
+              <div>
+                <div className="font-medium text-primary">{c.job}</div>
+                <div className="text-xs text-muted-foreground mt-0.5">{c.note}</div>
+              </div>
+              <span className="text-accent font-semibold whitespace-nowrap pt-0.5">{c.price}</span>
             </div>
           ))}
         </div>
-        <p className="text-center text-sm text-muted-foreground mt-6">Need something specific? <Link to="/estimate" className="text-accent hover:underline">Get an instant estimate</Link> or call <a className="text-accent hover:underline" href={`tel:${SITE.phone.replace(/\s/g,"")}`}>{SITE.phone}</a>.</p>
+        <p className="text-center text-sm text-muted-foreground mt-6">
+          Need something specific? <Link to="/estimate" className="text-accent hover:underline">Get an instant estimate</Link> or call <a className="text-accent hover:underline" href={`tel:${SITE.phone.replace(/\s/g,"")}`}>{SITE.phone}</a>.
+        </p>
       </div>
     </section>
 
+    {/* WHY PRICES VARY */}
     <section className="section">
-      <div className="container-prose grid md:grid-cols-3 gap-6 text-center">
-        {[
-          { t: "Fixed quotes", d: "Written before any work starts. The number we say is the number you pay." },
-          { t: "No call-out hidden fees", d: "Call-out fee credited toward the job when you go ahead." },
-          { t: "Payment plans", d: "Larger jobs can be split over several payments — ask us." },
-        ].map((b) => (
-          <div key={b.t} className="p-6 bg-card border border-border rounded-xl">
-            <h3 className="text-lg mb-2">{b.t}</h3>
-            <p className="text-sm text-muted-foreground">{b.d}</p>
+      <div className="container-prose">
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <p className="eyebrow">The honest bit</p>
+          <h2 className="mb-3">Why two quotes for "the same job" can be $400 apart</h2>
+          <p className="text-muted-foreground">Four things move the price. Knowing them lets you compare quotes properly.</p>
+        </div>
+        <div className="grid md:grid-cols-2 gap-6">
+          {PRICE_DRIVERS.map((b) => (
+            <div key={b.t} className="p-6 bg-card border border-border rounded-xl">
+              <div className="flex items-start gap-3">
+                <div className="h-9 w-9 rounded-lg bg-accent/10 text-accent flex items-center justify-center flex-shrink-0">
+                  <HelpCircle className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-lg mb-1">{b.t}</h3>
+                  <p className="text-sm text-muted-foreground">{b.d}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* RED FLAGS — the part competitors won't write */}
+    <section className="bg-secondary section">
+      <div className="container-prose">
+        <div className="grid md:grid-cols-2 gap-10 items-start">
+          <div>
+            <p className="eyebrow text-destructive">Buyer beware</p>
+            <h2 className="mb-3">6 red flags in a "cheap" plumbing quote</h2>
+            <p className="text-muted-foreground mb-4">
+              We'd rather you hire a competitor who's honest than get burnt by someone who's cheap. Here's what to watch for — even if you don't end up calling us.
+            </p>
+            <p className="text-sm text-muted-foreground">
+              The cheapest quote is often the most expensive one. Unlicensed work voids your home insurance, and a botched gas job can be fatal — not an exaggeration.
+            </p>
           </div>
-        ))}
+          <ul className="space-y-3">
+            {RED_FLAGS.map((r) => (
+              <li key={r} className="flex gap-3 p-4 bg-card rounded-lg border border-border">
+                <X className="h-5 w-5 text-destructive flex-shrink-0 mt-0.5" />
+                <span className="text-sm text-primary">{r}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    {/* OUR PROMISE */}
+    <section className="section">
+      <div className="container-prose">
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <p className="eyebrow">Our pricing promise</p>
+          <h2 className="mb-3">What you'll never get from us</h2>
+        </div>
+        <div className="grid md:grid-cols-3 gap-6">
+          {[
+            { t: "Fixed written quotes", d: "Signed before any tools come out. The number we quote is the number on the invoice — full stop." },
+            { t: "Call-out credited", d: "If you go ahead, the call-out fee is deducted from the job total. You're not paying twice." },
+            { t: "No surprise extras", d: "If we find something behind the wall, we stop, show you photos, and re-quote. You decide before we continue." },
+          ].map((b) => (
+            <div key={b.t} className="p-6 bg-card border border-border rounded-xl">
+              <ShieldCheck className="h-8 w-8 text-success mb-3" />
+              <h3 className="text-lg mb-2">{b.t}</h3>
+              <p className="text-sm text-muted-foreground">{b.d}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* FAQ */}
+    <section className="bg-secondary section">
+      <div className="container-prose max-w-3xl">
+        <div className="text-center mb-10">
+          <p className="eyebrow">Real questions, real answers</p>
+          <h2 className="mb-3">Pricing FAQ</h2>
+          <p className="text-muted-foreground">The questions customers actually ask us — answered without the spin.</p>
+        </div>
+        <Faq items={FAQS} />
       </div>
     </section>
 
