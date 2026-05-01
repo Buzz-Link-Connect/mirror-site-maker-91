@@ -34,11 +34,33 @@ const SuburbPage = () => {
   const title = `Plumber ${suburb} ${meta.postcode} | 24/7 Local Plumbing | ${SITE.shortName}`;
   const description = `Licensed plumber in ${suburb} ${meta.postcode}. Local same-day service for ${meta.problem}, blocked drains, burst pipes, gas and leak detection. Upfront pricing, ${SITE.phoneDisplay}.`;
 
+  const neighbours = sameRegion.slice(0, 3).join(", ") || otherNearby.slice(0, 3).join(", ");
+
   const faqs = [
-    { q: `How quickly can a plumber get to ${suburb}?`, a: `We're based locally and cover the ${meta.region} area every day. For ${suburb} (${meta.postcode}) we typically reach you within the hour for emergencies and same-day for standard jobs.` },
-    { q: `What plumbing problems are common in ${suburb}?`, a: `In ${suburb} we most often deal with ${meta.problem} — common in ${meta.housing}. We also handle every job in our priority list.` },
-    { q: `Do you charge call-out fees in ${suburb}?`, a: `No hidden call-out fees. You'll get a fixed-price quote up front before any work starts — including after-hours.` },
-    { q: `Are your plumbers licensed in Victoria?`, a: `Yes — every plumber and gas fitter is fully licensed by the Victorian Building Authority and carries public liability insurance.` },
+    {
+      q: `How quickly can a plumber get to ${suburb} ${meta.postcode}?`,
+      a: `${SITE.shortName} runs plumbers across ${meta.region} every day, so for ${suburb} ${meta.postcode} we typically reach you within the hour for emergencies and same-day for standard jobs. If you're near ${meta.landmark}, we're often only minutes away.`,
+    },
+    {
+      q: `What's the most common plumbing problem in ${suburb}?`,
+      a: `In ${suburb} the job we get called to most often is ${meta.problem}. It's typical of the ${meta.housing} you find around ${meta.landmark}. We carry the gear to diagnose and fix it on the first visit, including CCTV camera inspections when we need to see what's happening underground.`,
+    },
+    {
+      q: `Do you charge a call-out fee for ${suburb} jobs?`,
+      a: `No hidden call-out fees in ${suburb} or anywhere in ${meta.region}. You get a fixed-price quote up front before any work starts — including after-hours and weekends. The price we quote is the price you pay.`,
+    },
+    {
+      q: `Can you handle emergency burst pipes or gas leaks in ${suburb} after hours?`,
+      a: `Yes — ${SITE.shortName} runs 24/7 emergency response across ${suburb} and the ${meta.region} area for burst pipes, major leaks and suspected gas leaks. Call ${SITE.phoneDisplay} any time, day or night, and a licensed plumber or gas fitter will be dispatched straight away.`,
+    },
+    {
+      q: `Which suburbs near ${suburb} do you also service?`,
+      a: `As well as ${suburb}, ${SITE.shortName} services the wider ${meta.region} area${neighbours ? ` — including ${neighbours}` : ""}. Same local team, same upfront pricing, same workmanship guarantee.`,
+    },
+    {
+      q: `Are your plumbers licensed and insured to work in ${suburb}?`,
+      a: `Yes — every plumber and gas fitter on the ${SITE.shortName} team is fully licensed by the Victorian Building Authority (VBA) and carries public liability insurance. All work in ${suburb} is compliant with Victorian plumbing regulations and comes with a workmanship guarantee.`,
+    },
   ];
 
   const handleSubmit = async (e: React.FormEvent) => {
