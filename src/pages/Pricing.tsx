@@ -160,6 +160,28 @@ const Pricing = () => (
       </div>
     </section>
 
+    {/* CALL-OUT FEE FAQ — dedicated block clarifying weekday vs after-hours/emergency */}
+    <section className="section bg-secondary/40">
+      <div className="container-prose max-w-3xl">
+        <div className="text-center mb-10">
+          <p className="eyebrow">Call-out fee FAQ</p>
+          <h2 className="mb-3">$55 weekdays · $165 after-hours &amp; weekends</h2>
+          <p className="text-muted-foreground">
+            Two simple rates — and the same flat <strong>$165</strong> applies to genuine 24/7 emergencies. Here's exactly how it works, with no fine print.
+          </p>
+        </div>
+        <Faq items={CALLOUT_FAQS} />
+        <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+          <Button asChild size="lg" className="bg-accent hover:bg-accent/90">
+            <a href={`tel:${SITE.phone.replace(/\s/g,"")}`}><Phone className="mr-2 h-4 w-4" />Call {SITE.phoneDisplay}</a>
+          </Button>
+          <Button asChild size="lg" variant="outline">
+            <Link to="/estimate">Book a $55 weekday call-out</Link>
+          </Button>
+        </div>
+      </div>
+    </section>
+
     {/* COMMON JOBS */}
     <section className="bg-secondary section">
       <div className="container-prose">
