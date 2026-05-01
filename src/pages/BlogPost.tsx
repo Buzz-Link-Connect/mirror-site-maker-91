@@ -1,0 +1,90 @@
+import { useParams, Link, Navigate } from "react-router-dom";
+import { Calendar, ChevronRight } from "lucide-react";
+import { Seo } from "@/components/Seo";
+import { CtaBand } from "@/components/CtaBand";
+import { POSTS } from "./Blog";
+
+const CONTENT: Record<string, string[]> = {
+  "blocked-drains-melbourne": [
+    "Blocked drains are by far the most common call-out we get across south-east Melbourne, and four issues cause the vast majority of them.",
+    "Tree roots are number one. Older clay and earthenware pipes around Melbourne crack with age, and roots find the moisture inside. CCTV inspection is the only way to know for sure.",
+    "Wet wipes are a close second — even the 'flushable' ones don't break down like toilet paper. They tangle with hair and fat to form solid masses.",
+    "Cooking fats and oils harden inside cool drain pipes and slowly choke the pipe diameter. Wiping pans with paper towel before washing makes a huge difference.",
+    "Hair, especially in shower drains, is the silent fourth culprit. A simple $5 hair catcher can save you hundreds in plumbing call-outs.",
+    "Early warning signs: gurgling sounds, slow draining, sewer smells outside, or multiple fixtures backing up at once. Act on the first sign — it's always cheaper than waiting.",
+  ],
+  "hot-water-system-buying-guide": [
+    "Hot water is the second-biggest energy user in most Melbourne homes. The system you choose makes a real difference for the next 10–15 years.",
+    "Gas storage is the most common — relatively cheap to install ($1,800–$2,800), reasonable running costs, lasts ~10 years.",
+    "Electric storage is the cheapest to install but the most expensive to run unless you have solar PV.",
+    "Heat pumps cost more upfront ($3,500–$5,000) but slash electricity use by 60–70% — eligible for VEU rebates that make them very competitive.",
+    "Solar hot water has the best long-term economics if your roof faces north and you've got 4+ people in the home.",
+    "Our honest take: for most Melbourne homeowners, a heat pump with the VEU rebate is the smart 2026 choice.",
+  ],
+  "burst-pipe-emergency-checklist": [
+    "A burst pipe can flood a home with thousands of litres in under an hour. While you wait for us, do these four things in order.",
+    "1. Turn off the water at the mains. The mains tap is usually at the front of the property near the water meter.",
+    "2. Turn off the electricity at the switchboard if water is anywhere near power outlets, lights or appliances.",
+    "3. Open all taps to drain remaining pressure from the system — this stops the burst pipe pumping more water.",
+    "4. Move valuables, take photos for insurance, and put down towels to slow the spread.",
+    "Then call us. We respond to burst pipes 24/7 across south-east Melbourne, usually within the hour.",
+  ],
+  "leak-detection-warning-signs": [
+    "Hidden leaks are the worst kind — they damage your home for weeks before you notice. Watch for these five signs.",
+    "1. Water bill suddenly higher than usual with no obvious change in use.",
+    "2. The sound of running water when nothing is on.",
+    "3. Damp patches, peeling paint or mould on walls or ceilings.",
+    "4. Warm spots on the floor (a hot water pipe leaking under the slab).",
+    "5. Lush, green patches on the lawn while the rest is dry.",
+    "Modern leak detection is non-invasive — we use thermal cameras and acoustic listening gear so we don't have to smash walls or dig up floors to find the source.",
+  ],
+};
+
+const BlogPost = () => {
+  const { slug } = useParams();
+  const post = POSTS.find((p) => p.slug === slug);
+  if (!post) return <Navigate to="/blog" replace />;
+  const paragraphs = CONTENT[post.slug] ?? [post.excerpt];
+
+  return (
+    <>
+      <Seo
+        title={`${post.title} | JO Plumbing`}
+        description={post.excerpt}
+        path={`/blog/${post.slug}`}
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: post.title,
+          datePublished: post.date,
+          author: { "@type": "Organization", name: "JO Plumbing Australia" },
+          description: post.excerpt,
+        }}
+      />
+      <section className="bg-secondary border-b border-border">
+        <div className="container-prose py-4 text-sm text-muted-foreground flex items-center gap-1">
+          <Link to="/" className="hover:text-accent">Home</Link>
+          <ChevronRight className="h-3 w-3" />
+          <Link to="/blog" className="hover:text-accent">Blog</Link>
+          <ChevronRight className="h-3 w-3" />
+          <span className="text-primary font-medium truncate">{post.title}</span>
+        </div>
+      </section>
+      <article className="section">
+        <div className="container-prose max-w-3xl">
+          <div className="flex items-center gap-3 text-xs text-muted-foreground mb-4">
+            <span className="px-2 py-0.5 rounded-full bg-accent/10 text-accent font-semibold">{post.category}</span>
+            <span className="flex items-center gap-1"><Calendar className="h-3 w-3" />{new Date(post.date).toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" })}</span>
+          </div>
+          <h1 className="mb-6">{post.title}</h1>
+          <div className="prose-content space-y-4 text-lg text-foreground/90 leading-relaxed">
+            {paragraphs.map((p, i) => <p key={i}>{p}</p>)}
+          </div>
+        </div>
+      </article>
+      <CtaBand />
+    </>
+  );
+};
+
+export default BlogPost;
