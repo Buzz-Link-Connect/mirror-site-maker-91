@@ -7,12 +7,12 @@ const Reviews = () => (
   <>
     <Seo
       title="Customer Reviews | JO Plumbing Melbourne"
-      description="Real reviews from JO Plumbing customers across south-east Melbourne. See what locals say about our service, pricing and workmanship."
+      description="Real reviews from JO Plumbing customers across Melbourne's eastern suburbs. See what locals say about our service, pricing and workmanship."
       path="/reviews"
       jsonLd={{
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
-        name: "JO Plumbing Australia",
+        name: "J.O. Plumbing",
         aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: REVIEWS.length },
         review: REVIEWS.map((r) => ({
           "@type": "Review",

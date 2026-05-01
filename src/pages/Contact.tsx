@@ -53,7 +53,7 @@ const Contact = () => {
     <>
       <Seo
         title="Contact JO Plumbing Melbourne | Get a Quote 24/7"
-        description="Get in touch with JO Plumbing. Call 24/7 for emergencies or request a free quote online. Servicing south-east Melbourne."
+        description="Get in touch with JO Plumbing. Call 24/7 for emergencies or request a free quote online. Servicing Melbourne's eastern suburbs."
         path="/contact"
       />
       <section className="bg-[image:var(--gradient-hero)] text-primary-foreground">

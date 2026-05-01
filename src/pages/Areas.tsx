@@ -9,7 +9,7 @@ const Areas = () => (
   <>
     <Seo
       title="Service Areas | Plumbers Across South-East Melbourne | JO Plumbing"
-      description="JO Plumbing services suburbs right across south-east Melbourne — Dandenong, Berwick, Cranbourne, Frankston, Mornington, Glen Waverley, Brighton and beyond."
+      description="J.O. Plumbing services suburbs right across Melbourne's eastern suburbs — Forest Hill, Box Hill, Blackburn, Ringwood, Glen Waverley, Camberwell, Doncaster, Croydon and beyond."
       path="/areas"
     />
     <section className="bg-[image:var(--gradient-hero)] text-primary-foreground">
@@ -17,7 +17,7 @@ const Areas = () => (
         <p className="eyebrow text-accent">Service areas</p>
         <h1 className="text-primary-foreground max-w-3xl mb-4">Plumbers across {SITE.region}</h1>
         <p className="text-lg text-primary-foreground/85 max-w-2xl">
-          Local response, anywhere in south-east Melbourne. Click your suburb for local info, or call us if you don't see it — we travel.
+          Local response, anywhere in Melbourne's eastern suburbs. Click your suburb for local info, or call us if you don't see it — we travel.
         </p>
       </div>
     </section>

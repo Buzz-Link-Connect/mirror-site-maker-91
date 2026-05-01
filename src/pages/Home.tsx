@@ -12,19 +12,19 @@ import { POSTS } from "./Blog";
 import hero from "@/assets/hero-plumber.jpg";
 
 const FAQS = [
-  { q: "How quickly can you get a plumber to me?", a: "For genuine emergencies in south-east Melbourne, we usually arrive within the hour. Standard call-outs are same-day or next-day." },
+  { q: "How quickly can you get a plumber to me?", a: "For genuine emergencies in Melbourne's eastern suburbs, we usually arrive within the hour. Standard call-outs are same-day or next-day." },
   { q: "Do you charge a call-out fee?", a: "Our standard call-out is from $99 (after-hours from $149, emergency from $199). It's credited toward the job when you go ahead." },
   { q: "Are you licensed and insured?", a: "Yes — every plumber and gas fitter is licensed by the Victorian Building Authority and we carry full public liability insurance." },
   { q: "Do you offer fixed pricing?", a: "Always. You get a written, fixed quote before any work starts — no surprises on the invoice." },
-  { q: "What areas do you cover?", a: "All of south-east Melbourne — Dandenong, Berwick, Cranbourne, Frankston, Mornington, Glen Waverley, Brighton, Caulfield and surrounding suburbs." },
+  { q: "What areas do you cover?", a: "All of Melbourne's eastern suburbs — Forest Hill, Box Hill, Blackburn, Ringwood, Glen Waverley, Camberwell, Doncaster, Croydon, Ferntree Gully and surrounding suburbs." },
   { q: "Do you do payment plans?", a: "Yes, larger jobs can be split over multiple payments — just ask when getting your quote." },
 ];
 
 const Home = () => (
   <>
     <Seo
-      title="Plumber Melbourne | 24/7 Emergency Plumbing | JO Plumbing Australia"
-      description="Licensed Melbourne plumbers available 24/7. Blocked drains, CCTV inspections, drain relining, burst pipes, leak detection and gas work. Upfront pricing, same-day service across south-east Melbourne."
+      title="Plumber Melbourne | 24/7 Emergency Plumbing | J.O. Plumbing"
+      description="Licensed Melbourne plumbers available 24/7. Blocked drains, CCTV inspections, drain relining, burst pipes, leak detection and gas work. Upfront pricing, same-day service across Melbourne's eastern suburbs."
       path="/"
       jsonLd={{ "@context": "https://schema.org", "@graph": [localBusinessSchema, faqSchema(FAQS)] }}
     />
@@ -135,7 +135,7 @@ const Home = () => (
               "Transparent, upfront pricing — written quote before work starts",
               "Same-day service and 24/7 emergency response",
               "Workmanship guarantee on every job",
-              "Local team that knows south-east Melbourne homes inside out",
+              "Local team that knows Melbourne's eastern suburbs homes inside out",
             ].map((p) => (
               <li key={p} className="flex gap-3">
                 <Check className="h-6 w-6 text-success flex-shrink-0" />
@@ -253,7 +253,7 @@ const Home = () => (
       </div>
     </section>
 
-    <CtaBand title="Got a plumbing problem? Don't wait — it gets worse." subtitle="One call, fixed-price quote, sorted today. We're on the road across south-east Melbourne 24/7." />
+    <CtaBand title="Got a plumbing problem? Don't wait — it gets worse." subtitle="One call, fixed-price quote, sorted today. We're on the road across Melbourne's eastern suburbs 24/7." />
   </>
 );
 

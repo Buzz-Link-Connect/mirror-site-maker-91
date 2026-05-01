@@ -18,7 +18,7 @@ const SuburbPage = () => {
   const description = `Licensed plumber in ${suburb}. Local 24/7 service for blocked drains, drain relining, burst pipes, leak detection and gas work. Upfront pricing, same-day response.`;
 
   const faqs = [
-    { q: `How quickly can you get a plumber to ${suburb}?`, a: `We've got plumbers operating across south-east Melbourne every day. For ${suburb} we typically reach you within the hour for emergencies and same-day for standard jobs.` },
+    { q: `How quickly can you get a plumber to ${suburb}?`, a: `We've got plumbers operating across Melbourne's eastern suburbs every day. For ${suburb} we typically reach you within the hour for emergencies and same-day for standard jobs.` },
     { q: `Do you charge extra for after-hours work in ${suburb}?`, a: `Our after-hours rates are clearly published — no inflated emergency surcharges. You'll always get a fixed quote before we start.` },
     { q: `Are your plumbers licensed in Victoria?`, a: `Yes — every plumber and gas fitter is fully licensed by the Victorian Building Authority and carries public liability insurance.` },
     { q: `What plumbing services do you offer in ${suburb}?`, a: `Everything in our priority list: blocked drains, CCTV camera inspections, drain relining, burst pipes, leak detection, gas repairs and installations, and leaking taps and toilets.` },
@@ -104,7 +104,7 @@ const SuburbPage = () => {
             <h3 className="pt-4">Why {suburb} locals choose us</h3>
             <ul className="space-y-3">
               {[
-                "Local team — fast response across south-east Melbourne",
+                "Local team — fast response across Melbourne's eastern suburbs",
                 "Licensed Victorian plumbers and gas fitters",
                 "Fixed-price quotes before any work starts",
                 "Workmanship guarantee on every job",

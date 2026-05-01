@@ -5,8 +5,8 @@ import { Shield, Heart, Award, Users } from "lucide-react";
 const About = () => (
   <>
     <Seo
-      title="About JO Plumbing Australia | Melbourne's Local Plumbers"
-      description="Learn about JO Plumbing — a family-run, licensed plumbing company servicing south-east Melbourne with honest pricing and quality workmanship."
+      title="About J.O. Plumbing | Melbourne's Local Plumbers"
+      description="Learn about JO Plumbing — a family-run, licensed plumbing company servicing Melbourne's eastern suburbs with honest pricing and quality workmanship."
       path="/about"
     />
     <section className="bg-[image:var(--gradient-hero)] text-primary-foreground">
@@ -23,7 +23,7 @@ const About = () => (
         <div>
           <h2 className="mb-4">Plumbing the way it should be</h2>
           <p className="text-muted-foreground mb-4">
-            JO Plumbing Australia was founded with a simple mission: to bring honesty and craftsmanship back to the plumbing industry. Every member of our team is a licensed Victorian tradesperson committed to delivering work we'd be happy to put our name on.
+            J.O. Plumbing was founded with a simple mission: to bring honesty and craftsmanship back to the plumbing industry. Every member of our team is a licensed Victorian tradesperson committed to delivering work we'd be happy to put our name on.
           </p>
           <p className="text-muted-foreground mb-4">
             Whether you've got a leaking tap, a blocked sewer, a failed hot water system or you're renovating a whole bathroom, you'll deal with the same friendly local team from your first call to the final invoice.

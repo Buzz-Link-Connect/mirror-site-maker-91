@@ -1,17 +1,19 @@
 export const SITE = {
-  name: "JO Plumbing Australia",
-  shortName: "JO Plumbing",
+  name: "J.O. Plumbing",
+  shortName: "J.O. Plumbing",
   email: "info@joplumbing.com.au",
-  phone: "+61 000 000 000",
-  phoneDisplay: "Call 24/7",
+  phone: "+61489260640",
+  phoneDisplay: "0489 260 640",
   url: "https://joplumbing.com.au",
-  hours: "Open 24 hours, 7 days a week",
-  region: "South East Melbourne, VIC",
+  hours: "Mon–Sun 7:00am–8:00pm · 24/7 Emergency Response",
+  region: "Melbourne's Eastern Suburbs",
   city: "Melbourne",
   state: "VIC",
+  address: "38 Mock St, Forest Hill VIC 3131",
+  founder: "John O'Connor",
 };
 
-// Services in the order JO Plumbing prioritises them.
+// Services in the order J.O. Plumbing prioritises them.
 // This order drives the header, footer, services page, suburb pages and homepage.
 export const SERVICES = [
   { slug: "blocked-drains", title: "Blocked Drains", short: "Same-day clearing for blocked sinks, toilets, sewer and stormwater drains." },
@@ -24,13 +26,14 @@ export const SERVICES = [
   { slug: "leaking-taps-toilets", title: "Leaking Taps & Toilets", short: "Running toilets, dripping taps, leaking cisterns — fixed properly, fast." },
 ] as const;
 
-// South East Melbourne suburbs
+// Eastern Suburbs of Melbourne — J.O. Plumbing's actual service area
+// (Boroondara, Whitehorse, Manningham, Maroondah, Knox, Yarra Ranges, Monash, Whitehorse → Frankston corridor)
 export const SUBURBS = [
-  "Dandenong","Berwick","Cranbourne","Pakenham","Narre Warren","Hampton Park",
-  "Endeavour Hills","Frankston","Carrum Downs","Seaford","Mornington","Mount Eliza",
-  "Glen Waverley","Mulgrave","Wheelers Hill","Springvale","Noble Park","Keysborough",
-  "Clayton","Oakleigh","Chadstone","Caulfield","Bentleigh","Brighton",
-  "Mentone","Cheltenham","Mordialloc","Parkdale","Beaumaris","Black Rock",
-  "Sandringham","Hampton","Moorabbin","Highett","Patterson Lakes","Edithvale",
-  "Aspendale","Chelsea","Bonbeach","Officer","Beaconsfield","Clyde",
+  "Forest Hill","Box Hill","Blackburn","Mitcham","Ringwood","Vermont",
+  "Nunawading","Burwood","Burwood East","Glen Waverley","Mount Waverley","Wheelers Hill",
+  "Camberwell","Hawthorn","Kew","Balwyn","Surrey Hills","Canterbury",
+  "Doncaster","Templestowe","Bulleen","Donvale","Park Orchards","Warrandyte",
+  "Croydon","Bayswater","Boronia","Wantirna","Knoxfield","Rowville",
+  "Ferntree Gully","Scoresby","Mulgrave","Notting Hill","Clayton","Oakleigh",
+  "Chadstone","Ashburton","Ashwood","Carnegie","Murrumbeena","Hughesdale",
 ];

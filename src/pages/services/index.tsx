@@ -28,7 +28,7 @@ export const BlockedDrains = () => (
     ]}
     faqs={[
       { q: "How much does it cost to clear a blocked drain?", a: "Most basic blockages are $220–$440. Tougher jobs needing jetting and CCTV are typically $440–$880. You'll always get a fixed quote before we start." },
-      { q: "Can you come out today?", a: "Yes — we run same-day service across south-east Melbourne and 24/7 for emergencies." },
+      { q: "Can you come out today?", a: "Yes — we run same-day service across Melbourne's eastern suburbs and 24/7 for emergencies." },
       { q: "What if the pipe is broken?", a: "If our CCTV finds a collapsed or root-damaged pipe, we'll quote both no-dig drain relining and traditional excavation so you can choose." },
     ]}
   />
@@ -95,7 +95,7 @@ export const BurstPipes = () => (
     image={burst}
     metaTitle="Burst Pipe Repair Melbourne | 24/7 Emergency Plumber | JO Plumbing"
     metaDescription="Burst pipe emergency? Melbourne's 24/7 burst pipe repair team. Fast response, water mains shut-off guidance, on-the-spot repair. No inflated emergency surcharges."
-    intro="A burst pipe can flood a house in minutes. The first thing to do is shut off your mains. Then call us — we run 24/7 across south-east Melbourne with fully-stocked vans and same-hour response for genuine emergencies."
+    intro="A burst pipe can flood a house in minutes. The first thing to do is shut off your mains. Then call us — we run 24/7 across Melbourne's eastern suburbs with fully-stocked vans and same-hour response for genuine emergencies."
     bullets={[
       "24/7 response, every day of the year",
       "Burst, split, frozen and corroded pipes",
@@ -107,7 +107,7 @@ export const BurstPipes = () => (
       { heading: "How we repair burst pipes", text: "For accessible pipes, most repairs are done within an hour of arrival. For pipes inside walls or under floors, we locate the burst with minimal damage, repair the pipe properly (not a temporary patch), and provide a written report you can send to your insurer." },
     ]}
     faqs={[
-      { q: "How fast can you get here?", a: "For most south-east Melbourne suburbs, within the hour for genuine burst-pipe emergencies — day or night." },
+      { q: "How fast can you get here?", a: "For most Melbourne's eastern suburbs suburbs, within the hour for genuine burst-pipe emergencies — day or night." },
       { q: "Do you charge inflated emergency rates?", a: "No. Our after-hours/emergency call-out is $199 — published openly. The hourly rate and parts are the same as standard jobs. We don't gouge you because it's 2am." },
       { q: "Will my insurance cover the damage?", a: "Most home insurance policies cover sudden burst-pipe damage. We provide written reports with photos to support your claim." },
     ]}
