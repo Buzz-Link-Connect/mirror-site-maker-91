@@ -16,7 +16,7 @@ const FAQS = [
   { q: "Do you charge a call-out fee?", a: "Our standard call-out is from $99 (after-hours from $149, emergency from $199). It's credited toward the job when you go ahead." },
   { q: "Are you licensed and insured?", a: "Yes — every plumber and gas fitter is licensed by the Victorian Building Authority and we carry full public liability insurance." },
   { q: "Do you offer fixed pricing?", a: "Always. You get a written, fixed quote before any work starts — no surprises on the invoice." },
-  { q: "What areas do you cover?", a: "All of Melbourne's eastern suburbs — Dandenong, Berwick, Cranbourne, Frankston, Mornington, Glen Waverley, Brighton, Caulfield and surrounding suburbs." },
+  { q: "What areas do you cover?", a: "All of Melbourne's eastern suburbs — Forest Hill, Box Hill, Blackburn, Ringwood, Glen Waverley, Camberwell, Doncaster, Croydon, Ferntree Gully and surrounding suburbs." },
   { q: "Do you do payment plans?", a: "Yes, larger jobs can be split over multiple payments — just ask when getting your quote." },
 ];
 
