@@ -6,21 +6,29 @@ export const SITE = {
   phoneDisplay: "Call 24/7",
   url: "https://joplumbing.com.au",
   hours: "Open 24 hours, 7 days a week",
-  region: "Greater Sydney, NSW",
+  region: "South East Melbourne, VIC",
+  city: "Melbourne",
+  state: "VIC",
 };
 
 export const SERVICES = [
   { slug: "blocked-drains", title: "Blocked Drains", short: "High-pressure jetting & CCTV diagnosis to clear any blockage, fast." },
   { slug: "hot-water", title: "Hot Water Systems", short: "Repairs, replacements and new installs — gas, electric, solar & heat pump." },
   { slug: "leak-detection", title: "Leak Detection", short: "Non-invasive thermal & acoustic detection to find hidden leaks." },
-  { slug: "taps-toilets", title: "Taps & Toilets", short: "Dripping taps, running toilets, and full bathroom fit-outs." },
   { slug: "gas-fitting", title: "Gas Fitting", short: "Licensed gas installation, leak repair and appliance connection." },
-  { slug: "emergency", title: "24/7 Emergency", short: "Burst pipes, no hot water, blocked toilets — we're on the way." },
-  { slug: "commercial", title: "Commercial & Strata", short: "Reliable plumbing for offices, retail, hospitality and strata." },
+  { slug: "emergency", title: "Emergency Plumbing", short: "Burst pipes, no hot water, blocked toilets — 24/7 across Melbourne." },
+  { slug: "toilet-repairs", title: "Toilet Repairs", short: "Running, blocked or broken toilets repaired and replaced same day." },
+  { slug: "cctv-drain-inspections", title: "CCTV Drain Inspections", short: "See exactly what's inside your drains with HD camera inspections." },
+  { slug: "dishwasher-installation", title: "Dishwasher Installation", short: "Safe, certified dishwasher installs and disconnections." },
 ] as const;
 
+// South East Melbourne suburbs
 export const SUBURBS = [
-  "Sydney CBD","Bondi","Surry Hills","Paddington","Newtown","Glebe","Balmain",
-  "Manly","Mosman","Chatswood","North Sydney","Lane Cove","Ryde","Parramatta",
-  "Strathfield","Burwood","Marrickville","Randwick","Coogee","Maroubra","Hurstville",
+  "Dandenong","Berwick","Cranbourne","Pakenham","Narre Warren","Hampton Park",
+  "Endeavour Hills","Frankston","Carrum Downs","Seaford","Mornington","Mount Eliza",
+  "Glen Waverley","Mulgrave","Wheelers Hill","Springvale","Noble Park","Keysborough",
+  "Clayton","Oakleigh","Chadstone","Caulfield","Bentleigh","Brighton",
+  "Mentone","Cheltenham","Mordialloc","Parkdale","Beaumaris","Black Rock",
+  "Sandringham","Hampton","Moorabbin","Highett","Patterson Lakes","Edithvale",
+  "Aspendale","Chelsea","Bonbeach","Officer","Beaconsfield","Clyde",
 ];
