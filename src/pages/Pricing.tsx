@@ -56,6 +56,33 @@ const RED_FLAGS = [
   "Pressure to decide on the spot for a 'today only' discount",
 ];
 
+const CALLOUT_FAQS = [
+  {
+    q: "What's the call-out fee for weekday jobs (Mon–Fri)?",
+    a: "$55 flat between 7am and 5pm, Monday to Friday. That covers a licensed plumber to your door, on-site diagnosis and a written fixed-price quote before any work starts. If you go ahead with the job, the $55 is credited toward the total — so you're not paying for it twice.",
+  },
+  {
+    q: "What about after-hours and weekends?",
+    a: "$165 flat for evenings, weekends and public holidays. One rate, no sliding scales, no 'late-night surcharge' that gets added once we arrive. The hourly rate and parts cost the same as a weekday job — only the call-out portion changes.",
+  },
+  {
+    q: "Is the emergency call-out a different price?",
+    a: "No. Genuine 24/7 emergencies — burst pipes, gas leaks, sewer overflows, flooding — are dispatched at the same $165 after-hours call-out. We don't run a separate 'emergency tier' designed to gouge you because something failed at 2am. Priority response, fair price.",
+  },
+  {
+    q: "Is the call-out credited toward the job?",
+    a: "Yes — both the $55 weekday and the $165 after-hours fee are deducted from the final invoice if you proceed with the repair. If you decide not to go ahead, the call-out covers our travel, time on site and the written quote we leave with you.",
+  },
+  {
+    q: "Do you charge extra to come out further into the eastern suburbs?",
+    a: "No. The $55 / $165 fees apply across our full service area — Forest Hill, Box Hill, Glen Waverley, Ringwood, Croydon, Rowville, all the way out through Knox, Maroondah and the Yarra Ranges. No travel surcharges by suburb.",
+  },
+  {
+    q: "How do I know which rate applies before I book?",
+    a: "We'll tell you on the phone before we dispatch. Anything booked Mon–Fri 7am–5pm is the $55 rate. Anything outside those hours — including Saturday and Sunday — is the $165 rate. No grey areas, no fees added once we're on site.",
+  },
+];
+
 const FAQS = [
   {
     q: "Why won't you give me an exact price over the phone?",
@@ -129,6 +156,28 @@ const Pricing = () => (
               <Button asChild className="w-full bg-accent hover:bg-accent/90"><Link to="/estimate">Get my quote</Link></Button>
             </div>
           ))}
+        </div>
+      </div>
+    </section>
+
+    {/* CALL-OUT FEE FAQ — dedicated block clarifying weekday vs after-hours/emergency */}
+    <section className="section bg-secondary/40">
+      <div className="container-prose max-w-3xl">
+        <div className="text-center mb-10">
+          <p className="eyebrow">Call-out fee FAQ</p>
+          <h2 className="mb-3">$55 weekdays · $165 after-hours &amp; weekends</h2>
+          <p className="text-muted-foreground">
+            Two simple rates — and the same flat <strong>$165</strong> applies to genuine 24/7 emergencies. Here's exactly how it works, with no fine print.
+          </p>
+        </div>
+        <Faq items={CALLOUT_FAQS} />
+        <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+          <Button asChild size="lg" className="bg-accent hover:bg-accent/90">
+            <a href={`tel:${SITE.phone.replace(/\s/g,"")}`}><Phone className="mr-2 h-4 w-4" />Call {SITE.phoneDisplay}</a>
+          </Button>
+          <Button asChild size="lg" variant="outline">
+            <Link to="/estimate">Book a $55 weekday call-out</Link>
+          </Button>
         </div>
       </div>
     </section>
