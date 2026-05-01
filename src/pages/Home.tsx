@@ -181,12 +181,15 @@ const Home = () => (
             </div>
           </div>
           <div className="bg-card border border-border rounded-2xl p-8 shadow-[var(--shadow-elevated)]">
-            <h3 className="mb-4">Sample fixed prices</h3>
+            <div className="flex items-baseline justify-between gap-3 mb-4">
+              <h3 className="mb-0">Sample estimate prices</h3>
+              <span className="text-xs text-muted-foreground whitespace-nowrap">VIC market avg.</span>
+            </div>
             <ul className="divide-y divide-border">
               {[
-                ["Tap washer replacement", "$120 – $180"],
-                ["Toilet cistern repair", "$180 – $320"],
-                ["Blocked drain (basic)", "$220 – $440"],
+                ["Tap washer replacement", "$130 – $250"],
+                ["Toilet cistern repair", "$180 – $370"],
+                ["Blocked drain (standard)", "$250 – $420"],
                 ["Hot water service", "$180 – $550"],
                 ["Dishwasher install", "$220 – $380"],
               ].map(([j, p]) => (
@@ -196,6 +199,9 @@ const Home = () => (
                 </li>
               ))}
             </ul>
+            <p className="text-xs text-muted-foreground mt-4">
+              Estimate ranges based on the Victorian plumbing market average (Apr 2026). Final price confirmed in a fixed written quote on site.
+            </p>
           </div>
         </div>
       </div>
