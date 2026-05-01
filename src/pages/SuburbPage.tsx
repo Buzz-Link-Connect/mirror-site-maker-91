@@ -43,8 +43,8 @@ const SuburbPage = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.name || !form.phone) {
-      toast({ title: "Name and phone are required", variant: "destructive" });
+    if (!form.name || !form.phone || !form.email) {
+      toast({ title: "Name, phone and email are required", variant: "destructive" });
       return;
     }
     setSubmitting(true);
@@ -169,7 +169,7 @@ const SuburbPage = () => {
                 </div>
                 <div>
                   <Label htmlFor="email" className="sr-only">Email</Label>
-                  <Input id="email" type="email" placeholder="Email (optional)" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+                  <Input id="email" type="email" placeholder="Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
                 </div>
                 <div>
                   <Label htmlFor="message" className="sr-only">What's the issue?</Label>
