@@ -9,6 +9,9 @@ const nav = [
   { to: "/", label: "Home" },
   { to: "/services", label: "Services" },
   { to: "/areas", label: "Service Areas" },
+  { to: "/pricing", label: "Pricing" },
+  { to: "/reviews", label: "Reviews" },
+  { to: "/blog", label: "Blog" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ];
@@ -19,15 +22,15 @@ export const Header = () => {
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-border">
       <div className="bg-primary text-primary-foreground text-xs">
         <div className="container-prose flex justify-between items-center h-8">
-          <span className="hidden sm:inline">{SITE.hours} · Licensed & insured</span>
+          <span className="hidden sm:inline">{SITE.hours} · Licensed & insured · Servicing {SITE.region}</span>
           <a href={`mailto:${SITE.email}`} className="hover:text-accent transition-colors">{SITE.email}</a>
         </div>
       </div>
-      <div className="container-prose flex items-center justify-between h-20">
-        <Link to="/" className="flex items-center gap-2" aria-label={SITE.name}>
+      <div className="container-prose flex items-center justify-between h-20 gap-4">
+        <Link to="/" className="flex items-center gap-2 flex-shrink-0" aria-label={SITE.name}>
           <img src={logo} alt={`${SITE.name} logo`} className="h-10 w-auto" width={200} height={100} />
         </Link>
-        <nav className="hidden lg:flex items-center gap-8" aria-label="Primary">
+        <nav className="hidden xl:flex items-center gap-6" aria-label="Primary">
           {nav.map((n) => (
             <NavLink
               key={n.to}
@@ -41,14 +44,17 @@ export const Header = () => {
             </NavLink>
           ))}
         </nav>
-        <div className="flex items-center gap-3">
-          <Button asChild variant="default" className="hidden md:inline-flex bg-accent hover:bg-accent/90 shadow-[var(--shadow-cta)]">
+        <div className="flex items-center gap-2">
+          <Button asChild variant="outline" className="hidden md:inline-flex">
+            <Link to="/estimate">Get estimate</Link>
+          </Button>
+          <Button asChild className="hidden sm:inline-flex bg-accent hover:bg-accent/90 shadow-[var(--shadow-cta)]">
             <a href={`tel:${SITE.phone.replace(/\s/g, "")}`}>
               <Phone className="mr-2 h-4 w-4" /> {SITE.phoneDisplay}
             </a>
           </Button>
           <button
-            className="lg:hidden p-2 text-primary"
+            className="xl:hidden p-2 text-primary"
             onClick={() => setOpen(!open)}
             aria-label="Toggle menu"
           >
@@ -57,7 +63,7 @@ export const Header = () => {
         </div>
       </div>
       {open && (
-        <div className="lg:hidden border-t border-border bg-background">
+        <div className="xl:hidden border-t border-border bg-background max-h-[calc(100vh-7rem)] overflow-y-auto">
           <nav className="container-prose py-4 flex flex-col gap-1" aria-label="Mobile">
             {nav.map((n) => (
               <NavLink
@@ -73,7 +79,7 @@ export const Header = () => {
               </NavLink>
             ))}
             <div className="border-t border-border my-2" />
-            <p className="px-2 text-xs uppercase tracking-wider text-muted-foreground">Services</p>
+            <p className="px-2 text-xs uppercase tracking-wider text-muted-foreground mb-1">Services</p>
             {SERVICES.map((s) => (
               <Link key={s.slug} to={`/services/${s.slug}`} onClick={() => setOpen(false)} className="py-2 px-2 text-sm text-muted-foreground hover:text-accent">
                 {s.title}
