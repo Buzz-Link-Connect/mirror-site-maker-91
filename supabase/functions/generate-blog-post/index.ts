@@ -76,11 +76,16 @@ CONSTRAINTS:
 - Mention Melbourne / Victoria / VBA where relevant.
 - No fluff, no upselling, no fabricated stats.
 
-Return STRICT JSON only with keys: title, excerpt, category, content_markdown.
+Return STRICT JSON only with keys: title, excerpt, category, content_markdown, meta_title, meta_description, og_title, og_description, keywords.
 - title: <=80 chars, specific, ideally phrased as the buyer's actual question.
 - excerpt: 1-2 sentence summary, <=180 chars.
 - category: one of "Cost", "Problems", "Comparisons", "Reviews", "Best in class".
-- content_markdown: the full article using ## and ### headings, short paragraphs, bullet lists, bold for key numbers.`;
+- content_markdown: the full article using ## and ### headings, short paragraphs, bullet lists, bold for key numbers.
+- meta_title: SEO title <=60 chars, includes primary keyword, compelling for SERPs.
+- meta_description: SEO meta description <=155 chars, includes primary keyword + CTA, summarises the answer.
+- og_title: social share title <=70 chars (can mirror title or be more punchy).
+- og_description: social share description <=200 chars.
+- keywords: array of 5-10 relevant search keywords/phrases (Melbourne/Victoria suburbs and service terms where relevant).`;
 
     const userPrompt = `Topic: ${topic.title}\n${topic.angle ? `Angle/notes: ${topic.angle}\n` : ""}Write the article now and respond with JSON only.`;
 
