@@ -27,17 +27,23 @@ const TIERS = [
   },
 ];
 
+// All figures below are estimate ranges based on the Victorian / Melbourne metro
+// plumbing market average (verified Apr 2026 — sources: independent Australian
+// trade pricing aggregators + ServiceSeeking VIC). Final price is always
+// confirmed in a fixed written quote on site, before any work starts.
 const COMMON = [
-  { job: "Tap washer replacement", price: "$120 – $180", note: "Single tap, accessible" },
-  { job: "Toilet cistern repair", price: "$180 – $320", note: "Inlet/outlet valve, flush mech" },
-  { job: "Blocked drain (basic)", price: "$220 – $440", note: "Single fixture, plunger or hand-snake" },
-  { job: "Drain jetting + CCTV", price: "$440 – $880", note: "Mainline blockage, full inspection" },
-  { job: "Hot water service repair", price: "$180 – $550", note: "Element, thermostat, valve" },
-  { job: "Hot water unit replacement", price: "$1,800 – $3,800", note: "Like-for-like; gas/electric/heat pump varies" },
-  { job: "Gas appliance connection", price: "$220 – $480", note: "Cooktop, heater — certificate included" },
+  { job: "Tap washer replacement", price: "$130 – $250", note: "Single tap, accessible · VIC market average" },
+  { job: "Toilet cistern repair", price: "$180 – $370", note: "Inlet/outlet valve, flush mech · VIC market average" },
+  { job: "Blocked drain (standard)", price: "$250 – $420", note: "Single fixture, electric eel or hand-snake · VIC market average" },
+  { job: "Drain jetting + CCTV", price: "$370 – $945", note: "Mainline blockage with HD camera survey · VIC market average" },
+  { job: "Hot water service repair", price: "$180 – $550", note: "Element, thermostat or valve · VIC market average" },
+  { job: "Hot water unit replacement", price: "$1,900 – $4,800", note: "Gas storage / electric / continuous flow — heat pump up to ~$6,300 · VIC average" },
+  { job: "Gas appliance connection", price: "$160 – $420", note: "Per gas point — cooktop, heater, BBQ · certificate included · VIC average" },
   { job: "Dishwasher install", price: "$220 – $380", note: "Standard kitchen, isolation tap fitted" },
-  { job: "Leak detection (non-invasive)", price: "$330 – $660", note: "Thermal & acoustic, no wall damage" },
-  { job: "Toilet suite replacement", price: "$650 – $1,200", note: "Like-for-like, supply + install" },
+  { job: "Leak detection (non-invasive)", price: "$330 – $660", note: "Thermal & acoustic, no wall damage · VIC market average" },
+  { job: "Toilet suite replacement", price: "$420 – $945", note: "Like-for-like supply + install · VIC market average" },
+  { job: "Burst pipe repair", price: "$210 – $840", note: "Standard repair (excludes major wall/floor reinstatement) · VIC average" },
+  { job: "Drain relining (no-dig)", price: "$2,500 – $8,000", note: "Per section · vs $6,000–$15,000+ for excavation · VIC average" },
 ];
 
 const PRICE_DRIVERS = [
@@ -93,8 +99,8 @@ const FAQS = [
     a: "The call-out covers our travel, time on site and the written quote — that work has real value, so it isn't refunded. But if you DO go ahead with the repair, the full call-out fee is credited toward the job. Most customers do.",
   },
   {
-    q: "Why are your hot water replacements $1,800–$3,800?",
-    a: "Honest answer: it depends on the unit. A standard 50L electric is at the bottom end. A 6-star gas continuous-flow is in the middle. A heat pump (which can pay itself back in 3–4 years on power bills) is at the top. We'll show you 2–3 options at different price points before you decide.",
+    q: "Why are your hot water replacements $1,900–$4,800?",
+    a: "Honest answer: it depends on the unit. A standard electric storage is at the bottom end (~$1,900). A 6-star gas continuous-flow sits mid-range (~$2,400–$3,800). A heat pump is at the top (~$4,400–$6,300) but can pay itself back in 3–4 years on power bills and is eligible for VEU rebates. These ranges match the verified Victorian market average — we'll show you 2–3 options at different price points before you decide.",
   },
   {
     q: "Do you charge more on weekends?",
@@ -186,9 +192,13 @@ const Pricing = () => (
     <section className="bg-secondary section">
       <div className="container-prose">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <p className="eyebrow">Step 2 — the job itself</p>
-          <h2 className="mb-3">Real prices for common jobs</h2>
-          <p className="text-muted-foreground">These are the actual ranges we charge across Melbourne's eastern suburbs. Your written quote is always fixed before work starts.</p>
+          <p className="eyebrow">Step 2 — estimate ranges for common jobs</p>
+          <h2 className="mb-3">Estimate prices for common jobs</h2>
+          <p className="text-muted-foreground">
+            All figures below are <strong>estimate ranges</strong> based on the average Victorian /
+            Melbourne plumbing market (verified April 2026). Your actual price is always confirmed in
+            a fixed written quote on site, before any work starts.
+          </p>
         </div>
         <div className="bg-card rounded-xl border border-border overflow-hidden max-w-3xl mx-auto">
           {COMMON.map((c, i) => (
@@ -201,8 +211,13 @@ const Pricing = () => (
             </div>
           ))}
         </div>
-        <p className="text-center text-sm text-muted-foreground mt-6">
-          Need something specific? <Link to="/estimate" className="text-accent hover:underline">Get an instant estimate</Link> or call <a className="text-accent hover:underline" href={`tel:${SITE.phone.replace(/\s/g,"")}`}>{SITE.phone}</a>.
+        <p className="text-center text-xs text-muted-foreground mt-4 max-w-3xl mx-auto px-4">
+          <strong>Estimates only.</strong> Ranges reflect the Victorian residential plumbing market average (Apr 2026)
+          and include GST, standard labour and parts. Final pricing depends on access, parts brand, compliance
+          requirements and what's behind the wall — confirmed in a fixed written quote on site.
+        </p>
+        <p className="text-center text-sm text-muted-foreground mt-4">
+          Need something specific? <Link to="/estimate" className="text-accent hover:underline">Get an instant estimate</Link> or call <a className="text-accent hover:underline" href={`tel:${SITE.phone.replace(/\s/g,"")}`}>{SITE.phoneDisplay}</a>.
         </p>
       </div>
     </section>
