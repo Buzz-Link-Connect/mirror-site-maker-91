@@ -128,6 +128,11 @@ Return STRICT JSON only with keys: title, excerpt, category, content_markdown, m
     const excerpt: string = parsed.excerpt || "";
     const category: string = parsed.category || "Plumbing";
     const content: string = parsed.content_markdown || "";
+    const meta_title: string = (parsed.meta_title || `${title} | JO Plumbing`).slice(0, 60);
+    const meta_description: string = (parsed.meta_description || excerpt).slice(0, 160);
+    const og_title: string = (parsed.og_title || title).slice(0, 70);
+    const og_description: string = (parsed.og_description || excerpt).slice(0, 200);
+    const keywords: string[] = Array.isArray(parsed.keywords) ? parsed.keywords.slice(0, 10) : [];
 
     if (!content) throw new Error("AI returned empty content");
 
@@ -144,9 +149,33 @@ Return STRICT JSON only with keys: title, excerpt, category, content_markdown, m
       slug = `${baseSlug}-${i}`;
     }
 
+    const canonical_url = `https://joplumbing.com.au/blog/${slug}`;
+    const nowIso = new Date().toISOString();
+    const schema_jsonld = {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: title,
+      description: excerpt,
+      datePublished: nowIso,
+      dateModified: nowIso,
+      author: { "@type": "Organization", name: "J.O. Plumbing" },
+      publisher: {
+        "@type": "Organization",
+        name: "J.O. Plumbing",
+        logo: { "@type": "ImageObject", url: "https://joplumbing.com.au/logo.png" },
+      },
+      mainEntityOfPage: { "@type": "WebPage", "@id": canonical_url },
+      articleSection: category,
+      keywords: keywords.join(", "),
+    };
+
     const { data: inserted, error: insertErr } = await supabase
       .from("blog_posts")
-      .insert({ slug, title, excerpt, content, category, status: "published" })
+      .insert({
+        slug, title, excerpt, content, category, status: "published",
+        meta_title, meta_description, og_title, og_description,
+        canonical_url, keywords, schema_jsonld,
+      })
       .select()
       .single();
     if (insertErr) throw insertErr;
