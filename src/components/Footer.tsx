@@ -1,15 +1,17 @@
 import { Link } from "react-router-dom";
 import { Mail, MapPin, Clock, Phone } from "lucide-react";
 import { SITE, SERVICES, SUBURBS } from "@/lib/site";
+import { slugify } from "@/pages/SuburbPage";
 
 export const Footer = () => (
-  <footer className="bg-primary text-primary-foreground mt-16">
+  <footer className="bg-primary text-primary-foreground mt-16 pb-20 lg:pb-0">
     <div className="container-prose py-16 grid gap-10 md:grid-cols-4">
       <div>
         <h3 className="text-primary-foreground text-lg mb-3">{SITE.name}</h3>
-        <p className="text-sm text-primary-foreground/80">
-          Licensed Sydney plumbers delivering fast, reliable service 24 hours a day, 7 days a week.
+        <p className="text-sm text-primary-foreground/80 mb-4">
+          Licensed Melbourne plumbers delivering fast, reliable service 24 hours a day, 7 days a week across south-east Melbourne.
         </p>
+        <Link to="/estimate" className="inline-block px-4 py-2 bg-accent text-accent-foreground rounded-md text-sm font-semibold hover:bg-accent/90">Get instant estimate</Link>
       </div>
       <div>
         <h4 className="text-primary-foreground text-sm font-semibold uppercase tracking-wider mb-3">Services</h4>
@@ -22,7 +24,9 @@ export const Footer = () => (
       <div>
         <h4 className="text-primary-foreground text-sm font-semibold uppercase tracking-wider mb-3">Service Areas</h4>
         <ul className="grid grid-cols-2 gap-x-3 gap-y-1 text-sm text-primary-foreground/80">
-          {SUBURBS.slice(0, 12).map((s) => <li key={s}>{s}</li>)}
+          {SUBURBS.slice(0, 12).map((s) => (
+            <li key={s}><Link to={`/areas/${slugify(s)}`} className="hover:text-accent">{s}</Link></li>
+          ))}
         </ul>
         <Link to="/areas" className="text-sm text-accent mt-3 inline-block hover:underline">View all areas →</Link>
       </div>
@@ -34,12 +38,17 @@ export const Footer = () => (
           <li className="flex items-start gap-2"><Clock className="h-4 w-4 mt-0.5 text-accent" />{SITE.hours}</li>
           <li className="flex items-start gap-2"><MapPin className="h-4 w-4 mt-0.5 text-accent" />{SITE.region}</li>
         </ul>
+        <ul className="mt-4 space-y-1 text-sm text-primary-foreground/80">
+          <li><Link to="/pricing" className="hover:text-accent">Pricing guide</Link></li>
+          <li><Link to="/reviews" className="hover:text-accent">Reviews</Link></li>
+          <li><Link to="/blog" className="hover:text-accent">Blog</Link></li>
+        </ul>
       </div>
     </div>
     <div className="border-t border-primary-foreground/10">
       <div className="container-prose py-6 flex flex-col sm:flex-row justify-between items-center text-xs text-primary-foreground/60">
         <p>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
-        <p>Licensed plumbers · Fully insured · NSW</p>
+        <p>Licensed plumbers · Fully insured · VIC</p>
       </div>
     </div>
   </footer>
