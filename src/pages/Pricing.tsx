@@ -116,6 +116,44 @@ const FAQS = [
   },
 ];
 
+// "What changes an estimate?" — surfaces the four real cost drivers and explains
+// the on-site quote process. Each answer maps to a PRICE_DRIVER (access, parts,
+// compliance, behind-the-wall) so the FAQ block reinforces the same trust signals.
+const ESTIMATE_FAQS = [
+  {
+    q: "Why is the website only showing an estimate range — not a fixed price?",
+    a: "Plumbing isn't like buying a coffee. Two jobs that sound identical on the phone — 'fix a blocked toilet' or 'replace a hot water unit' — can take 30 minutes or 3 hours depending on what we find on site. The ranges shown are based on the Victorian market average for a typical job, so you know roughly what to budget. The fixed price is locked in writing once we've physically seen the job — never before.",
+  },
+  {
+    q: "How does access change the price?",
+    a: "Access is the single biggest variable. A leaking tap under an open vanity is a 20-minute job. The same tap behind a tiled wall, in a second-storey ensuite, with no isolation valve fitted, can take 2 hours plus a tiler. Other access factors that move the estimate: parking distance from the job, narrow side gates for relining gear, ceiling/subfloor crawl space, and whether the water main shut-off is accessible. We always show you what we see and explain the access impact before we quote.",
+  },
+  {
+    q: "Why does the parts brand affect my quote?",
+    a: "We fit parts that have proper Australian warranties — Caroma, Rheem, Rinnai, Reece, Methven, Dorf. They cost more upfront but typically last 2–3× longer than the unbranded alternatives sold on eBay or by discount suppliers. On a hot water unit replacement, the parts choice alone can move the estimate by $1,000–$2,000. We'll always show you 2–3 options at different price points (budget / mid / premium) before you decide — never assume the cheapest is best, and never push the most expensive.",
+  },
+  {
+    q: "What compliance costs are built into the estimate?",
+    a: "Some work is legally required to come with a Compliance Certificate — gas fitting, hot water system installs, backflow prevention, and any work on the main sewer line. The certificate itself isn't free: it covers the licensed tradesperson's time, the VBA submission, and the audit liability we carry for 6 years under the Victorian Building Authority. It also protects your home insurance if anything ever fails. For non-compliant work, your insurer can refuse a claim — so this isn't optional, it's built into every applicable estimate.",
+  },
+  {
+    q: "What does \"behind-the-wall\" mean and why does it matter?",
+    a: "About 1 in 5 jobs reveals something we couldn't see from the outside — old lead-jointed copper, non-standard pipe sizes, previous DIY repairs, corrosion at the wall plate, or asbestos in older Eastern Suburbs homes (common in pre-1985 builds across Box Hill, Blackburn, Ringwood). When that happens, we stop, take photos, show you on the spot, and re-quote in writing. You always decide whether to continue before any extra work or extra cost happens. No surprises on the invoice — ever.",
+  },
+  {
+    q: "How is the final quote confirmed on site?",
+    a: "It's a 4-step process every time: (1) we arrive, isolate water/gas if needed, and inspect the actual job — not just the symptom. (2) We take photos of anything relevant (corrosion, access, existing parts) and show them to you. (3) We write a fixed-price quote on our tablet covering labour, parts brand options, compliance, and any access work — itemised so you can see exactly what you're paying for. (4) You sign (or decline) before we touch a single tool. If you decline, you only owe the call-out fee ($55 weekday / $165 after-hours).",
+  },
+  {
+    q: "What if the job turns out to be smaller than the estimate?",
+    a: "You pay less. The fixed-price quote we sign on site is the maximum — if we open up the wall and find the leak is a 5-minute fix instead of an hour's work, we adjust the invoice down. We'd rather have you call us next time than save $80 by holding you to a higher number you'd already approved.",
+  },
+  {
+    q: "Can I get the estimate confirmed before you arrive?",
+    a: "For very simple jobs (tap washer, toilet flush valve, blocked basin) we'll often give a tighter range over the phone — but not a fixed price, because we still haven't seen it. For anything involving hot water, gas, drains beyond the fixture, or anything inside a wall, the only honest answer is: 'estimate now, fixed quote on arrival.' Anyone who locks in a fixed price sight-unseen is either inflating it to cover themselves, or about to hit you with extras.",
+  },
+];
+
 const Pricing = () => (
   <>
     <Seo
@@ -244,6 +282,30 @@ const Pricing = () => (
               </div>
             </div>
           ))}
+        </div>
+      </div>
+    </section>
+
+    {/* WHAT CHANGES AN ESTIMATE — deep-dive FAQ on the four cost drivers + how on-site quotes are confirmed */}
+    <section className="section bg-secondary/40">
+      <div className="container-prose max-w-3xl">
+        <div className="text-center mb-10">
+          <p className="eyebrow">From estimate to fixed quote</p>
+          <h2 className="mb-3">What changes an estimate — and how we lock the price on site</h2>
+          <p className="text-muted-foreground">
+            The figures above are <strong>Victorian market estimates</strong>. Here's exactly what
+            moves the number up or down once we're on site, and the 4-step process we use to confirm
+            your fixed price <em>before</em> any work starts.
+          </p>
+        </div>
+        <Faq items={ESTIMATE_FAQS} />
+        <div className="mt-8 p-5 bg-card border border-border rounded-xl flex items-start gap-3">
+          <ShieldCheck className="h-5 w-5 text-success flex-shrink-0 mt-0.5" />
+          <p className="text-sm text-muted-foreground">
+            <strong className="text-primary">Our promise:</strong> the number on your written quote is the maximum.
+            If the job runs smaller, the invoice runs smaller. If we find something behind the wall, we stop and
+            re-quote in writing — you decide before any extra work or extra cost happens.
+          </p>
         </div>
       </div>
     </section>
