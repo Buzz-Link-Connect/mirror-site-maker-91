@@ -49,6 +49,14 @@ type DbPost = {
   content: string;
   category: string;
   published_at: string;
+  meta_title: string | null;
+  meta_description: string | null;
+  og_title: string | null;
+  og_description: string | null;
+  og_image: string | null;
+  canonical_url: string | null;
+  keywords: string[] | null;
+  schema_jsonld: Record<string, unknown> | null;
 };
 
 // Lightweight markdown → HTML for headings, bold, lists, paragraphs
