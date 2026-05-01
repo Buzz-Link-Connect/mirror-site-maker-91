@@ -13,7 +13,7 @@ import hero from "@/assets/hero-plumber.jpg";
 
 const FAQS = [
   { q: "How quickly can you get a plumber to me?", a: "For genuine emergencies in Melbourne's eastern suburbs, we usually arrive within the hour. Standard call-outs are same-day or next-day." },
-  { q: "Do you charge a call-out fee?", a: "Our standard call-out is from $99 (after-hours from $149, emergency from $199). It's credited toward the job when you go ahead." },
+  { q: "Do you charge a call-out fee?", a: "Our standard call-out is $55 (Mon–Fri) or $165 (after-hours, weekends & 24/7 emergency). It's credited toward the job when you go ahead." },
   { q: "Are you licensed and insured?", a: "Yes — every plumber and gas fitter is licensed by the Victorian Building Authority and we carry full public liability insurance." },
   { q: "Do you offer fixed pricing?", a: "Always. You get a written, fixed quote before any work starts — no surprises on the invoice." },
   { q: "What areas do you cover?", a: "All of Melbourne's eastern suburbs — Forest Hill, Box Hill, Blackburn, Ringwood, Glen Waverley, Camberwell, Doncaster, Croydon, Ferntree Gully and surrounding suburbs." },

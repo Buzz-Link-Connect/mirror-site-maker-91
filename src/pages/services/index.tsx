@@ -108,7 +108,7 @@ export const BurstPipes = () => (
     ]}
     faqs={[
       { q: "How fast can you get here?", a: "For most Melbourne's eastern suburbs suburbs, within the hour for genuine burst-pipe emergencies — day or night." },
-      { q: "Do you charge inflated emergency rates?", a: "No. Our after-hours/emergency call-out is $199 — published openly. The hourly rate and parts are the same as standard jobs. We don't gouge you because it's 2am." },
+      { q: "Do you charge inflated emergency rates?", a: "No. Our after-hours/weekend/emergency call-out is a flat $165 — published openly. Standard Mon–Fri call-out is just $55. The hourly rate and parts are the same as standard jobs. We don't gouge you because it's 2am." },
       { q: "Will my insurance cover the damage?", a: "Most home insurance policies cover sudden burst-pipe damage. We provide written reports with photos to support your claim." },
     ]}
   />
