@@ -10,7 +10,11 @@ export const SITE = {
   city: "Melbourne",
   state: "VIC",
   address: "38 Mock St, Forest Hill VIC 3131",
-  founder: "John O'Connor",
+  founder: "John Oldfield",
+  callOutWeekday: 55,
+  callOutAfterHours: 165,
+  callOutWeekdayDisplay: "$55",
+  callOutAfterHoursDisplay: "$165",
 };
 
 // Services in the order J.O. Plumbing prioritises them.

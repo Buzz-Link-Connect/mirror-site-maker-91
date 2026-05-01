@@ -12,25 +12,18 @@ import { SITE } from "@/lib/site";
 const TIERS = [
   {
     name: "Standard call-out",
-    price: "$99",
+    price: "$55",
     when: "Mon–Fri, 7am–5pm",
     blurb: "Diagnosis, written quote, and fix-on-the-spot where possible. Call-out is credited toward the job if you go ahead.",
     items: ["Licensed plumber on site", "Upfront fixed quote before work starts", "Workmanship guarantee", "No surprise fees"],
-  },
-  {
-    name: "After-hours / Weekend",
-    price: "$149",
-    when: "Evenings, weekends & public holidays",
-    blurb: "Same fair pricing — just outside standard business hours. No 'weekend tax', no inflated rates.",
-    items: ["Available evenings & weekends", "Fast response across Melbourne's eastern suburbs", "Fixed-price quote on arrival", "All major repairs covered"],
     featured: true,
   },
   {
-    name: "Emergency 24/7",
-    price: "$199",
-    when: "Burst pipes, gas leaks, flooding",
-    blurb: "Around-the-clock response for genuine emergencies. We won't gouge you because it's 2am.",
-    items: ["Available 24/7/365", "Priority dispatch", "Temporary fixes on the spot if needed", "No inflated 'emergency' surcharges"],
+    name: "After-hours & Weekends",
+    price: "$165",
+    when: "Evenings, weekends & public holidays",
+    blurb: "Genuine 24/7 emergency response. One flat after-hours rate — no surprise surcharges at 2am.",
+    items: ["Available evenings, weekends & 24/7 emergency", "Fast response across Melbourne's eastern suburbs", "Fixed-price quote on arrival", "All major repairs covered"],
   },
 ];
 
@@ -78,7 +71,7 @@ const FAQS = [
   },
   {
     q: "Do you charge more on weekends?",
-    a: "Yes — but only the call-out portion ($149 vs $99). The hourly rate and parts cost the same. Some plumbers double their hourly on weekends. We don't.",
+    a: "Yes — but only the call-out portion ($165 after-hours/weekends vs $55 Mon–Fri). The hourly rate and parts cost the same. Some plumbers double their hourly on weekends. We don't.",
   },
   {
     q: "Can I get it cheaper from someone else?",
