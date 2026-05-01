@@ -27,7 +27,7 @@ export const BlockedDrains = () => (
       { heading: "How we clear them", text: "We start with a CCTV inspection so you can see exactly what we see, then use the right tool — electric eel, water jetter or excavation — to fix the problem properly." },
     ]}
     faqs={[
-      { q: "How much does it cost to clear a blocked drain?", a: "Most basic blockages are $220–$440. Tougher jobs needing jetting and CCTV are typically $440–$880. You'll always get a fixed quote before we start." },
+      { q: "How much does it cost to clear a blocked drain?", a: "Estimate range: most standard blockages are $250–$420. Tougher jobs needing jetting and CCTV are typically $370–$945. These figures match the Victorian market average (Apr 2026) — your final price is always confirmed in a fixed written quote before we start." },
       { q: "Can you come out today?", a: "Yes — we run same-day service across Melbourne's eastern suburbs and 24/7 for emergencies." },
       { q: "What if the pipe is broken?", a: "If our CCTV finds a collapsed or root-damaged pipe, we'll quote both no-dig drain relining and traditional excavation so you can choose." },
     ]}
@@ -54,7 +54,7 @@ export const CCTVDrainInspections = () => (
       { heading: "What you get", text: "A walkthrough of the footage on the spot, written findings, and an honest recommendation — no upselling repairs that aren't needed." },
     ]}
     faqs={[
-      { q: "How much does a CCTV drain inspection cost?", a: "Standard inspections start from $330. Combined inspection-and-jetting jobs are typically $440–$880." },
+      { q: "How much does a CCTV drain inspection cost?", a: "Estimate range: standard inspections are $200–$500. Combined inspection-and-jetting jobs are typically $370–$945. Aligned with the Victorian market average (Apr 2026)." },
       { q: "Can I see the footage?", a: "Yes — we show you on-screen as we go and can email you the recorded footage afterwards." },
     ]}
   />
@@ -80,7 +80,7 @@ export const DrainRelining = () => (
       { heading: "When relining is the right choice", text: "If CCTV shows cracks, fractures, displaced joints or root damage but the pipe alignment is intact, relining is almost always faster and cheaper than excavation. We'll show you the footage and explain both options before you decide." },
     ]}
     faqs={[
-      { q: "How much does drain relining cost?", a: "Most residential relining jobs are $2,500–$6,500 depending on length and pipe diameter. Compare that to $8,000–$20,000+ for excavation and replacement." },
+      { q: "How much does drain relining cost?", a: "Estimate range: most residential relining jobs are $2,500–$8,000 per section, depending on length, depth and pipe diameter — based on Victorian averages. Compare that to $6,000–$15,000+ for excavation and full replacement." },
       { q: "How long does a relined pipe last?", a: "We provide up to a 50-year warranty on relined sections. The cured-in-place liner is structurally stronger than the original pipe." },
       { q: "Will my garden or driveway be dug up?", a: "No — that's the whole point. We work through existing access points like inspection openings or gully traps." },
     ]}
@@ -161,7 +161,7 @@ export const GasRepairs = () => (
     ]}
     faqs={[
       { q: "Are you licensed gas fitters?", a: "Yes — every gas fitter is fully licensed by the Victorian Building Authority and provides compliance certificates on every job." },
-      { q: "What does a gas leak repair cost?", a: "Detection and minor repairs are usually $220–$550. Larger pipework repairs vary — we'll give you a fixed written quote before any work starts." },
+      { q: "What does a gas leak repair cost?", a: "Estimate range: detection and minor repairs are usually $220–$550, in line with the Victorian market average. Larger pipework repairs vary — we'll always give you a fixed written quote before any work starts." },
     ]}
   />
 );
@@ -186,7 +186,7 @@ export const GasInstallations = () => (
       { heading: "Outdoor gas runs", text: "Adding a BBQ, pizza oven or outdoor heater? We'll run a dedicated, certified gas line from your meter — neatly routed and protected against weather and damage." },
     ]}
     faqs={[
-      { q: "How much does a new gas appliance install cost?", a: "Cooktop or BBQ connections are typically $220–$480. New gas line runs vary based on distance and access — we'll give you a fixed quote on site." },
+      { q: "How much does a new gas appliance install cost?", a: "Estimate range: cooktop, BBQ or heater connections are typically $160–$420 per gas point (Victorian average, Apr 2026). New gas line runs vary based on distance and access — fixed written quote on site." },
       { q: "Do I get a compliance certificate?", a: "Yes — every gas installation includes the Victorian Building Authority compliance certificate, supplied to you within 7 days." },
     ]}
   />
@@ -209,7 +209,7 @@ export const LeakingTapsToilets = () => (
     ]}
     body={[
       { heading: "The most common tap problems", text: "Worn washers, perished O-rings and damaged ceramic cartridges cause most drips. We carry parts for every major brand on the van — most jobs are fixed in a single visit." },
-      { heading: "Why your toilet keeps running", text: "Almost always a faulty inlet valve, outlet valve or flush-button mechanism. Replacing the right part fixes it permanently — typically $180–$320 including parts and labour." },
+      { heading: "Why your toilet keeps running", text: "Almost always a faulty inlet valve, outlet valve or flush-button mechanism. Replacing the right part fixes it permanently — estimate $180–$370 including parts and labour (VIC market average)." },
     ]}
     faqs={[
       { q: "How much does a leaking tap repair cost?", a: "A standard tap washer replacement is $120–$180. Cartridge replacement on a mixer is $180–$280. Full tap replacement varies by fixture." },
