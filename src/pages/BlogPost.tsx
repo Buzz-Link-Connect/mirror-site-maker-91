@@ -1,10 +1,12 @@
+import { useEffect, useState } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { Calendar, ChevronRight } from "lucide-react";
 import { Seo } from "@/components/Seo";
 import { CtaBand } from "@/components/CtaBand";
 import { POSTS } from "./Blog";
+import { supabase } from "@/integrations/supabase/client";
 
-const CONTENT: Record<string, string[]> = {
+const STATIC_CONTENT: Record<string, string[]> = {
   "blocked-drains-melbourne": [
     "Blocked drains are by far the most common call-out we get across Melbourne's eastern suburbs, and four issues cause the vast majority of them.",
     "Tree roots are number one. Older clay and earthenware pipes around Melbourne crack with age, and roots find the moisture inside. CCTV inspection is the only way to know for sure.",
@@ -40,11 +42,105 @@ const CONTENT: Record<string, string[]> = {
   ],
 };
 
+type DbPost = {
+  slug: string;
+  title: string;
+  excerpt: string;
+  content: string;
+  category: string;
+  published_at: string;
+};
+
+// Lightweight markdown → HTML for headings, bold, lists, paragraphs
+function renderMarkdown(md: string) {
+  const lines = md.split("\n");
+  const out: string[] = [];
+  let inList = false;
+  const flushList = () => { if (inList) { out.push("</ul>"); inList = false; } };
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) { flushList(); continue; }
+    if (line.startsWith("## ")) { flushList(); out.push(`<h2 class="text-2xl font-bold mt-8 mb-3">${line.slice(3)}</h2>`); continue; }
+    if (line.startsWith("# ")) { flushList(); out.push(`<h2 class="text-2xl font-bold mt-8 mb-3">${line.slice(2)}</h2>`); continue; }
+    if (line.startsWith("- ") || line.startsWith("* ")) {
+      if (!inList) { out.push('<ul class="list-disc pl-6 space-y-1 my-4">'); inList = true; }
+      out.push(`<li>${line.slice(2).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</li>`);
+      continue;
+    }
+    flushList();
+    out.push(`<p>${line.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</p>`);
+  }
+  flushList();
+  return out.join("\n");
+}
+
 const BlogPost = () => {
   const { slug } = useParams();
+  const [dbPost, setDbPost] = useState<DbPost | null | undefined>(undefined);
+
+  useEffect(() => {
+    if (!slug) return;
+    supabase
+      .from("blog_posts")
+      .select("slug,title,excerpt,content,category,published_at")
+      .eq("slug", slug)
+      .eq("status", "published")
+      .maybeSingle()
+      .then(({ data }) => setDbPost(data));
+  }, [slug]);
+
+  // Wait for DB lookup before falling back to static
+  if (dbPost === undefined) {
+    return <div className="section"><div className="container-prose">Loading…</div></div>;
+  }
+
+  if (dbPost) {
+    return (
+      <>
+        <Seo
+          title={`${dbPost.title} | JO Plumbing`}
+          description={dbPost.excerpt}
+          path={`/blog/${dbPost.slug}`}
+          jsonLd={{
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: dbPost.title,
+            datePublished: dbPost.published_at,
+            author: { "@type": "Organization", name: "J.O. Plumbing" },
+            description: dbPost.excerpt,
+          }}
+        />
+        <section className="bg-secondary border-b border-border">
+          <div className="container-prose py-4 text-sm text-muted-foreground flex items-center gap-1">
+            <Link to="/" className="hover:text-accent">Home</Link>
+            <ChevronRight className="h-3 w-3" />
+            <Link to="/blog" className="hover:text-accent">Blog</Link>
+            <ChevronRight className="h-3 w-3" />
+            <span className="text-primary font-medium truncate">{dbPost.title}</span>
+          </div>
+        </section>
+        <article className="section">
+          <div className="container-prose max-w-3xl">
+            <div className="flex items-center gap-3 text-xs text-muted-foreground mb-4">
+              <span className="px-2 py-0.5 rounded-full bg-accent/10 text-accent font-semibold">{dbPost.category}</span>
+              <span className="flex items-center gap-1"><Calendar className="h-3 w-3" />{new Date(dbPost.published_at).toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" })}</span>
+            </div>
+            <h1 className="mb-6">{dbPost.title}</h1>
+            <div
+              className="prose-content space-y-4 text-lg text-foreground/90 leading-relaxed"
+              dangerouslySetInnerHTML={{ __html: renderMarkdown(dbPost.content) }}
+            />
+          </div>
+        </article>
+        <CtaBand />
+      </>
+    );
+  }
+
+  // Fallback: static post
   const post = POSTS.find((p) => p.slug === slug);
   if (!post) return <Navigate to="/blog" replace />;
-  const paragraphs = CONTENT[post.slug] ?? [post.excerpt];
+  const paragraphs = STATIC_CONTENT[post.slug] ?? [post.excerpt];
 
   return (
     <>

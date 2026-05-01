@@ -14,6 +14,69 @@ export type Database = {
   }
   public: {
     Tables: {
+      blog_posts: {
+        Row: {
+          category: string
+          content: string
+          created_at: string
+          excerpt: string
+          id: string
+          published_at: string
+          slug: string
+          status: string
+          title: string
+        }
+        Insert: {
+          category?: string
+          content: string
+          created_at?: string
+          excerpt: string
+          id?: string
+          published_at?: string
+          slug: string
+          status?: string
+          title: string
+        }
+        Update: {
+          category?: string
+          content?: string
+          created_at?: string
+          excerpt?: string
+          id?: string
+          published_at?: string
+          slug?: string
+          status?: string
+          title?: string
+        }
+        Relationships: []
+      }
+      blog_topics: {
+        Row: {
+          angle: string | null
+          created_at: string
+          id: string
+          position: number
+          title: string
+          used_at: string | null
+        }
+        Insert: {
+          angle?: string | null
+          created_at?: string
+          id?: string
+          position?: number
+          title: string
+          used_at?: string | null
+        }
+        Update: {
+          angle?: string | null
+          created_at?: string
+          id?: string
+          position?: number
+          title?: string
+          used_at?: string | null
+        }
+        Relationships: []
+      }
       contact_enquiries: {
         Row: {
           created_at: string
