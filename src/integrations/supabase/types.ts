@@ -16,34 +16,58 @@ export type Database = {
     Tables: {
       blog_posts: {
         Row: {
+          canonical_url: string | null
           category: string
           content: string
           created_at: string
           excerpt: string
           id: string
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          og_description: string | null
+          og_image: string | null
+          og_title: string | null
           published_at: string
+          schema_jsonld: Json | null
           slug: string
           status: string
           title: string
         }
         Insert: {
+          canonical_url?: string | null
           category?: string
           content: string
           created_at?: string
           excerpt: string
           id?: string
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          og_description?: string | null
+          og_image?: string | null
+          og_title?: string | null
           published_at?: string
+          schema_jsonld?: Json | null
           slug: string
           status?: string
           title: string
         }
         Update: {
+          canonical_url?: string | null
           category?: string
           content?: string
           created_at?: string
           excerpt?: string
           id?: string
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          og_description?: string | null
+          og_image?: string | null
+          og_title?: string | null
           published_at?: string
+          schema_jsonld?: Json | null
           slug?: string
           status?: string
           title?: string
