@@ -16,12 +16,13 @@ type Q = { id: string; title: string; choices: Choice[] };
 
 const SERVICES: Choice[] = [
   { label: "Blocked drain or toilet", value: "Blocked drain" },
-  { label: "Hot water issue", value: "Hot water" },
-  { label: "Burst or leaking pipe", value: "Burst pipe" },
+  { label: "CCTV camera inspection", value: "CCTV inspection" },
+  { label: "Drain relining (cracked / collapsed)", value: "Drain relining" },
+  { label: "Burst pipe", value: "Burst pipe" },
   { label: "Hidden water leak", value: "Leak detection" },
-  { label: "Toilet running or broken", value: "Toilet repair" },
-  { label: "Gas fitting / leak", value: "Gas fitting" },
-  { label: "Tap or fixture", value: "Tap repair" },
+  { label: "Gas repair / leak", value: "Gas repair" },
+  { label: "Gas installation", value: "Gas installation" },
+  { label: "Leaking tap or toilet", value: "Leaking tap/toilet" },
   { label: "Something else", value: "Other" },
 ];
 
@@ -41,19 +42,24 @@ const BRANCHES: Record<string, Q[]> = {
       { label: "Smell only", value: "Smell" },
     ]},
   ],
-  "Hot water": [
-    { id: "fuel", title: "What type of system?", choices: [
-      { label: "Gas", value: "Gas" },
-      { label: "Electric", value: "Electric" },
-      { label: "Solar", value: "Solar" },
-      { label: "Heat pump", value: "Heat pump" },
-      { label: "Not sure", value: "Unknown" },
+  "CCTV inspection": [
+    { id: "reason", title: "Why do you need a CCTV inspection?", choices: [
+      { label: "Recurring blockages", value: "Recurring blockage" },
+      { label: "Pre-purchase property check", value: "Pre-purchase" },
+      { label: "Suspect root damage", value: "Root damage" },
+      { label: "Insurance claim", value: "Insurance" },
     ]},
-    { id: "issue", title: "What's happening?", choices: [
-      { label: "No hot water at all", value: "No hot water" },
-      { label: "Not hot enough / runs out fast", value: "Lukewarm" },
-      { label: "Leaking from tank", value: "Leaking" },
-      { label: "Need a new system", value: "Replacement" },
+  ],
+  "Drain relining": [
+    { id: "diagnosed", title: "Has the damage already been diagnosed?", choices: [
+      { label: "Yes — CCTV done, need a quote", value: "Diagnosed" },
+      { label: "No — need inspection first", value: "Not diagnosed" },
+      { label: "Suspected but not confirmed", value: "Suspected" },
+    ]},
+    { id: "length", title: "Roughly how long is the affected section?", choices: [
+      { label: "Under 5 metres", value: "<5m" },
+      { label: "5–15 metres", value: "5-15m" },
+      { label: "15+ metres or unknown", value: "15m+" },
     ]},
   ],
   "Burst pipe": [
@@ -76,27 +82,29 @@ const BRANCHES: Record<string, Q[]> = {
       { label: "Mould or musty smell", value: "Mould" },
     ]},
   ],
-  "Toilet repair": [
-    { id: "issue", title: "What's wrong with the toilet?", choices: [
-      { label: "Won't stop running", value: "Running" },
-      { label: "Won't flush", value: "Won't flush" },
-      { label: "Cracked / leaking", value: "Leaking" },
-      { label: "Want a full replacement", value: "Replacement" },
+  "Gas repair": [
+    { id: "type", title: "What's the issue?", choices: [
+      { label: "Smell gas — possible leak", value: "Gas leak" },
+      { label: "Appliance not working", value: "Appliance fault" },
+      { label: "Pilot light won't stay lit", value: "Pilot light" },
+      { label: "Compliance certificate needed", value: "Compliance" },
     ]},
   ],
-  "Gas fitting": [
-    { id: "type", title: "What do you need?", choices: [
-      { label: "Gas leak — smell gas", value: "Gas leak" },
-      { label: "New appliance install", value: "Install" },
-      { label: "Disconnect / relocate", value: "Disconnect" },
-      { label: "Compliance certificate", value: "Compliance" },
+  "Gas installation": [
+    { id: "appliance", title: "What are you installing?", choices: [
+      { label: "Cooktop / oven", value: "Cooktop" },
+      { label: "Gas hot water unit", value: "Gas hot water" },
+      { label: "Gas heater", value: "Heater" },
+      { label: "Outdoor BBQ / pizza oven", value: "BBQ" },
+      { label: "New gas line", value: "New line" },
     ]},
   ],
-  "Tap repair": [
-    { id: "type", title: "What's the tap doing?", choices: [
-      { label: "Dripping / leaking", value: "Dripping" },
-      { label: "No water / low pressure", value: "Low pressure" },
-      { label: "Want a new tap installed", value: "New tap" },
+  "Leaking tap/toilet": [
+    { id: "fixture", title: "Which is leaking?", choices: [
+      { label: "Tap — dripping", value: "Tap" },
+      { label: "Mixer tap", value: "Mixer" },
+      { label: "Toilet — running", value: "Toilet running" },
+      { label: "Toilet — leaking from base/cistern", value: "Toilet leaking" },
     ]},
   ],
   "Other": [],

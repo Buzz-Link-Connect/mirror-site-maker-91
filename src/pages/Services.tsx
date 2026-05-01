@@ -1,25 +1,25 @@
 import { Link } from "react-router-dom";
-import { Wrench, Droplets, Flame, Search, AlertTriangle, Toilet, Camera, Utensils } from "lucide-react";
+import { Wrench, Droplets, Flame, Search, AlertTriangle, Toilet, Camera, Pipette } from "lucide-react";
 import { Seo } from "@/components/Seo";
 import { CtaBand } from "@/components/CtaBand";
 import { SERVICES } from "@/lib/site";
 
 const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   "blocked-drains": Droplets,
-  "hot-water": Flame,
-  "leak-detection": Search,
-  "gas-fitting": Flame,
-  "emergency": AlertTriangle,
-  "toilet-repairs": Toilet,
   "cctv-drain-inspections": Camera,
-  "dishwasher-installation": Utensils,
+  "drain-relining": Pipette,
+  "burst-pipes": AlertTriangle,
+  "leak-detection": Search,
+  "gas-repairs": Flame,
+  "gas-installations": Flame,
+  "leaking-taps-toilets": Toilet,
 };
 
 const Services = () => (
   <>
     <Seo
       title="Plumbing Services Melbourne | JO Plumbing Australia"
-      description="Full range of plumbing services across Melbourne: blocked drains, hot water, leak detection, gas fitting, toilet repairs, CCTV inspections, dishwasher installs and 24/7 emergency."
+      description="Full range of plumbing services across Melbourne: blocked drains, CCTV inspections, drain relining, burst pipes, leak detection, gas repairs and installations, leaking taps and toilets."
       path="/services"
     />
     <section className="bg-[image:var(--gradient-hero)] text-primary-foreground">

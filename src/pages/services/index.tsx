@@ -1,12 +1,11 @@
 import { ServicePage } from "@/components/ServicePage";
 import drains from "@/assets/service-drains.jpg";
-import hotwater from "@/assets/service-hotwater.jpg";
+import cctv from "@/assets/service-cctv.jpg";
+import relining from "@/assets/service-relining.jpg";
+import burst from "@/assets/service-burst.jpg";
 import leak from "@/assets/service-leak.jpg";
 import gas from "@/assets/service-gas.jpg";
-import emergency from "@/assets/service-emergency.jpg";
-import toilet from "@/assets/service-toilet.jpg";
-import cctv from "@/assets/service-cctv.jpg";
-import dishwasher from "@/assets/service-dishwasher.jpg";
+import taps from "@/assets/service-taps.jpg";
 
 export const BlockedDrains = () => (
   <ServicePage
@@ -21,7 +20,7 @@ export const BlockedDrains = () => (
       "High-pressure water jetting clears tree roots, fats and debris",
       "CCTV drain camera inspection to pinpoint the exact issue",
       "Sewer, stormwater and kitchen drain blockages",
-      "No-dig pipe relining options available",
+      "No-dig drain relining options available",
     ]}
     body={[
       { heading: "What causes blocked drains?", text: "Tree roots, food waste, hair, wet wipes, grease build-up and broken or collapsed pipes are the most common culprits in Melbourne homes — especially in older suburbs with clay pipes." },
@@ -30,33 +29,87 @@ export const BlockedDrains = () => (
     faqs={[
       { q: "How much does it cost to clear a blocked drain?", a: "Most basic blockages are $220–$440. Tougher jobs needing jetting and CCTV are typically $440–$880. You'll always get a fixed quote before we start." },
       { q: "Can you come out today?", a: "Yes — we run same-day service across south-east Melbourne and 24/7 for emergencies." },
-      { q: "What if the pipe is broken?", a: "If our CCTV finds a collapsed or root-damaged pipe, we'll quote both no-dig pipe relining and traditional excavation so you can choose." },
+      { q: "What if the pipe is broken?", a: "If our CCTV finds a collapsed or root-damaged pipe, we'll quote both no-dig drain relining and traditional excavation so you can choose." },
     ]}
   />
 );
 
-export const HotWater = () => (
+export const CCTVDrainInspections = () => (
   <ServicePage
-    slug="hot-water"
-    title="Hot Water Systems"
-    hero="Hot water specialists"
-    image={hotwater}
-    metaTitle="Hot Water Repairs & Installation Melbourne | JO Plumbing"
-    metaDescription="Same-day hot water repairs, replacements and new installs across Melbourne. Gas, electric, solar and heat pump systems from all major brands."
-    intro="No hot water? We carry parts for all major brands and can repair or replace most systems same-day across Melbourne."
+    slug="cctv-drain-inspections"
+    title="CCTV Camera Inspections"
+    hero="See inside your pipes"
+    image={cctv}
+    metaTitle="CCTV Drain Inspection Melbourne | HD Camera Drain Survey | JO Plumbing"
+    metaDescription="HD CCTV drain camera inspections across Melbourne. Pinpoint blockages, root intrusion, cracks and pipe damage — get a recorded survey for insurance or pre-purchase."
+    intro="Stop guessing what's wrong with your drain. Our HD CCTV camera shows exactly what's inside your pipes, so we fix the right thing the first time."
     bullets={[
-      "Repairs to gas, electric, solar and heat pump systems",
-      "New installations and emergency replacements",
-      "All major brands: Rheem, Rinnai, Dux, Bosch and more",
-      "VEU rebate-eligible heat pump installations",
+      "High-definition camera footage you can keep",
+      "Locates blockages, roots, cracks and collapses",
+      "Pre-purchase drain inspections for property buyers",
+      "Insurance-ready reports with imagery",
     ]}
     body={[
-      { heading: "Repair or replace?", text: "If your unit is over 10 years old, leaking from the cylinder or costing a fortune in energy, replacement is usually the smarter choice. We'll give you an honest recommendation." },
-      { heading: "Energy-efficient upgrades", text: "Heat pump and solar hot water systems can dramatically cut your energy bills — and many qualify for Victorian Energy Upgrade rebates." },
+      { heading: "When you need a CCTV inspection", text: "Recurring blockages, slow drains, suspected root intrusion, before you buy a property, or when you want to confirm relining is needed before paying for it." },
+      { heading: "What you get", text: "A walkthrough of the footage on the spot, written findings, and an honest recommendation — no upselling repairs that aren't needed." },
     ]}
     faqs={[
-      { q: "How long does a hot water replacement take?", a: "A like-for-like replacement is usually 2–4 hours. Heat pump or solar conversions take longer — we'll confirm timing in your quote." },
-      { q: "Do you handle the VEU rebate?", a: "Yes, we manage eligible heat pump installations and the rebate paperwork so you only pay the discounted price." },
+      { q: "How much does a CCTV drain inspection cost?", a: "Standard inspections start from $330. Combined inspection-and-jetting jobs are typically $440–$880." },
+      { q: "Can I see the footage?", a: "Yes — we show you on-screen as we go and can email you the recorded footage afterwards." },
+    ]}
+  />
+);
+
+export const DrainRelining = () => (
+  <ServicePage
+    slug="drain-relining"
+    title="Drain Relining"
+    hero="No-dig pipe repair"
+    image={relining}
+    metaTitle="Drain Relining Melbourne | No-Dig Pipe Repair | JO Plumbing"
+    metaDescription="No-dig drain relining across Melbourne. Restore cracked, broken or root-damaged pipes without excavation. 50-year warranty on relined pipes."
+    intro="Cracked or root-damaged drains used to mean digging up your garden, driveway or floors. Not anymore. Drain relining repairs the pipe from the inside — no excavation, no mess, half the cost."
+    bullets={[
+      "No digging — relined through existing access points",
+      "Suitable for cracked, broken and root-damaged pipes",
+      "Up to 50-year warranty on relined sections",
+      "Faster, cleaner and usually cheaper than excavation",
+    ]}
+    body={[
+      { heading: "How drain relining works", text: "We insert a flexible epoxy-resin liner into the damaged pipe, inflate it against the pipe walls, and let it cure. The result is a smooth, seamless new pipe inside the old one — stronger than the original and resistant to root intrusion." },
+      { heading: "When relining is the right choice", text: "If CCTV shows cracks, fractures, displaced joints or root damage but the pipe alignment is intact, relining is almost always faster and cheaper than excavation. We'll show you the footage and explain both options before you decide." },
+    ]}
+    faqs={[
+      { q: "How much does drain relining cost?", a: "Most residential relining jobs are $2,500–$6,500 depending on length and pipe diameter. Compare that to $8,000–$20,000+ for excavation and replacement." },
+      { q: "How long does a relined pipe last?", a: "We provide up to a 50-year warranty on relined sections. The cured-in-place liner is structurally stronger than the original pipe." },
+      { q: "Will my garden or driveway be dug up?", a: "No — that's the whole point. We work through existing access points like inspection openings or gully traps." },
+    ]}
+  />
+);
+
+export const BurstPipes = () => (
+  <ServicePage
+    slug="burst-pipes"
+    title="Burst Pipes"
+    hero="24/7 emergency response"
+    image={burst}
+    metaTitle="Burst Pipe Repair Melbourne | 24/7 Emergency Plumber | JO Plumbing"
+    metaDescription="Burst pipe emergency? Melbourne's 24/7 burst pipe repair team. Fast response, water mains shut-off guidance, on-the-spot repair. No inflated emergency surcharges."
+    intro="A burst pipe can flood a house in minutes. The first thing to do is shut off your mains. Then call us — we run 24/7 across south-east Melbourne with fully-stocked vans and same-hour response for genuine emergencies."
+    bullets={[
+      "24/7 response, every day of the year",
+      "Burst, split, frozen and corroded pipes",
+      "Copper, PEX, PVC and galvanised pipework",
+      "Insurance-ready damage reports supplied",
+    ]}
+    body={[
+      { heading: "What to do first", text: "Turn off your water at the mains shut-off valve (usually near your front fence or meter box). If water has reached electrical outlets or your switchboard, also turn off power at the meter. Then call us — we'll guide you through the rest." },
+      { heading: "How we repair burst pipes", text: "For accessible pipes, most repairs are done within an hour of arrival. For pipes inside walls or under floors, we locate the burst with minimal damage, repair the pipe properly (not a temporary patch), and provide a written report you can send to your insurer." },
+    ]}
+    faqs={[
+      { q: "How fast can you get here?", a: "For most south-east Melbourne suburbs, within the hour for genuine burst-pipe emergencies — day or night." },
+      { q: "Do you charge inflated emergency rates?", a: "No. Our after-hours/emergency call-out is $199 — published openly. The hourly rate and parts are the same as standard jobs. We don't gouge you because it's 2am." },
+      { q: "Will my insurance cover the damage?", a: "Most home insurance policies cover sudden burst-pipe damage. We provide written reports with photos to support your claim." },
     ]}
   />
 );
@@ -87,132 +140,81 @@ export const LeakDetection = () => (
   />
 );
 
-export const GasFitting = () => (
+export const GasRepairs = () => (
   <ServicePage
-    slug="gas-fitting"
-    title="Gas Fitting"
+    slug="gas-repairs"
+    title="Gas Repairs"
     hero="Licensed gas fitters"
     image={gas}
-    metaTitle="Gas Fitter Melbourne | Gas Installation & Leak Repair | JO Plumbing"
-    metaDescription="Licensed Melbourne gas fitters for gas installations, leak repairs, appliance connections and compliance certificates."
-    intro="Gas work is dangerous in the wrong hands. Our fully licensed gas fitters install, repair and certify gas work to Australian standards."
+    metaTitle="Gas Repairs Melbourne | Gas Leak Detection & Appliance Repair | JO Plumbing"
+    metaDescription="Licensed Melbourne gas fitters for gas leak detection, appliance fault repair and certified gas pipework repairs. 24/7 emergency response for suspected gas leaks."
+    intro="Gas faults are dangerous in the wrong hands. Our fully licensed gas fitters detect leaks, repair faulty appliances and certify all work to Australian standards."
     bullets={[
-      "Gas leak detection and repair",
-      "Cooktop, oven and BBQ connections",
-      "New gas line installations",
-      "Compliance certificates issued",
+      "Gas leak detection and certified repair",
+      "Cooktop, oven, heater and hot water unit faults",
+      "Pipework leak repairs and section replacement",
+      "Compliance certificates issued for every job",
     ]}
     body={[
-      { heading: "Suspect a gas leak?", text: "If you smell gas, turn off the meter, ventilate the area and call us immediately. We respond 24/7 to gas emergencies across Melbourne." },
-      { heading: "Appliance installation", text: "From a new gas cooktop to a hot water unit or outdoor BBQ — we connect it safely and certify the work." },
+      { heading: "Suspect a gas leak?", text: "If you smell gas, turn off the meter, ventilate the area, avoid switches and naked flames, and call us immediately. We respond 24/7 to gas emergencies across Melbourne." },
+      { heading: "Common gas appliance faults", text: "Pilot lights that won't stay lit, weak burner flames, ignition failures and unusual smells are all things we diagnose and repair daily — usually same day, with parts on the van." },
     ]}
     faqs={[
-      { q: "Are you licensed gas fitters?", a: "Yes — every gas fitter is fully licensed by the Victorian Building Authority and provides compliance certificates." },
-      { q: "Can you connect my new BBQ?", a: "Absolutely. Natural gas or LPG, we'll run the line and connect it safely." },
+      { q: "Are you licensed gas fitters?", a: "Yes — every gas fitter is fully licensed by the Victorian Building Authority and provides compliance certificates on every job." },
+      { q: "What does a gas leak repair cost?", a: "Detection and minor repairs are usually $220–$550. Larger pipework repairs vary — we'll give you a fixed written quote before any work starts." },
     ]}
   />
 );
 
-export const Emergency = () => (
+export const GasInstallations = () => (
   <ServicePage
-    slug="emergency"
-    title="Emergency Plumbing"
-    hero="Around the clock"
-    image={emergency}
-    metaTitle="24/7 Emergency Plumber Melbourne | Burst Pipes & Blocked Drains | JO Plumbing"
-    metaDescription="Emergency plumber Melbourne — available 24 hours, 7 days. Burst pipes, blocked toilets, no hot water, gas leaks. Fast response across south-east Melbourne."
-    intro="Plumbing emergencies don't wait — and neither do we. Our 24/7 emergency team is on the road around the clock, every day of the year."
+    slug="gas-installations"
+    title="Gas Installations"
+    hero="New gas, done right"
+    image={gas}
+    metaTitle="Gas Installations Melbourne | Cooktops, Hot Water, BBQs | JO Plumbing"
+    metaDescription="Licensed gas installations across Melbourne. New gas lines, cooktop and oven connections, gas hot water units, outdoor BBQ runs. Compliance certificates included."
+    intro="From a new gas cooktop to a full hot water replacement or an outdoor BBQ — we run, connect and certify it all. Every install includes a Victorian Building Authority compliance certificate."
     bullets={[
-      "Burst and leaking pipes",
-      "Blocked toilets and overflowing drains",
-      "No hot water",
-      "Gas leaks and gas appliance faults",
+      "New gas line installations and extensions",
+      "Cooktop, oven and gas heater installs",
+      "Gas hot water unit replacements",
+      "Outdoor BBQ and pizza-oven gas runs",
     ]}
     body={[
-      { heading: "What to do first", text: "Turn off your water at the mains and, for gas issues, shut off the gas meter and ventilate the area. Then call us — we'll talk you through the next steps." },
-      { heading: "Fast, fair pricing", text: "Even at 3am we charge fair, upfront pricing — no inflated emergency surcharges." },
+      { heading: "New appliance installations", text: "Bought a new gas cooktop, oven, heater or hot water unit? We'll connect it safely, pressure-test the line, and issue your compliance certificate. Most installs are completed in a single visit." },
+      { heading: "Outdoor gas runs", text: "Adding a BBQ, pizza oven or outdoor heater? We'll run a dedicated, certified gas line from your meter — neatly routed and protected against weather and damage." },
     ]}
     faqs={[
-      { q: "How fast can you get here?", a: "For most south-east Melbourne suburbs, within the hour for genuine emergencies." },
-      { q: "Do you charge extra at night?", a: "Our after-hours rate is published on our pricing page. We don't sting you with surprise emergency surcharges." },
+      { q: "How much does a new gas appliance install cost?", a: "Cooktop or BBQ connections are typically $220–$480. New gas line runs vary based on distance and access — we'll give you a fixed quote on site." },
+      { q: "Do I get a compliance certificate?", a: "Yes — every gas installation includes the Victorian Building Authority compliance certificate, supplied to you within 7 days." },
     ]}
   />
 );
 
-export const ToiletRepairs = () => (
+export const LeakingTapsToilets = () => (
   <ServicePage
-    slug="toilet-repairs"
-    title="Toilet Repairs"
-    hero="Toilet specialists"
-    image={toilet}
-    metaTitle="Toilet Repairs Melbourne | Same-Day Toilet Plumber | JO Plumbing"
-    metaDescription="Fast toilet repairs across Melbourne. Running, blocked, leaking or wobbly toilets fixed today. New toilet suite installations and replacements."
-    intro="A running, blocked or leaking toilet wastes water and gets old fast. We fix and replace toilets across Melbourne with same-day service."
+    slug="leaking-taps-toilets"
+    title="Leaking Taps & Toilets"
+    hero="The everyday fixes"
+    image={taps}
+    metaTitle="Leaking Tap & Toilet Repairs Melbourne | Same-Day Service | JO Plumbing"
+    metaDescription="Dripping taps, running toilets, leaking cisterns — fixed properly the first time. Same-day Melbourne plumber service. Fixed quotes, no surprise fees."
+    intro="A dripping tap can waste 20,000 litres a year. A running toilet can double your water bill. We fix both properly — not band-aid repairs that fail in three months."
     bullets={[
-      "Running and continuously refilling toilets",
-      "Blocked toilet clearing",
-      "Leaking cisterns and seals",
-      "New toilet suite supply and installation",
+      "Dripping and seized taps — washers, cartridges, full replacement",
+      "Running, ghost-flushing or constantly refilling toilets",
+      "Leaking cisterns, seals and pan connectors",
+      "Mixer tap replacements and upgrades",
     ]}
     body={[
-      { heading: "The most common toilet problems", text: "Worn flush valves, perished seals and dodgy fill valves cause most issues. Replacing the right part fixes the problem properly — not band-aid repairs." },
-      { heading: "New toilet installation", text: "Upgrading? We supply and install full toilet suites from leading brands, including back-to-wall and wall-hung options." },
+      { heading: "The most common tap problems", text: "Worn washers, perished O-rings and damaged ceramic cartridges cause most drips. We carry parts for every major brand on the van — most jobs are fixed in a single visit." },
+      { heading: "Why your toilet keeps running", text: "Almost always a faulty inlet valve, outlet valve or flush-button mechanism. Replacing the right part fixes it permanently — typically $180–$320 including parts and labour." },
     ]}
     faqs={[
+      { q: "How much does a leaking tap repair cost?", a: "A standard tap washer replacement is $120–$180. Cartridge replacement on a mixer is $180–$280. Full tap replacement varies by fixture." },
       { q: "Why does my toilet keep running?", a: "Usually a faulty flush valve or fill valve. Both are quick fixes — typically $180–$320 including parts." },
-      { q: "Can you install a new toilet I bought?", a: "Yes — we'll install your supplied toilet, or supply and install a quality unit if you prefer." },
-    ]}
-  />
-);
-
-export const CCTVDrainInspections = () => (
-  <ServicePage
-    slug="cctv-drain-inspections"
-    title="CCTV Drain Inspections"
-    hero="See inside your pipes"
-    image={cctv}
-    metaTitle="CCTV Drain Inspection Melbourne | HD Camera Drain Survey | JO Plumbing"
-    metaDescription="HD CCTV drain camera inspections across Melbourne. Pinpoint blockages, root intrusion, cracks and pipe damage — get a recorded survey for insurance or pre-purchase."
-    intro="Stop guessing what's wrong with your drain. Our HD CCTV camera shows exactly what's inside your pipes, so we fix the right thing the first time."
-    bullets={[
-      "High-definition camera footage you can keep",
-      "Locates blockages, roots, cracks and collapses",
-      "Pre-purchase drain inspections for property buyers",
-      "Insurance-ready reports with imagery",
-    ]}
-    body={[
-      { heading: "When you need a CCTV inspection", text: "Recurring blockages, slow drains, suspected root intrusion, before you buy a property, or when you want to confirm relining is needed before paying for it." },
-      { heading: "What you get", text: "A walkthrough of the footage on the spot, written findings, and an honest recommendation — no upselling repairs that aren't needed." },
-    ]}
-    faqs={[
-      { q: "How much does a CCTV drain inspection cost?", a: "Standard inspections start from $330. Combined inspection-and-jetting jobs are typically $440–$880." },
-      { q: "Can I see the footage?", a: "Yes — we show you on-screen as we go and can email you the recorded footage afterwards." },
-    ]}
-  />
-);
-
-export const DishwasherInstallation = () => (
-  <ServicePage
-    slug="dishwasher-installation"
-    title="Dishwasher Installation"
-    hero="Safe certified installs"
-    image={dishwasher}
-    metaTitle="Dishwasher Installation Melbourne | Licensed Plumber | JO Plumbing"
-    metaDescription="Professional dishwasher installation across Melbourne. Safe water connection, drain hose, isolation tap and full leak test. Old dishwasher disconnection too."
-    intro="Bought a new dishwasher? We'll install it safely and properly with the right isolation tap, drain connection and a full leak test before we leave."
-    bullets={[
-      "All major brands — freestanding and integrated",
-      "Isolation tap fitted for easy future service",
-      "Drain hose and waste connection done to standard",
-      "Old dishwasher disconnection and removal optional",
-    ]}
-    body={[
-      { heading: "Why use a licensed plumber?", text: "A bad dishwasher install is one of the most common causes of kitchen flooding we see. A proper isolation valve, secured drain hose and pressure-tested connection saves you years of headaches." },
-      { heading: "Standard install timing", text: "Most dishwasher installs take 60–90 minutes including the leak test. We can usually book you in within a day or two." },
-    ]}
-    faqs={[
-      { q: "How much does dishwasher installation cost?", a: "Typically $220–$380 depending on whether an isolation tap and drain connection already exist." },
-      { q: "Can you take the old one away?", a: "Yes — we can disconnect and remove your old unit for an additional fee." },
+      { q: "Can you replace a leaking toilet entirely?", a: "Yes — we supply and install full toilet suites from leading brands. Like-for-like replacements are typically $650–$1,200." },
     ]}
   />
 );

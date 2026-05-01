@@ -17,8 +17,8 @@ import Estimate from "./pages/Estimate";
 import SuburbPage from "./pages/SuburbPage";
 import NotFound from "./pages/NotFound";
 import {
-  BlockedDrains, HotWater, LeakDetection, GasFitting, Emergency,
-  ToiletRepairs, CCTVDrainInspections, DishwasherInstallation,
+  BlockedDrains, CCTVDrainInspections, DrainRelining, BurstPipes,
+  LeakDetection, GasRepairs, GasInstallations, LeakingTapsToilets,
 } from "./pages/services";
 
 const queryClient = new QueryClient();
@@ -31,13 +31,13 @@ const router = createBrowserRouter([
       { path: "/about", element: <About /> },
       { path: "/services", element: <Services /> },
       { path: "/services/blocked-drains", element: <BlockedDrains /> },
-      { path: "/services/hot-water", element: <HotWater /> },
-      { path: "/services/leak-detection", element: <LeakDetection /> },
-      { path: "/services/gas-fitting", element: <GasFitting /> },
-      { path: "/services/emergency", element: <Emergency /> },
-      { path: "/services/toilet-repairs", element: <ToiletRepairs /> },
       { path: "/services/cctv-drain-inspections", element: <CCTVDrainInspections /> },
-      { path: "/services/dishwasher-installation", element: <DishwasherInstallation /> },
+      { path: "/services/drain-relining", element: <DrainRelining /> },
+      { path: "/services/burst-pipes", element: <BurstPipes /> },
+      { path: "/services/leak-detection", element: <LeakDetection /> },
+      { path: "/services/gas-repairs", element: <GasRepairs /> },
+      { path: "/services/gas-installations", element: <GasInstallations /> },
+      { path: "/services/leaking-taps-toilets", element: <LeakingTapsToilets /> },
       { path: "/areas", element: <Areas /> },
       { path: "/areas/:slug", element: <SuburbPage /> },
       { path: "/pricing", element: <Pricing /> },
