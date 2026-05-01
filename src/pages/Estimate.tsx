@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { z } from "zod";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Check, Loader2, Phone } from "lucide-react";
@@ -11,9 +11,106 @@ import { SITE } from "@/lib/site";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
-const PROBLEMS = ["Blocked drain", "Hot water", "Burst pipe", "Leak detection", "Toilet repair", "Gas fitting", "Tap repair", "Other"];
-const PROPERTY = ["House", "Apartment / Unit", "Townhouse", "Commercial", "Strata"];
-const URGENCY = [
+type Choice = { label: string; value: string };
+type Q = { id: string; title: string; choices: Choice[] };
+
+const SERVICES: Choice[] = [
+  { label: "Blocked drain or toilet", value: "Blocked drain" },
+  { label: "Hot water issue", value: "Hot water" },
+  { label: "Burst or leaking pipe", value: "Burst pipe" },
+  { label: "Hidden water leak", value: "Leak detection" },
+  { label: "Toilet running or broken", value: "Toilet repair" },
+  { label: "Gas fitting / leak", value: "Gas fitting" },
+  { label: "Tap or fixture", value: "Tap repair" },
+  { label: "Something else", value: "Other" },
+];
+
+// Smart branching by service
+const BRANCHES: Record<string, Q[]> = {
+  "Blocked drain": [
+    { id: "fixture", title: "Which fixture is blocked?", choices: [
+      { label: "Toilet", value: "Toilet" },
+      { label: "Sink / basin", value: "Sink" },
+      { label: "Shower / bath", value: "Shower" },
+      { label: "Outside drain / gully", value: "Outside drain" },
+      { label: "Multiple fixtures", value: "Multiple" },
+    ]},
+    { id: "water_backup", title: "Is water backing up or overflowing?", choices: [
+      { label: "Yes — overflowing now", value: "Yes" },
+      { label: "Slow drain only", value: "Slow" },
+      { label: "Smell only", value: "Smell" },
+    ]},
+  ],
+  "Hot water": [
+    { id: "fuel", title: "What type of system?", choices: [
+      { label: "Gas", value: "Gas" },
+      { label: "Electric", value: "Electric" },
+      { label: "Solar", value: "Solar" },
+      { label: "Heat pump", value: "Heat pump" },
+      { label: "Not sure", value: "Unknown" },
+    ]},
+    { id: "issue", title: "What's happening?", choices: [
+      { label: "No hot water at all", value: "No hot water" },
+      { label: "Not hot enough / runs out fast", value: "Lukewarm" },
+      { label: "Leaking from tank", value: "Leaking" },
+      { label: "Need a new system", value: "Replacement" },
+    ]},
+  ],
+  "Burst pipe": [
+    { id: "location", title: "Where is the burst?", choices: [
+      { label: "Inside the house", value: "Inside" },
+      { label: "Wall / ceiling", value: "Wall/Ceiling" },
+      { label: "Outside / yard", value: "Outside" },
+      { label: "Under the floor", value: "Under floor" },
+    ]},
+    { id: "water_off", title: "Have you turned the water off at the meter?", choices: [
+      { label: "Yes", value: "Yes" },
+      { label: "No — need help", value: "No" },
+    ]},
+  ],
+  "Leak detection": [
+    { id: "signs", title: "What's the sign of the leak?", choices: [
+      { label: "High water bill", value: "High bill" },
+      { label: "Damp wall / ceiling stain", value: "Damp patch" },
+      { label: "Sound of running water", value: "Running sound" },
+      { label: "Mould or musty smell", value: "Mould" },
+    ]},
+  ],
+  "Toilet repair": [
+    { id: "issue", title: "What's wrong with the toilet?", choices: [
+      { label: "Won't stop running", value: "Running" },
+      { label: "Won't flush", value: "Won't flush" },
+      { label: "Cracked / leaking", value: "Leaking" },
+      { label: "Want a full replacement", value: "Replacement" },
+    ]},
+  ],
+  "Gas fitting": [
+    { id: "type", title: "What do you need?", choices: [
+      { label: "Gas leak — smell gas", value: "Gas leak" },
+      { label: "New appliance install", value: "Install" },
+      { label: "Disconnect / relocate", value: "Disconnect" },
+      { label: "Compliance certificate", value: "Compliance" },
+    ]},
+  ],
+  "Tap repair": [
+    { id: "type", title: "What's the tap doing?", choices: [
+      { label: "Dripping / leaking", value: "Dripping" },
+      { label: "No water / low pressure", value: "Low pressure" },
+      { label: "Want a new tap installed", value: "New tap" },
+    ]},
+  ],
+  "Other": [],
+};
+
+const PROPERTY: Choice[] = [
+  { label: "House", value: "House" },
+  { label: "Apartment / Unit", value: "Apartment" },
+  { label: "Townhouse", value: "Townhouse" },
+  { label: "Commercial", value: "Commercial" },
+  { label: "Strata", value: "Strata" },
+];
+
+const URGENCY: Choice[] = [
   { label: "Emergency — now", value: "emergency" },
   { label: "Today / same-day", value: "today" },
   { label: "This week", value: "week" },
@@ -30,27 +127,47 @@ const detailsSchema = z.object({
 
 const Estimate = () => {
   const [step, setStep] = useState(0);
-  const [data, setData] = useState({
-    problem: "", property: "", urgency: "",
-    name: "", email: "", phone: "", suburb: "", message: "",
-  });
+  const [service, setService] = useState("");
+  const [branchAnswers, setBranchAnswers] = useState<Record<string, string>>({});
+  const [property, setProperty] = useState("");
+  const [urgency, setUrgency] = useState("");
+  const [details, setDetails] = useState({ name: "", email: "", phone: "", suburb: "", message: "" });
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
 
-  const next = () => setStep((s) => s + 1);
+  const branchQuestions = useMemo(() => (service ? BRANCHES[service] || [] : []), [service]);
+
+  // Step layout: 0=service, then N branch questions, then property, urgency, details
+  const totalSteps = 1 + branchQuestions.length + 3;
+  const propertyStep = 1 + branchQuestions.length;
+  const urgencyStep = propertyStep + 1;
+  const detailsStep = urgencyStep + 1;
+
+  const next = () => setStep((s) => Math.min(totalSteps - 1, s + 1));
   const back = () => setStep((s) => Math.max(0, s - 1));
 
   const submit = async () => {
-    const parsed = detailsSchema.safeParse(data);
+    const parsed = detailsSchema.safeParse(details);
     if (!parsed.success) { toast.error(parsed.error.issues[0].message); return; }
     setLoading(true);
-    const summary = `Problem: ${data.problem}\nProperty: ${data.property}\nUrgency: ${data.urgency}\n\n${data.message || ""}`.trim();
-    const { error } = await supabase.from("contact_enquiries").insert({
-      name: parsed.data.name, email: parsed.data.email, phone: parsed.data.phone,
-      suburb: parsed.data.suburb, service: data.problem, message: summary, source: "estimate-funnel",
+
+    const { data, error } = await supabase.functions.invoke("submit-lead", {
+      body: {
+        ...parsed.data,
+        service,
+        property,
+        urgency,
+        answers: branchAnswers,
+        source: "estimate-funnel",
+      },
     });
+
     setLoading(false);
-    if (error) { toast.error("Couldn't submit. Please call us instead."); return; }
+    if (error) {
+      console.error(error);
+      toast.error("Couldn't submit. Please call us instead.");
+      return;
+    }
     setDone(true);
   };
 
@@ -65,7 +182,7 @@ const Estimate = () => {
             </div>
             <h1 className="mb-4">Got it — we're on the way</h1>
             <p className="text-muted-foreground text-lg mb-8">
-              We've received your request and a licensed plumber will be in touch within minutes during business hours. For emergencies right now, please call.
+              We've received your request and a licensed plumber will be in touch within minutes during business hours. Check your email for a confirmation. For emergencies right now, please call.
             </p>
             <Button asChild size="lg" className="bg-accent hover:bg-accent/90">
               <a href={`tel:${SITE.phone.replace(/\s/g,"")}`}><Phone className="mr-2 h-4 w-4" />Call {SITE.phoneDisplay}</a>
@@ -76,11 +193,101 @@ const Estimate = () => {
     );
   }
 
-  const steps = ["Problem", "Property", "Urgency", "Details"];
-  const canNext =
-    (step === 0 && data.problem) ||
-    (step === 1 && data.property) ||
-    (step === 2 && data.urgency);
+  // Decide which question to render based on step
+  const renderStep = () => {
+    if (step === 0) {
+      return (
+        <div>
+          <h2 className="text-xl mb-5">What's the problem?</h2>
+          <div className="grid sm:grid-cols-2 gap-2">
+            {SERVICES.map((p) => (
+              <button key={p.value} type="button"
+                onClick={() => { setService(p.value); setBranchAnswers({}); setTimeout(next, 150); }}
+                className={`p-4 rounded-lg border-2 text-left text-sm font-medium transition-all ${
+                  service === p.value ? "border-accent bg-accent/5 text-accent" : "border-border hover:border-accent/50"
+                }`}>{p.label}</button>
+            ))}
+          </div>
+        </div>
+      );
+    }
+    if (step > 0 && step < propertyStep) {
+      const q = branchQuestions[step - 1];
+      return (
+        <div>
+          <h2 className="text-xl mb-5">{q.title}</h2>
+          <div className="grid sm:grid-cols-2 gap-2">
+            {q.choices.map((c) => (
+              <button key={c.value} type="button"
+                onClick={() => { setBranchAnswers({ ...branchAnswers, [q.id]: c.value }); setTimeout(next, 150); }}
+                className={`p-4 rounded-lg border-2 text-left text-sm font-medium transition-all ${
+                  branchAnswers[q.id] === c.value ? "border-accent bg-accent/5 text-accent" : "border-border hover:border-accent/50"
+                }`}>{c.label}</button>
+            ))}
+          </div>
+        </div>
+      );
+    }
+    if (step === propertyStep) {
+      return (
+        <div>
+          <h2 className="text-xl mb-5">What kind of property?</h2>
+          <div className="grid sm:grid-cols-2 gap-2">
+            {PROPERTY.map((p) => (
+              <button key={p.value} type="button"
+                onClick={() => { setProperty(p.value); setTimeout(next, 150); }}
+                className={`p-4 rounded-lg border-2 text-left text-sm font-medium transition-all ${
+                  property === p.value ? "border-accent bg-accent/5 text-accent" : "border-border hover:border-accent/50"
+                }`}>{p.label}</button>
+            ))}
+          </div>
+        </div>
+      );
+    }
+    if (step === urgencyStep) {
+      return (
+        <div>
+          <h2 className="text-xl mb-5">How urgent is it?</h2>
+          <div className="space-y-2">
+            {URGENCY.map((u) => (
+              <button key={u.value} type="button"
+                onClick={() => { setUrgency(u.value); setTimeout(next, 150); }}
+                className={`w-full p-4 rounded-lg border-2 text-left text-sm font-medium transition-all ${
+                  urgency === u.value ? "border-accent bg-accent/5 text-accent" : "border-border hover:border-accent/50"
+                }`}>{u.label}</button>
+            ))}
+          </div>
+        </div>
+      );
+    }
+    // details
+    return (
+      <div>
+        <h2 className="text-xl mb-5">Where do we send the quote?</h2>
+        <div className="grid sm:grid-cols-2 gap-4">
+          <div><Label htmlFor="name">Name *</Label><Input id="name" value={details.name} onChange={(e) => setDetails({ ...details, name: e.target.value })} /></div>
+          <div><Label htmlFor="phone">Phone *</Label><Input id="phone" value={details.phone} onChange={(e) => setDetails({ ...details, phone: e.target.value })} /></div>
+          <div><Label htmlFor="email">Email *</Label><Input id="email" type="email" value={details.email} onChange={(e) => setDetails({ ...details, email: e.target.value })} /></div>
+          <div><Label htmlFor="suburb">Suburb *</Label><Input id="suburb" value={details.suburb} onChange={(e) => setDetails({ ...details, suburb: e.target.value })} /></div>
+        </div>
+        <div className="mt-4">
+          <Label htmlFor="message">Anything else? (optional)</Label>
+          <Textarea id="message" rows={3} value={details.message} onChange={(e) => setDetails({ ...details, message: e.target.value })} placeholder="Photos help — mention if you can text/email any." />
+        </div>
+        <Button onClick={submit} disabled={loading} size="lg" className="w-full mt-6 bg-accent hover:bg-accent/90">
+          {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+          Send my estimate request
+        </Button>
+      </div>
+    );
+  };
+
+  // Progress label
+  const progressLabel = step === 0 ? "Problem"
+    : step < propertyStep ? "Details"
+    : step === propertyStep ? "Property"
+    : step === urgencyStep ? "Urgency"
+    : "Contact";
 
   return (
     <>
@@ -97,82 +304,23 @@ const Estimate = () => {
             <p className="text-muted-foreground">Takes 30 seconds. No obligation.</p>
           </div>
 
-          {/* Progress */}
-          <div className="flex gap-2 mb-8">
-            {steps.map((label, i) => (
-              <div key={label} className="flex-1">
-                <div className={`h-1.5 rounded-full ${i <= step ? "bg-accent" : "bg-border"}`} />
-                <p className={`text-xs mt-2 text-center ${i <= step ? "text-accent font-semibold" : "text-muted-foreground"}`}>{label}</p>
-              </div>
-            ))}
+          {/* Progress bar */}
+          <div className="mb-8">
+            <div className="flex justify-between text-xs text-muted-foreground mb-2">
+              <span className="font-semibold text-accent">{progressLabel}</span>
+              <span>Step {step + 1} of {totalSteps}</span>
+            </div>
+            <div className="h-1.5 bg-border rounded-full overflow-hidden">
+              <div className="h-full bg-accent transition-all" style={{ width: `${((step + 1) / totalSteps) * 100}%` }} />
+            </div>
           </div>
 
           <div className="bg-card border border-border rounded-2xl shadow-[var(--shadow-elevated)] p-6 sm:p-8">
-            {step === 0 && (
-              <div>
-                <h2 className="text-xl mb-5">What's the problem?</h2>
-                <div className="grid sm:grid-cols-2 gap-2">
-                  {PROBLEMS.map((p) => (
-                    <button key={p} type="button" onClick={() => { setData({ ...data, problem: p }); setTimeout(next, 150); }}
-                      className={`p-4 rounded-lg border-2 text-left text-sm font-medium transition-all ${
-                        data.problem === p ? "border-accent bg-accent/5 text-accent" : "border-border hover:border-accent/50"
-                      }`}>{p}</button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {step === 1 && (
-              <div>
-                <h2 className="text-xl mb-5">What kind of property?</h2>
-                <div className="grid sm:grid-cols-2 gap-2">
-                  {PROPERTY.map((p) => (
-                    <button key={p} type="button" onClick={() => { setData({ ...data, property: p }); setTimeout(next, 150); }}
-                      className={`p-4 rounded-lg border-2 text-left text-sm font-medium transition-all ${
-                        data.property === p ? "border-accent bg-accent/5 text-accent" : "border-border hover:border-accent/50"
-                      }`}>{p}</button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {step === 2 && (
-              <div>
-                <h2 className="text-xl mb-5">How urgent is it?</h2>
-                <div className="space-y-2">
-                  {URGENCY.map((u) => (
-                    <button key={u.value} type="button" onClick={() => { setData({ ...data, urgency: u.value }); setTimeout(next, 150); }}
-                      className={`w-full p-4 rounded-lg border-2 text-left text-sm font-medium transition-all ${
-                        data.urgency === u.value ? "border-accent bg-accent/5 text-accent" : "border-border hover:border-accent/50"
-                      }`}>{u.label}</button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {step === 3 && (
-              <div>
-                <h2 className="text-xl mb-5">Where do we send the quote?</h2>
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div><Label htmlFor="name">Name *</Label><Input id="name" value={data.name} onChange={(e) => setData({ ...data, name: e.target.value })} /></div>
-                  <div><Label htmlFor="phone">Phone *</Label><Input id="phone" value={data.phone} onChange={(e) => setData({ ...data, phone: e.target.value })} /></div>
-                  <div><Label htmlFor="email">Email *</Label><Input id="email" type="email" value={data.email} onChange={(e) => setData({ ...data, email: e.target.value })} /></div>
-                  <div><Label htmlFor="suburb">Suburb *</Label><Input id="suburb" value={data.suburb} onChange={(e) => setData({ ...data, suburb: e.target.value })} /></div>
-                </div>
-                <div className="mt-4">
-                  <Label htmlFor="message">Anything else? (optional)</Label>
-                  <Textarea id="message" rows={3} value={data.message} onChange={(e) => setData({ ...data, message: e.target.value })} placeholder="Photos help — mention if you can text/email any." />
-                </div>
-                <Button onClick={submit} disabled={loading} size="lg" className="w-full mt-6 bg-accent hover:bg-accent/90">
-                  {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-                  Send my estimate request
-                </Button>
-              </div>
-            )}
+            {renderStep()}
 
             <div className="flex justify-between mt-6 pt-4 border-t border-border">
               <Button variant="ghost" onClick={back} disabled={step === 0}><ArrowLeft className="mr-1 h-4 w-4" />Back</Button>
-              {step < 3 && <Button onClick={next} disabled={!canNext}>Next<ArrowRight className="ml-1 h-4 w-4" /></Button>}
+              {step < detailsStep && step !== 0 && step !== propertyStep && step !== urgencyStep && step >= propertyStep === false && null}
             </div>
           </div>
 
