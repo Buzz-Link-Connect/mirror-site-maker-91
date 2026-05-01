@@ -307,6 +307,42 @@ const Pricing = () => (
             re-quote in writing — you decide before any extra work or extra cost happens.
           </p>
         </div>
+
+        {/* Job readiness checklist download */}
+        <div className="mt-8 p-6 md:p-7 bg-gradient-to-br from-primary to-primary/90 text-primary-foreground rounded-xl">
+          <div className="flex flex-col md:flex-row md:items-center gap-5">
+            <div className="flex-shrink-0 h-14 w-14 rounded-lg bg-accent/20 flex items-center justify-center">
+              <ClipboardCheck className="h-7 w-7 text-accent" />
+            </div>
+            <div className="flex-1">
+              <p className="eyebrow text-accent mb-1">Free download</p>
+              <h3 className="text-xl md:text-2xl font-bold mb-2">Job readiness checklist (PDF)</h3>
+              <p className="text-primary-foreground/85 text-sm md:text-base">
+                Five minutes of prep keeps your call-out short and your quote accurate. Covers access points, appliance
+                details, photos to take, and parking/gate access — everything we need to quote and finish in one visit.
+              </p>
+            </div>
+            <div className="flex-shrink-0 flex flex-col sm:flex-row md:flex-col gap-2">
+              <a
+                href="/jo-plumbing-job-readiness-checklist.pdf"
+                download
+                className="inline-flex items-center justify-center gap-2 bg-accent text-accent-foreground hover:bg-accent/90 font-semibold rounded-md h-11 px-5 transition-colors"
+              >
+                <Download className="h-4 w-4" />
+                Download PDF
+              </a>
+              <a
+                href="/jo-plumbing-job-readiness-checklist.pdf"
+                target="_blank"
+                rel="noopener"
+                className="inline-flex items-center justify-center gap-2 border border-primary-foreground/30 hover:bg-primary-foreground/10 font-medium rounded-md h-11 px-5 transition-colors text-sm"
+              >
+                <FileText className="h-4 w-4" />
+                Preview
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
