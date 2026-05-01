@@ -192,9 +192,13 @@ const Pricing = () => (
     <section className="bg-secondary section">
       <div className="container-prose">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <p className="eyebrow">Step 2 — the job itself</p>
-          <h2 className="mb-3">Real prices for common jobs</h2>
-          <p className="text-muted-foreground">These are the actual ranges we charge across Melbourne's eastern suburbs. Your written quote is always fixed before work starts.</p>
+          <p className="eyebrow">Step 2 — estimate ranges for common jobs</p>
+          <h2 className="mb-3">Estimate prices for common jobs</h2>
+          <p className="text-muted-foreground">
+            All figures below are <strong>estimate ranges</strong> based on the average Victorian /
+            Melbourne plumbing market (verified April 2026). Your actual price is always confirmed in
+            a fixed written quote on site, before any work starts.
+          </p>
         </div>
         <div className="bg-card rounded-xl border border-border overflow-hidden max-w-3xl mx-auto">
           {COMMON.map((c, i) => (
@@ -207,8 +211,13 @@ const Pricing = () => (
             </div>
           ))}
         </div>
-        <p className="text-center text-sm text-muted-foreground mt-6">
-          Need something specific? <Link to="/estimate" className="text-accent hover:underline">Get an instant estimate</Link> or call <a className="text-accent hover:underline" href={`tel:${SITE.phone.replace(/\s/g,"")}`}>{SITE.phone}</a>.
+        <p className="text-center text-xs text-muted-foreground mt-4 max-w-3xl mx-auto px-4">
+          <strong>Estimates only.</strong> Ranges reflect the Victorian residential plumbing market average (Apr 2026)
+          and include GST, standard labour and parts. Final pricing depends on access, parts brand, compliance
+          requirements and what's behind the wall — confirmed in a fixed written quote on site.
+        </p>
+        <p className="text-center text-sm text-muted-foreground mt-4">
+          Need something specific? <Link to="/estimate" className="text-accent hover:underline">Get an instant estimate</Link> or call <a className="text-accent hover:underline" href={`tel:${SITE.phone.replace(/\s/g,"")}`}>{SITE.phoneDisplay}</a>.
         </p>
       </div>
     </section>
