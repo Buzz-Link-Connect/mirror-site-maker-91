@@ -54,6 +54,30 @@
       }
     }
     </script>
+
+    <!-- Search Atlas OTTO Pixel -->
+    <script>
+      (function (s, e, a, r, c, h, l, o, g, y) {
+        s["SearchAtlasOttoObject"] = c;
+        (s[c] =
+          s[c] ||
+          function () {
+            (s[c].q = s[c].q || []).push(arguments);
+          }),
+          (s[c].l = 1 * new Date());
+        (h = e.createElement(a)), (l = e.getElementsByTagName(a)[0]);
+        h.async = 1;
+        h.src = r;
+        l.parentNode.insertBefore(h, l);
+      })(
+        window,
+        document,
+        "script",
+        "https://sa.searchatlas.com/api/v2/otto-url-handler/REPLACE_WITH_OTTO_UUID/?nowprocket",
+        "sa_otto"
+      );
+    </script>
+    <!-- End Search Atlas OTTO Pixel -->
   </head>
   <body>
     <div id="root"></div>
