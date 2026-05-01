@@ -9,7 +9,7 @@ const Areas = () => (
   <>
     <Seo
       title="Service Areas | Plumbers Across South-East Melbourne | JO Plumbing"
-      description="JO Plumbing services suburbs right across Melbourne's eastern suburbs — Dandenong, Berwick, Cranbourne, Frankston, Mornington, Glen Waverley, Brighton and beyond."
+      description="J.O. Plumbing services suburbs right across Melbourne's eastern suburbs — Forest Hill, Box Hill, Blackburn, Ringwood, Glen Waverley, Camberwell, Doncaster, Croydon and beyond."
       path="/areas"
     />
     <section className="bg-[image:var(--gradient-hero)] text-primary-foreground">
