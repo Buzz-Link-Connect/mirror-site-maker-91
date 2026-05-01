@@ -11,15 +11,17 @@ export const SITE = {
   state: "VIC",
 };
 
+// Services in the order JO Plumbing prioritises them.
+// This order drives the header, footer, services page, suburb pages and homepage.
 export const SERVICES = [
-  { slug: "blocked-drains", title: "Blocked Drains", short: "High-pressure jetting & CCTV diagnosis to clear any blockage, fast." },
-  { slug: "hot-water", title: "Hot Water Systems", short: "Repairs, replacements and new installs — gas, electric, solar & heat pump." },
-  { slug: "leak-detection", title: "Leak Detection", short: "Non-invasive thermal & acoustic detection to find hidden leaks." },
-  { slug: "gas-fitting", title: "Gas Fitting", short: "Licensed gas installation, leak repair and appliance connection." },
-  { slug: "emergency", title: "Emergency Plumbing", short: "Burst pipes, no hot water, blocked toilets — 24/7 across Melbourne." },
-  { slug: "toilet-repairs", title: "Toilet Repairs", short: "Running, blocked or broken toilets repaired and replaced same day." },
-  { slug: "cctv-drain-inspections", title: "CCTV Drain Inspections", short: "See exactly what's inside your drains with HD camera inspections." },
-  { slug: "dishwasher-installation", title: "Dishwasher Installation", short: "Safe, certified dishwasher installs and disconnections." },
+  { slug: "blocked-drains", title: "Blocked Drains", short: "Same-day clearing for blocked sinks, toilets, sewer and stormwater drains." },
+  { slug: "cctv-drain-inspections", title: "CCTV Camera Inspections", short: "HD camera surveys to pinpoint blockages, roots, cracks and pipe damage." },
+  { slug: "drain-relining", title: "Drain Relining", short: "No-dig pipe repair — restore broken or root-damaged drains without excavation." },
+  { slug: "burst-pipes", title: "Burst Pipes", short: "24/7 emergency response for burst, split or leaking pipes — fast." },
+  { slug: "leak-detection", title: "Leak Detection", short: "Non-invasive thermal & acoustic detection to find hidden water leaks." },
+  { slug: "gas-repairs", title: "Gas Repairs", short: "Licensed gas leak detection, appliance fault finding and certified repairs." },
+  { slug: "gas-installations", title: "Gas Installations", short: "New gas lines, cooktops, hot water units and BBQs — installed and certified." },
+  { slug: "leaking-taps-toilets", title: "Leaking Taps & Toilets", short: "Running toilets, dripping taps, leaking cisterns — fixed properly, fast." },
 ] as const;
 
 // South East Melbourne suburbs
