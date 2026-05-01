@@ -24,7 +24,7 @@ const Home = () => (
   <>
     <Seo
       title="Plumber Melbourne | 24/7 Emergency Plumbing | JO Plumbing Australia"
-      description="Licensed Melbourne plumbers available 24/7. Blocked drains, hot water, gas fitting, leak detection and emergency repairs. Upfront pricing, same-day service across south-east Melbourne."
+      description="Licensed Melbourne plumbers available 24/7. Blocked drains, CCTV inspections, drain relining, burst pipes, leak detection and gas work. Upfront pricing, same-day service across south-east Melbourne."
       path="/"
       jsonLd={{ "@context": "https://schema.org", "@graph": [localBusinessSchema, faqSchema(FAQS)] }}
     />
@@ -36,7 +36,7 @@ const Home = () => (
       <div className="container-prose relative py-20 md:py-32 text-primary-foreground">
         <p className="eyebrow text-accent">Melbourne's trusted plumbers · 24/7</p>
         <h1 className="text-primary-foreground max-w-3xl mb-5">
-          Burst pipe? Blocked drain? No hot water? We'll be there fast.
+          Burst pipe? Blocked drain? Cracked pipe needing relining? We'll be there fast.
         </h1>
         <p className="text-lg md:text-xl text-primary-foreground/90 max-w-2xl mb-8">
           Licensed Melbourne plumbers, on the road 24/7. Upfront fixed pricing, same-day service, no nasty surprises on the invoice.
