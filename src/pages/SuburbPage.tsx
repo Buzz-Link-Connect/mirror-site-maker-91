@@ -104,7 +104,7 @@ const SuburbPage = () => {
             <h3 className="pt-4">Why {suburb} locals choose us</h3>
             <ul className="space-y-3">
               {[
-                "Local team — fast response across south-east Melbourne",
+                "Local team — fast response across Melbourne's eastern suburbs",
                 "Licensed Victorian plumbers and gas fitters",
                 "Fixed-price quotes before any work starts",
                 "Workmanship guarantee on every job",

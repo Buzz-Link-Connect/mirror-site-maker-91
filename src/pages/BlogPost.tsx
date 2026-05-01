@@ -6,7 +6,7 @@ import { POSTS } from "./Blog";
 
 const CONTENT: Record<string, string[]> = {
   "blocked-drains-melbourne": [
-    "Blocked drains are by far the most common call-out we get across south-east Melbourne, and four issues cause the vast majority of them.",
+    "Blocked drains are by far the most common call-out we get across Melbourne's eastern suburbs, and four issues cause the vast majority of them.",
     "Tree roots are number one. Older clay and earthenware pipes around Melbourne crack with age, and roots find the moisture inside. CCTV inspection is the only way to know for sure.",
     "Wet wipes are a close second — even the 'flushable' ones don't break down like toilet paper. They tangle with hair and fat to form solid masses.",
     "Cooking fats and oils harden inside cool drain pipes and slowly choke the pipe diameter. Wiping pans with paper towel before washing makes a huge difference.",
@@ -27,7 +27,7 @@ const CONTENT: Record<string, string[]> = {
     "2. Turn off the electricity at the switchboard if water is anywhere near power outlets, lights or appliances.",
     "3. Open all taps to drain remaining pressure from the system — this stops the burst pipe pumping more water.",
     "4. Move valuables, take photos for insurance, and put down towels to slow the spread.",
-    "Then call us. We respond to burst pipes 24/7 across south-east Melbourne, usually within the hour.",
+    "Then call us. We respond to burst pipes 24/7 across Melbourne's eastern suburbs, usually within the hour.",
   ],
   "leak-detection-warning-signs": [
     "Hidden leaks are the worst kind — they damage your home for weeks before you notice. Watch for these five signs.",
@@ -57,7 +57,7 @@ const BlogPost = () => {
           "@type": "Article",
           headline: post.title,
           datePublished: post.date,
-          author: { "@type": "Organization", name: "JO Plumbing Australia" },
+          author: { "@type": "Organization", name: "J.O. Plumbing" },
           description: post.excerpt,
         }}
       />

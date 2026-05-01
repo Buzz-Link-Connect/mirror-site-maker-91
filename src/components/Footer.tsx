@@ -9,7 +9,7 @@ export const Footer = () => (
       <div>
         <h3 className="text-primary-foreground text-lg mb-3">{SITE.name}</h3>
         <p className="text-sm text-primary-foreground/80 mb-4">
-          Licensed Melbourne plumbers delivering fast, reliable service 24 hours a day, 7 days a week across south-east Melbourne.
+          Licensed Melbourne plumbers delivering fast, reliable service 24 hours a day, 7 days a week across Melbourne's eastern suburbs.
         </p>
         <Link to="/estimate" className="inline-block px-4 py-2 bg-accent text-accent-foreground rounded-md text-sm font-semibold hover:bg-accent/90">Get instant estimate</Link>
       </div>

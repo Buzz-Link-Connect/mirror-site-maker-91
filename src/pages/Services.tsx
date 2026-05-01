@@ -18,7 +18,7 @@ const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
 const Services = () => (
   <>
     <Seo
-      title="Plumbing Services Melbourne | JO Plumbing Australia"
+      title="Plumbing Services Melbourne | J.O. Plumbing"
       description="Full range of plumbing services across Melbourne: blocked drains, CCTV inspections, drain relining, burst pipes, leak detection, gas repairs and installations, leaking taps and toilets."
       path="/services"
     />

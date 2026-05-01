@@ -22,7 +22,7 @@ const TIERS = [
     price: "$149",
     when: "Evenings, weekends & public holidays",
     blurb: "Same fair pricing — just outside standard business hours. No 'weekend tax', no inflated rates.",
-    items: ["Available evenings & weekends", "Fast response across south-east Melbourne", "Fixed-price quote on arrival", "All major repairs covered"],
+    items: ["Available evenings & weekends", "Fast response across Melbourne's eastern suburbs", "Fixed-price quote on arrival", "All major repairs covered"],
     featured: true,
   },
   {
@@ -146,7 +146,7 @@ const Pricing = () => (
         <div className="text-center max-w-2xl mx-auto mb-10">
           <p className="eyebrow">Step 2 — the job itself</p>
           <h2 className="mb-3">Real prices for common jobs</h2>
-          <p className="text-muted-foreground">These are the actual ranges we charge across south-east Melbourne. Your written quote is always fixed before work starts.</p>
+          <p className="text-muted-foreground">These are the actual ranges we charge across Melbourne's eastern suburbs. Your written quote is always fixed before work starts.</p>
         </div>
         <div className="bg-card rounded-xl border border-border overflow-hidden max-w-3xl mx-auto">
           {COMMON.map((c, i) => (
