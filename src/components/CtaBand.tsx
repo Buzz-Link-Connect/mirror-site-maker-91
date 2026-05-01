@@ -12,10 +12,10 @@ export const CtaBand = ({ title = "Need a plumber now?", subtitle = "Same-day se
       </div>
       <div className="flex flex-wrap gap-3">
         <Button asChild size="lg" className="bg-accent hover:bg-accent/90 shadow-[var(--shadow-cta)]">
-          <a href={`tel:${SITE.phone.replace(/\s/g, "")}`}><Phone className="mr-2 h-5 w-5" />{SITE.phoneDisplay}</a>
+          <a href={`tel:${SITE.phone.replace(/\s/g, "")}`}><Phone className="mr-2 h-5 w-5" />Call now — 24/7</a>
         </Button>
         <Button asChild size="lg" variant="outline" className="bg-transparent border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">
-          <Link to="/contact"><MessageSquare className="mr-2 h-5 w-5" />Get a quote</Link>
+          <Link to="/estimate"><MessageSquare className="mr-2 h-5 w-5" />Get instant estimate</Link>
         </Button>
       </div>
     </div>
