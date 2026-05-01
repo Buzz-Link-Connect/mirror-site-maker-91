@@ -90,11 +90,11 @@ const BlogPost = () => {
     if (!slug) return;
     supabase
       .from("blog_posts")
-      .select("slug,title,excerpt,content,category,published_at")
+      .select("slug,title,excerpt,content,category,published_at,meta_title,meta_description,og_title,og_description,og_image,canonical_url,keywords,schema_jsonld")
       .eq("slug", slug)
       .eq("status", "published")
       .maybeSingle()
-      .then(({ data }) => setDbPost(data));
+      .then(({ data }) => setDbPost((data as unknown as DbPost) ?? null));
   }, [slug]);
 
   // Wait for DB lookup before falling back to static
@@ -103,20 +103,28 @@ const BlogPost = () => {
   }
 
   if (dbPost) {
+    const seoTitle = dbPost.meta_title || `${dbPost.title} | JO Plumbing`;
+    const seoDesc = dbPost.meta_description || dbPost.excerpt;
+    const jsonLd = (dbPost.schema_jsonld as Record<string, unknown>) || {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: dbPost.title,
+      datePublished: dbPost.published_at,
+      author: { "@type": "Organization", name: "J.O. Plumbing" },
+      description: dbPost.excerpt,
+    };
     return (
       <>
         <Seo
-          title={`${dbPost.title} | JO Plumbing`}
-          description={dbPost.excerpt}
+          title={seoTitle}
+          description={seoDesc}
           path={`/blog/${dbPost.slug}`}
-          jsonLd={{
-            "@context": "https://schema.org",
-            "@type": "Article",
-            headline: dbPost.title,
-            datePublished: dbPost.published_at,
-            author: { "@type": "Organization", name: "J.O. Plumbing" },
-            description: dbPost.excerpt,
-          }}
+          ogTitle={dbPost.og_title || dbPost.title}
+          ogDescription={dbPost.og_description || seoDesc}
+          ogImage={dbPost.og_image || undefined}
+          canonical={dbPost.canonical_url || undefined}
+          keywords={dbPost.keywords || undefined}
+          jsonLd={jsonLd}
         />
         <section className="bg-secondary border-b border-border">
           <div className="container-prose py-4 text-sm text-muted-foreground flex items-center gap-1">
