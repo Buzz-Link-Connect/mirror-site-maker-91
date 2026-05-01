@@ -13,6 +13,7 @@ import Pricing from "./pages/Pricing";
 import Reviews from "./pages/Reviews";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
+import BlogAdmin from "./pages/BlogAdmin";
 import Estimate from "./pages/Estimate";
 import SuburbPage from "./pages/SuburbPage";
 import NotFound from "./pages/NotFound";
@@ -44,6 +45,7 @@ const router = createBrowserRouter([
       { path: "/reviews", element: <Reviews /> },
       { path: "/blog", element: <Blog /> },
       { path: "/blog/:slug", element: <BlogPost /> },
+      { path: "/blog-admin", element: <BlogAdmin /> },
       { path: "/estimate", element: <Estimate /> },
       { path: "/contact", element: <Contact /> },
       { path: "*", element: <NotFound /> },
