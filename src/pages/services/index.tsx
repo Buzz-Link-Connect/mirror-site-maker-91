@@ -212,9 +212,9 @@ export const LeakingTapsToilets = () => (
       { heading: "Why your toilet keeps running", text: "Almost always a faulty inlet valve, outlet valve or flush-button mechanism. Replacing the right part fixes it permanently — estimate $180–$370 including parts and labour (VIC market average)." },
     ]}
     faqs={[
-      { q: "How much does a leaking tap repair cost?", a: "A standard tap washer replacement is $120–$180. Cartridge replacement on a mixer is $180–$280. Full tap replacement varies by fixture." },
-      { q: "Why does my toilet keep running?", a: "Usually a faulty flush valve or fill valve. Both are quick fixes — typically $180–$320 including parts." },
-      { q: "Can you replace a leaking toilet entirely?", a: "Yes — we supply and install full toilet suites from leading brands. Like-for-like replacements are typically $650–$1,200." },
+      { q: "How much does a leaking tap repair cost?", a: "Estimate range (VIC market average): a standard tap washer replacement is $130–$250. Cartridge replacement on a mixer is $180–$320. Full tap replacement varies by fixture and brand." },
+      { q: "Why does my toilet keep running?", a: "Usually a faulty flush valve or fill valve. Both are quick fixes — estimate $180–$370 including parts (VIC market average)." },
+      { q: "Can you replace a leaking toilet entirely?", a: "Yes — we supply and install full toilet suites from leading brands. Like-for-like replacements are typically $420–$945 (VIC market average)." },
     ]}
   />
 );
