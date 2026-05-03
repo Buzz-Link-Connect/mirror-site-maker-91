@@ -66,10 +66,13 @@ const Home = () => (
       <div className="container-prose relative py-12 md:py-20 text-primary-foreground">
         <p className="eyebrow text-accent">Melbourne's eastern suburbs · 24/7 emergency</p>
         <h1 className="text-primary-foreground max-w-2xl mb-4">
-          Water everywhere? Drain backed up? Take a breath — we'll have it sorted today.
+          Burst pipe at 11pm? Toilet blocked an hour before guests? Breathe — a local plumber's already on the way.
         </h1>
-        <p className="text-base md:text-lg text-primary-foreground/90 max-w-2xl mb-6">
-          Licensed local plumbers who tell you the price in writing <em>before</em> we start the job. No surprise bills, no "while we're here" extras, no 3am phone shock.
+        <p className="text-base md:text-lg text-primary-foreground/90 max-w-2xl mb-4">
+          You'll get a written, fixed price <em>before</em> any work starts — and you say yes or no. No "while we're here" extras, no after-hours bill shock, no guessing what it's going to cost.
+        </p>
+        <p className="text-sm text-primary-foreground/80 max-w-2xl mb-6">
+          Same-day across Melbourne's eastern suburbs. Genuine 24/7 emergencies — usually on your doorstep within the hour.
         </p>
         <div className="flex flex-wrap gap-3">
           <Button asChild size="lg" className="bg-accent hover:bg-accent/90 shadow-[var(--shadow-cta)] text-base h-12 px-6">
