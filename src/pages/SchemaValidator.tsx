@@ -140,6 +140,7 @@ const SchemaValidator = () => {
         title="Schema Validator (Internal) | JO Plumbing"
         description="Internal Rich Results-style validator for site JSON-LD. Surfaces Review and AggregateRating eligibility issues before publishing."
         path="/internal/schema-validator"
+        robots="noindex, nofollow"
       />
 
       <section className="bg-[image:var(--gradient-hero)] text-primary-foreground">
