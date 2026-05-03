@@ -109,7 +109,7 @@ const Home = () => (
         </div>
         <div className="grid md:grid-cols-3 gap-6">
           {[
-            { n: "1", t: "Call or get an estimate", d: "Tell us what's going on. We'll book a time that suits — same-day if you need it." },
+            { n: "1", t: "Call or get a 60-sec estimate", d: "Tell us what's going on. We'll book a time that suits — same-day if you need it." },
             { n: "2", t: "Fixed-price quote", d: "Our plumber arrives, diagnoses the issue, and gives you a written fixed-price quote before starting." },
             { n: "3", t: "Job done right", d: "We do the work, clean up, and back it with our workmanship guarantee. Pay only the quoted amount." },
           ].map((s) => (

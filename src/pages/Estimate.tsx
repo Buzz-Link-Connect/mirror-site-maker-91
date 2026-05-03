@@ -307,7 +307,7 @@ const Estimate = () => {
       <section className="section">
         <div className="container-prose max-w-2xl">
           <div className="text-center mb-8">
-            <p className="eyebrow">Instant estimate</p>
+            <p className="eyebrow">60-sec instant estimate</p>
             <h1 className="mb-3">Get your plumbing estimate</h1>
             <p className="text-muted-foreground">Takes 30 seconds. No obligation.</p>
           </div>
