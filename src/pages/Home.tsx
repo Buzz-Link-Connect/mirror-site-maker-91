@@ -31,7 +31,7 @@ const Home = () => (
 
     {/* HERO */}
     <section className="relative overflow-hidden">
-      <img src={hero} alt="JO Plumbing technician fixing a kitchen tap in a Melbourne home" width={1600} height={1024} className="absolute inset-0 w-full h-full object-cover" />
+      <img src={hero} alt="J.O. Plumbing Australia team standing in front of branded work van in Melbourne" width={1920} height={1440} className="absolute inset-0 w-full h-full object-cover object-[50%_30%] md:object-[50%_35%]" />
       <div className="absolute inset-0 bg-[image:var(--gradient-overlay)]" />
       <div className="container-prose relative py-20 md:py-32 text-primary-foreground">
         <p className="eyebrow text-accent">Melbourne's trusted plumbers · 24/7</p>
