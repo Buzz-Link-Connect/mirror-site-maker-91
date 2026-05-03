@@ -15,7 +15,7 @@ export const StickyCallBar = () => (
         to="/estimate"
         className="flex items-center justify-center gap-2 py-3.5 font-semibold text-sm hover:bg-primary-foreground/10"
       >
-        60-sec Estimate
+        60-sec Instant Estimate
       </Link>
     </div>
   </div>
