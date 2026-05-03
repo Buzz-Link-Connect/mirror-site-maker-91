@@ -1,46 +1,8 @@
 import { SITE } from "./site";
 
-export const localBusinessSchema = {
-  "@context": "https://schema.org",
-  "@type": "Plumber",
-  name: SITE.name,
-  image: `${SITE.url}/og.jpg`,
-  url: SITE.url,
-  telephone: SITE.phone,
-  email: SITE.email,
-  priceRange: "$$",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: SITE.city,
-    addressRegion: SITE.state,
-    addressCountry: "AU",
-  },
-  areaServed: SITE.region,
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.9",
-    reviewCount: "120",
-  },
-  openingHoursSpecification: {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-    opens: "00:00",
-    closes: "23:59",
-  },
-};
-
-export const faqSchema = (faqs: { q: string; a: string }[]) => ({
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((f) => ({
-    "@type": "Question",
-    name: f.q,
-    acceptedAnswer: { "@type": "Answer", text: f.a },
-  })),
-});
-
-// Representative verified reviews used for Review structured data on service pages.
-// These should reflect real customer feedback. Update as reviews come in.
+// ---------- Reviews ----------
+// Representative verified reviews used for Review structured data.
+// Per Google's policies, reviews in markup MUST reflect genuine customer feedback.
 export const SERVICE_REVIEWS = [
   {
     author: "Jessica M.",
@@ -73,7 +35,7 @@ export const aggregateRatingSchema = {
   worstRating: "1",
 };
 
-const reviewObjects = (itemName: string) =>
+const reviewObjectsFor = (itemType: string, itemName: string) =>
   SERVICE_REVIEWS.map((r) => ({
     "@type": "Review",
     author: { "@type": "Person", name: r.author },
@@ -85,30 +47,61 @@ const reviewObjects = (itemName: string) =>
       bestRating: "5",
       worstRating: "1",
     },
-    itemReviewed: { "@type": "Service", name: itemName },
+    itemReviewed: { "@type": itemType, name: itemName },
     publisher: { "@type": "Organization", name: SITE.name },
   }));
 
+// ---------- LocalBusiness (Plumber) ----------
+// Reviews + AggregateRating live here because Google's Review snippet rich result
+// supports LocalBusiness — not Service.
+export const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "Plumber",
+  "@id": `${SITE.url}/#business`,
+  name: SITE.name,
+  image: `${SITE.url}/og.jpg`,
+  url: SITE.url,
+  telephone: SITE.phone,
+  email: SITE.email,
+  priceRange: "$$",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: SITE.city,
+    addressRegion: SITE.state,
+    addressCountry: "AU",
+  },
+  areaServed: SITE.region,
+  aggregateRating: aggregateRatingSchema,
+  review: reviewObjectsFor("Plumber", SITE.name),
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+    opens: "00:00",
+    closes: "23:59",
+  },
+};
+
+// ---------- FAQ ----------
+export const faqSchema = (faqs: { q: string; a: string }[]) => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+});
+
+// ---------- Service ----------
+// Service references the Plumber via @id so the business's rating/reviews are
+// associated with it, without nesting Review under Service (which Google does
+// not treat as a review-snippet-eligible type).
 export const serviceSchema = (title: string, description: string) => ({
   "@context": "https://schema.org",
   "@type": "Service",
   serviceType: title,
   name: `${title} — ${SITE.name}`,
-  provider: {
-    "@type": "Plumber",
-    name: SITE.name,
-    url: SITE.url,
-    telephone: SITE.phone,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: SITE.city,
-      addressRegion: SITE.state,
-      addressCountry: "AU",
-    },
-  },
-  areaServed: SITE.region,
   description,
-  aggregateRating: aggregateRatingSchema,
-  review: reviewObjects(title),
+  areaServed: SITE.region,
+  provider: { "@id": `${SITE.url}/#business` },
 });
-
