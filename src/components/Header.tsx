@@ -27,8 +27,18 @@ export const Header = () => {
         </div>
       </div>
       <div className="container-prose flex items-center justify-between h-20 gap-4">
-        <Link to="/" className="flex items-center gap-2 flex-shrink-0" aria-label={SITE.name}>
-          <img src={logo} alt={`${SITE.name} logo`} className="h-10 w-auto" width={200} height={100} />
+        <Link
+          to="/"
+          className="flex items-center flex-shrink-0 bg-primary rounded-xl px-3 py-2 shadow-[var(--shadow-cta)] ring-1 ring-primary/20 hover:ring-accent/50 transition-all"
+          aria-label={SITE.name}
+        >
+          <img
+            src={logo}
+            alt={`${SITE.name} logo`}
+            className="h-12 md:h-14 w-auto"
+            width={240}
+            height={120}
+          />
         </Link>
         <nav className="hidden xl:flex items-center gap-6" aria-label="Primary">
           {nav.map((n) => (
