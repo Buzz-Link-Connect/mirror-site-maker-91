@@ -197,7 +197,7 @@ const Pricing = () => (
                   <li key={i} className="flex gap-2 text-sm"><Check className="h-4 w-4 text-success flex-shrink-0 mt-0.5" />{i}</li>
                 ))}
               </ul>
-              <Button asChild className="w-full bg-accent hover:bg-accent/90"><Link to="/estimate">Get my quote</Link></Button>
+              <Button asChild className="w-full bg-accent hover:bg-accent/90"><Link to="/estimate">60-sec instant estimate</Link></Button>
             </div>
           ))}
         </div>
