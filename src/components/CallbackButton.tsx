@@ -65,8 +65,8 @@ export const CallbackButton = () => {
                   <PhoneCall className="h-5 w-5" />
                 </div>
                 <div>
-                  <h2 className="font-bold text-lg leading-tight">Request a Call Back</h2>
-                  <p className="text-xs text-primary-foreground/80">A licensed plumber will call you back shortly.</p>
+                  <h2 className="font-extrabold text-2xl leading-tight tracking-tight text-primary-foreground">Request a Call Back</h2>
+                  <p className="text-sm text-primary-foreground/90 mt-0.5">A licensed plumber will call you back shortly.</p>
                 </div>
               </div>
               <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-primary-foreground/85">
