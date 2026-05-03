@@ -100,45 +100,70 @@ const Home = () => (
     {/* REVIEWS STRIP */}
     <ReviewsStrip />
 
-    {/* REAL TALK — pricing transparency */}
+    {/* PRICING — radical transparency */}
     <section className="section">
       <div className="container-prose max-w-4xl">
         <div className="mb-10">
-          <p className="eyebrow">Real talk</p>
-          <h2 className="mb-4">Let's be honest about plumbing costs</h2>
+          <p className="eyebrow">Pricing, the honest version</p>
+          <h2 className="mb-4">Fixed price in writing — before we touch a thing</h2>
           <p className="text-muted-foreground text-lg">
-            Most people calling a plumber are stressed, and the first thing they want to know is: <em>"How much is this going to cost me?"</em> Here's the honest answer — it depends. And here's exactly what it depends on, so you're not guessing.
+            Here's how it works at our place: we turn up, take a proper look, then hand you a written fixed-price quote. You read it. You decide. Nothing happens until you say go. If you don't want to proceed, you only pay the call-out and we leave — no pressure, no hard sell.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6 mb-8">
-          <div className="bg-card border border-border rounded-xl p-6">
-            <h3 className="text-lg mb-3 flex items-center gap-2"><AlertTriangle className="h-5 w-5 text-accent" /> What makes a job cheaper</h3>
-            <ul className="space-y-2 text-muted-foreground text-sm">
-              <li>• Easy access — under-sink, exposed pipework, ground floor</li>
-              <li>• Standard parts we carry on the van</li>
-              <li>• A clean, simple blockage (hair, food, soap)</li>
-              <li>• Booked during weekday business hours</li>
-              <li>• One issue, not three things stacked together</li>
-            </ul>
-          </div>
-          <div className="bg-card border border-border rounded-xl p-6">
-            <h3 className="text-lg mb-3 flex items-center gap-2"><AlertTriangle className="h-5 w-5 text-accent" /> What pushes the price up</h3>
-            <ul className="space-y-2 text-muted-foreground text-sm">
-              <li>• Tree roots or collapsed clay pipes (camera + relining)</li>
-              <li>• Pipes hidden behind tiles, slabs or two-storey walls</li>
-              <li>• After-hours, weekend or public holiday call-outs</li>
-              <li>• Old fittings that crumble the moment you touch them</li>
-              <li>• Council-side work or jobs needing compliance certificates</li>
-            </ul>
-          </div>
+        <div className="bg-secondary border-l-4 border-accent rounded-r-xl p-6 mb-10">
+          <p className="font-semibold mb-2">Our promise to you:</p>
+          <ul className="space-y-2 text-muted-foreground">
+            <li>✓ Written fixed price <strong>before</strong> any work begins</li>
+            <li>✓ You approve the quote — nothing starts until you do</li>
+            <li>✓ No hidden fees, no "emergency surcharge" tricks, no surprise line items</li>
+            <li>✓ Call-out fee credited back to the invoice when you go ahead</li>
+          </ul>
         </div>
 
-        <div className="bg-secondary border-l-4 border-accent rounded-r-xl p-6">
-          <p className="font-semibold mb-2">Here's our promise:</p>
-          <p className="text-muted-foreground">
-            We diagnose the problem, give you a written fixed price, and you decide whether to go ahead — <strong>before</strong> any spanner gets turned. If we open something up and find a surprise, we stop and re-quote. You stay in control of the bill the whole way through.
+        <div className="mb-10">
+          <h3 className="mb-3">Here's when plumbing jobs can get more expensive</h3>
+          <p className="text-muted-foreground mb-5">
+            We'd rather tell you this up front than have you feel ambushed when the quote comes in. Real plumbing prices move around, and here's exactly why:
           </p>
+          <div className="grid md:grid-cols-2 gap-4">
+            {[
+              { t: "Hard-to-reach pipework", d: "Pipes behind tiles, under slabs, inside two-storey walls or up in roof cavities all take longer to access — and sometimes mean cutting and patching afterwards." },
+              { t: "How bad the problem actually is", d: "A simple hair-clog blockage is one thing. Tree roots through a collapsed clay pipe is a completely different job — camera, hydro-jet, possibly relining." },
+              { t: "After-hours and emergency call-outs", d: "11pm Saturday burst pipe costs more than 10am Tuesday. We're honest about it: weekend and after-hours rates are higher because we're paying our plumber to leave home." },
+              { t: "Hidden damage we find on the job", d: "Sometimes we open a wall and find rotten pipework, a second leak, or DIY work that needs redoing. If that happens, we stop and re-quote — never silent extras." },
+            ].map((it) => (
+              <div key={it.t} className="bg-card border border-border rounded-xl p-5">
+                <h4 className="font-semibold mb-2 flex items-start gap-2"><AlertTriangle className="h-4 w-4 text-accent flex-shrink-0 mt-1" /> {it.t}</h4>
+                <p className="text-sm text-muted-foreground">{it.d}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-sm text-muted-foreground mt-5 italic">
+            The rule: if anything changes mid-job, we stop, show you what we've found, and get your sign-off on a new fixed price. You stay in control of the bill from start to finish.
+          </p>
+        </div>
+
+        <div>
+          <h3 className="mb-3">Rough price ranges (so you're not guessing)</h3>
+          <p className="text-muted-foreground mb-4">
+            These are honest Victorian market averages — not a bait-and-switch low number. Your exact price gets locked in writing on site.
+          </p>
+          <div className="bg-card border border-border rounded-xl divide-y divide-border">
+            {[
+              ["Tap washer / mixer repair", "$130 – $250"],
+              ["Toilet cistern repair", "$180 – $370"],
+              ["Blocked drain (standard, accessible)", "$250 – $420"],
+              ["Blocked drain with camera + jet", "$450 – $850"],
+              ["Hot water service repair", "$180 – $550"],
+              ["Burst pipe repair (accessible)", "$280 – $650"],
+            ].map(([j, p]) => (
+              <div key={j} className="flex justify-between items-center px-5 py-3">
+                <span className="font-medium text-sm md:text-base">{j}</span>
+                <span className="text-accent font-semibold whitespace-nowrap">{p}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
