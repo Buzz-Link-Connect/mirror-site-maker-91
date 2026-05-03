@@ -13,36 +13,40 @@ import hero from "@/assets/hero-plumber.jpg";
 
 const FAQS = [
   {
-    q: "Why do some plumbers seem so much cheaper?",
-    a: "Usually because the first number isn't the real number. A low call-out often means parts, labour and 'extras' get added once they're under your sink. We quote the whole job in writing before we touch a thing — so the price you agree to is the price you pay.",
+    q: "Why do some plumbers seem cheaper than you?",
+    a: "Because the number on the ad isn't the number on the invoice. A $0 or $49 call-out usually means the markup gets buried in 'parts', 'labour hours' or 'extras' once they're already in your house and you're not going to send them away. We quote the whole job in writing up front. If our number's higher than someone else's, ask them to put theirs in writing too — then compare. That's the only fair fight.",
   },
   {
-    q: "What can actually go wrong with a blocked drain?",
-    a: "Most blockages are simple — hair, wipes, food scraps — and we clear them in under an hour. The tricky ones are tree roots, collapsed clay pipes, or blockages past your boundary. If we see signs of that on the camera, we'll show you the footage, explain your options, and give you a fixed price before doing anything more.",
+    q: "Can the price actually change after you start?",
+    a: "Only if something genuinely changes — and only after we've stopped, shown you, and you've said yes to a new fixed price. Example: we open a wall to fix one leaking joint and find the copper behind it is corroded through. We don't just keep going and add it to the bill. We pause, show you the pipe, give you a written variation, and you decide. If you say no, we put it back together and you only pay for what was originally quoted. No silent extras. Ever.",
   },
   {
-    q: "Do you ever recommend NOT doing a repair?",
-    a: "Yes — fairly often. If your hot water unit is 15+ years old, sometimes a $400 repair just buys you 6 months. We'll tell you straight when replacement is the smarter spend, and when it's worth patching for now.",
+    q: "What's the worst-case scenario with a blocked drain?",
+    a: "Honestly? Tree roots through a collapsed clay pipe under a concrete driveway. That can mean camera inspection, hydro-jetting, then either pipe relining ($2.5k–$6k) or excavation and replacement (more again). The good news: 8 out of 10 blockages we see are nothing like that — they're hair, wipes, fat or roots in an accessible section, cleared in under an hour for $250–$420. We run a camera on anything that looks suspicious and show you the footage on the screen before we recommend a thing.",
+  },
+  {
+    q: "Do I always need a plumber, or can I fix it myself?",
+    a: "Plenty of stuff you can sort yourself — a running toilet flapper, a slow sink full of hair, a tap aerator clogged with sediment. We'd genuinely rather you tried that first than pay us $200 to do it. Where you need a licensed plumber: anything gas, anything hot water, anything behind a wall or under a slab, and anything you need a compliance certificate for (insurance won't cover unlicensed work if it floods later). If you're not sure, ring us — we'll tell you over the phone, free.",
+  },
+  {
+    q: "What happens if you find a bigger problem than expected?",
+    a: "We stop work and have a conversation. We show you what we've found — usually with the camera, or by literally pointing at it — explain your options (fix now, fix later, replace, leave it), and give you a written price for each. You're never locked in. If the bigger problem can wait safely, we'll tell you. If it can't, we'll tell you that too. Your call, every time.",
   },
   {
     q: "How quickly can you actually get here?",
-    a: "For genuine emergencies in Melbourne's eastern suburbs (burst pipe, no water, sewage backing up), usually within the hour. Standard jobs are same-day or next morning. If we can't get to you fast enough, we'll tell you upfront — not waste your time.",
+    a: "Genuine emergencies in Melbourne's eastern suburbs — burst pipe, no water, sewage backing up — usually within the hour. Standard jobs are same-day or first thing next morning. If we're slammed and can't get to you fast enough, we'll say so straight up so you can ring someone else, instead of having you wait around all day.",
   },
   {
     q: "Do you charge a call-out fee?",
-    a: "Yes — $55 weekdays, $165 after-hours and weekends. It's not a profit centre, it covers fuel, time and showing up. If you go ahead with the job, that fee comes off the invoice.",
-  },
-  {
-    q: "Will the price blow out once you start?",
-    a: "Not without a conversation first. If we open up a wall and find something we couldn't see (rotted pipework, a second leak), we stop, show you, and give you a new fixed price. You decide whether to proceed. No silent extras on the invoice.",
+    a: "Yes — $55 weekdays, $165 after-hours, weekends and public holidays. It covers fuel, the van, and our plumber's time getting to you. If you go ahead with the job, that fee comes off the invoice. If you decide not to proceed after seeing the quote, you only pay the call-out and we leave. No pressure, no hard sell.",
   },
   {
     q: "Are you licensed and insured?",
-    a: "Every plumber and gas fitter on our team is licensed by the Victorian Building Authority. We carry full public liability and every job is logged and compliant. Ask to see the licence — we'll happily show you.",
+    a: "Every plumber and gas fitter on the team is licensed by the Victorian Building Authority. Full public liability insurance. Every gas and hot water job comes with the compliance certificate it's legally meant to have. Ask to see the licence card on site — we'll show you, no awkwardness.",
   },
   {
     q: "Do you do payment plans?",
-    a: "On larger jobs (relining, hot water replacement, gas installs), yes. We can split it across a few payments. Just ask when you get the quote.",
+    a: "On bigger jobs (relining, hot water replacement, full gas installs), yes — we can split it across a few payments. Just ask when you're looking at the quote, before the work starts.",
   },
 ];
 
