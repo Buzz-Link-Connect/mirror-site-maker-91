@@ -182,7 +182,7 @@ const Estimate = () => {
   if (done) {
     return (
       <>
-        <Seo title="Estimate received | JO Plumbing" description="Thanks — your estimate request has been received." path="/estimate" />
+        <Seo title="Estimate received | JO Plumbing" description="Thanks — your estimate request has been received." path="/estimate" robots="noindex, follow" />
         <section className="section">
           <div className="container-prose max-w-xl text-center">
             <div className="h-16 w-16 rounded-full bg-success/10 text-success mx-auto flex items-center justify-center mb-6">
