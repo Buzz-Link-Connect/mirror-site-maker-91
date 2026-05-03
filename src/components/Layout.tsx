@@ -3,6 +3,7 @@ import { Outlet, ScrollRestoration, useLocation } from "react-router-dom";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { StickyCallBar } from "./StickyCallBar";
+import { CallbackButton } from "./CallbackButton";
 import { pageview } from "@/lib/analytics";
 
 export const Layout = () => {
@@ -24,6 +25,7 @@ export const Layout = () => {
       </main>
       <Footer />
       <StickyCallBar />
+      <CallbackButton />
       <ScrollRestoration />
     </div>
   );
