@@ -1,4 +1,9 @@
+# https://joplumbing.com.au/robots.txt
 User-agent: *
 Allow: /
+
+# Internal-only tools — keep out of the index
+Disallow: /internal/
+Disallow: /blog-admin
 
 Sitemap: https://joplumbing.com.au/sitemap.xml
