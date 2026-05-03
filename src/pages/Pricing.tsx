@@ -255,7 +255,7 @@ const Pricing = () => (
           requirements and what's behind the wall — confirmed in a fixed written quote on site.
         </p>
         <p className="text-center text-sm text-muted-foreground mt-4">
-          Need something specific? <Link to="/estimate" className="text-accent hover:underline">Get an instant estimate</Link> or call <a className="text-accent hover:underline" href={`tel:${SITE.phone.replace(/\s/g,"")}`}>{SITE.phoneDisplay}</a>.
+          Need something specific? <Link to="/estimate" className="text-accent hover:underline">Get a 60-second instant estimate</Link> or call <a className="text-accent hover:underline" href={`tel:${SITE.phone.replace(/\s/g,"")}`}>{SITE.phoneDisplay}</a>.
         </p>
       </div>
     </section>
