@@ -1,38 +1,23 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Star } from "lucide-react";
 
+const WIDGET_SCRIPT_SRC = "https://link.joplumbing.com.au/reputation/assets/review-widget.js";
+const WIDGET_IFRAME_SRC = "https://link.joplumbing.com.au/reputation/widgets/review_widget/w3gvuV3AYJHdUeF1kMre";
+
 /**
- * Live Google/Facebook reviews widget.
- *
- * Uses Elfsight (free tier supports Google + Facebook reviews and auto-refreshes).
- * Setup:
- *   1. Create a free widget at https://elfsight.com/google-reviews-widget/
- *   2. Connect your Google Business / Facebook Page
- *   3. Copy the widget ID from the install snippet (looks like: "abc12345-1234-...")
- *   4. Paste it below into ELFSIGHT_WIDGET_ID
- *
- * Trustindex or Reviews.io can be swapped in by changing the script src
- * and the rendered class name — the structure stays the same.
+ * Live Google/Facebook reviews — embedded from JO Plumbing's reputation widget
+ * (joplumbing.com.au). The widget auto-refreshes as new reviews come in.
  */
-const ELFSIGHT_WIDGET_ID = ""; // ← paste your Elfsight widget ID here
-
-declare global {
-  interface Window {
-    eapps?: unknown;
-  }
-}
-
 export const ReviewsWidget = () => {
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+
   useEffect(() => {
-    if (!ELFSIGHT_WIDGET_ID) return;
-    const existing = document.querySelector<HTMLScriptElement>(
-      'script[src="https://static.elfsight.com/platform/platform.js"]'
-    );
-    if (existing) return;
-    const script = document.createElement("script");
-    script.src = "https://static.elfsight.com/platform/platform.js";
-    script.async = true;
-    document.body.appendChild(script);
+    if (!document.querySelector(`script[src="${WIDGET_SCRIPT_SRC}"]`)) {
+      const s = document.createElement("script");
+      s.src = WIDGET_SCRIPT_SRC;
+      s.async = true;
+      document.body.appendChild(s);
+    }
   }, []);
 
   return (
@@ -51,20 +36,17 @@ export const ReviewsWidget = () => {
           </p>
         </div>
 
-        {ELFSIGHT_WIDGET_ID ? (
-          <div className={`elfsight-app-${ELFSIGHT_WIDGET_ID}`} data-elfsight-app-lazy />
-        ) : (
-          <div className="bg-primary-foreground/5 border border-primary-foreground/15 rounded-xl p-8 text-center max-w-2xl mx-auto">
-            <p className="text-primary-foreground font-semibold mb-2">Reviews widget ready to connect</p>
-            <p className="text-sm text-primary-foreground/70">
-              Add your free Elfsight (or Trustindex / Reviews.io) widget ID in
-              <code className="mx-1 px-2 py-0.5 bg-primary-foreground/10 rounded text-xs">
-                src/components/ReviewsWidget.tsx
-              </code>
-              to display live Google &amp; Facebook reviews here.
-            </p>
-          </div>
-        )}
+        <div className="bg-card rounded-xl p-2 md:p-4 shadow-[var(--shadow-elevated)] max-w-5xl mx-auto">
+          <iframe
+            ref={iframeRef}
+            className="lc_reviews_widget w-full"
+            src={WIDGET_IFRAME_SRC}
+            frameBorder={0}
+            scrolling="no"
+            title="JO Plumbing customer reviews"
+            style={{ minWidth: "100%", width: "100%", minHeight: 480 }}
+          />
+        </div>
       </div>
     </section>
   );
