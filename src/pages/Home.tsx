@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Phone, MessageSquare, Shield, Clock, Star, Wrench, Check, Download, ArrowRight, Calendar } from "lucide-react";
+import { Phone, MessageSquare, Shield, Clock, Star, Wrench, Check, Download, ArrowRight, Calendar, AlertTriangle, HandHeart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Seo } from "@/components/Seo";
 import { CtaBand } from "@/components/CtaBand";
@@ -12,19 +12,45 @@ import { POSTS } from "./Blog";
 import hero from "@/assets/hero-plumber.jpg";
 
 const FAQS = [
-  { q: "How quickly can you get a plumber to me?", a: "For genuine emergencies in Melbourne's eastern suburbs, we usually arrive within the hour. Standard call-outs are same-day or next-day." },
-  { q: "Do you charge a call-out fee?", a: "Our standard call-out is $55 (Mon–Fri) or $165 (after-hours, weekends & 24/7 emergency). It's credited toward the job when you go ahead." },
-  { q: "Are you licensed and insured?", a: "Yes — every plumber and gas fitter is licensed by the Victorian Building Authority and we carry full public liability insurance." },
-  { q: "Do you offer fixed pricing?", a: "Always. You get a written, fixed quote before any work starts — no surprises on the invoice." },
-  { q: "What areas do you cover?", a: "All of Melbourne's eastern suburbs — Forest Hill, Box Hill, Blackburn, Ringwood, Glen Waverley, Camberwell, Doncaster, Croydon, Ferntree Gully and surrounding suburbs." },
-  { q: "Do you do payment plans?", a: "Yes, larger jobs can be split over multiple payments — just ask when getting your quote." },
+  {
+    q: "Why do some plumbers seem so much cheaper?",
+    a: "Usually because the first number isn't the real number. A low call-out often means parts, labour and 'extras' get added once they're under your sink. We quote the whole job in writing before we touch a thing — so the price you agree to is the price you pay.",
+  },
+  {
+    q: "What can actually go wrong with a blocked drain?",
+    a: "Most blockages are simple — hair, wipes, food scraps — and we clear them in under an hour. The tricky ones are tree roots, collapsed clay pipes, or blockages past your boundary. If we see signs of that on the camera, we'll show you the footage, explain your options, and give you a fixed price before doing anything more.",
+  },
+  {
+    q: "Do you ever recommend NOT doing a repair?",
+    a: "Yes — fairly often. If your hot water unit is 15+ years old, sometimes a $400 repair just buys you 6 months. We'll tell you straight when replacement is the smarter spend, and when it's worth patching for now.",
+  },
+  {
+    q: "How quickly can you actually get here?",
+    a: "For genuine emergencies in Melbourne's eastern suburbs (burst pipe, no water, sewage backing up), usually within the hour. Standard jobs are same-day or next morning. If we can't get to you fast enough, we'll tell you upfront — not waste your time.",
+  },
+  {
+    q: "Do you charge a call-out fee?",
+    a: "Yes — $55 weekdays, $165 after-hours and weekends. It's not a profit centre, it covers fuel, time and showing up. If you go ahead with the job, that fee comes off the invoice.",
+  },
+  {
+    q: "Will the price blow out once you start?",
+    a: "Not without a conversation first. If we open up a wall and find something we couldn't see (rotted pipework, a second leak), we stop, show you, and give you a new fixed price. You decide whether to proceed. No silent extras on the invoice.",
+  },
+  {
+    q: "Are you licensed and insured?",
+    a: "Every plumber and gas fitter on our team is licensed by the Victorian Building Authority. We carry full public liability and every job is logged and compliant. Ask to see the licence — we'll happily show you.",
+  },
+  {
+    q: "Do you do payment plans?",
+    a: "On larger jobs (relining, hot water replacement, gas installs), yes. We can split it across a few payments. Just ask when you get the quote.",
+  },
 ];
 
 const Home = () => (
   <>
     <Seo
-      title="Plumber Melbourne | 24/7 Emergency Plumbing | J.O. Plumbing"
-      description="Licensed Melbourne plumbers available 24/7. Blocked drains, CCTV inspections, drain relining, burst pipes, leak detection and gas work. Upfront pricing, same-day service across Melbourne's eastern suburbs."
+      title="Plumber Melbourne Eastern Suburbs | Honest Pricing | J.O. Plumbing"
+      description="Straight-talking Melbourne plumbers. Fixed prices in writing before we start, same-day service, 24/7 emergencies. Blocked drains, burst pipes, gas, hot water across the eastern suburbs."
       path="/"
       jsonLd={{ "@context": "https://schema.org", "@graph": [localBusinessSchema, faqSchema(FAQS)] }}
     />
@@ -34,12 +60,12 @@ const Home = () => (
       <img src={hero} alt="J.O. Plumbing Australia team standing in front of branded work van in Melbourne" width={1920} height={1440} className="absolute inset-0 w-full h-full object-cover object-[60%_30%] md:object-[55%_35%]" />
       <div className="absolute inset-0 bg-[image:var(--gradient-overlay)]" />
       <div className="container-prose relative py-12 md:py-20 text-primary-foreground">
-        <p className="eyebrow text-accent">Melbourne's trusted plumbers · 24/7</p>
-        <h1 className="text-primary-foreground max-w-xl mb-4">
-          Burst pipe? Blocked drain? We'll be there fast.
+        <p className="eyebrow text-accent">Melbourne's eastern suburbs · 24/7 emergency</p>
+        <h1 className="text-primary-foreground max-w-2xl mb-4">
+          Water everywhere? Drain backed up? Take a breath — we'll have it sorted today.
         </h1>
-        <p className="text-base md:text-lg text-primary-foreground/90 max-w-xl mb-6">
-          Licensed Melbourne plumbers, 24/7. Upfront pricing, same-day service.
+        <p className="text-base md:text-lg text-primary-foreground/90 max-w-2xl mb-6">
+          Licensed local plumbers who tell you the price in writing <em>before</em> we start the job. No surprise bills, no "while we're here" extras, no 3am phone shock.
         </p>
         <div className="flex flex-wrap gap-3">
           <Button asChild size="lg" className="bg-accent hover:bg-accent/90 shadow-[var(--shadow-cta)] text-base h-12 px-6">
@@ -51,10 +77,10 @@ const Home = () => (
         </div>
         <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl">
           {[
-            { icon: Star, label: "4.9★ rated locally" },
-            { icon: Shield, label: "Licensed & insured" },
-            { icon: Clock, label: "Same-day service" },
-            { icon: Wrench, label: "Upfront fixed pricing" },
+            { icon: Star, label: "4.9★ from local homeowners" },
+            { icon: Shield, label: "Fully licensed & insured" },
+            { icon: Clock, label: "Same-day, often within the hour" },
+            { icon: Wrench, label: "Fixed price before we start" },
           ].map(({ icon: Icon, label }) => (
             <div key={label} className="flex items-center gap-2 text-sm text-primary-foreground/90">
               <Icon className="h-5 w-5 text-accent" /> {label}
@@ -67,14 +93,57 @@ const Home = () => (
     {/* REVIEWS STRIP */}
     <ReviewsStrip />
 
-    {/* SERVICES */}
+    {/* REAL TALK — pricing transparency */}
     <section className="section">
+      <div className="container-prose max-w-4xl">
+        <div className="mb-10">
+          <p className="eyebrow">Real talk</p>
+          <h2 className="mb-4">Let's be honest about plumbing costs</h2>
+          <p className="text-muted-foreground text-lg">
+            Most people calling a plumber are stressed, and the first thing they want to know is: <em>"How much is this going to cost me?"</em> Here's the honest answer — it depends. And here's exactly what it depends on, so you're not guessing.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-6 mb-8">
+          <div className="bg-card border border-border rounded-xl p-6">
+            <h3 className="text-lg mb-3 flex items-center gap-2"><AlertTriangle className="h-5 w-5 text-accent" /> What makes a job cheaper</h3>
+            <ul className="space-y-2 text-muted-foreground text-sm">
+              <li>• Easy access — under-sink, exposed pipework, ground floor</li>
+              <li>• Standard parts we carry on the van</li>
+              <li>• A clean, simple blockage (hair, food, soap)</li>
+              <li>• Booked during weekday business hours</li>
+              <li>• One issue, not three things stacked together</li>
+            </ul>
+          </div>
+          <div className="bg-card border border-border rounded-xl p-6">
+            <h3 className="text-lg mb-3 flex items-center gap-2"><AlertTriangle className="h-5 w-5 text-accent" /> What pushes the price up</h3>
+            <ul className="space-y-2 text-muted-foreground text-sm">
+              <li>• Tree roots or collapsed clay pipes (camera + relining)</li>
+              <li>• Pipes hidden behind tiles, slabs or two-storey walls</li>
+              <li>• After-hours, weekend or public holiday call-outs</li>
+              <li>• Old fittings that crumble the moment you touch them</li>
+              <li>• Council-side work or jobs needing compliance certificates</li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="bg-secondary border-l-4 border-accent rounded-r-xl p-6">
+          <p className="font-semibold mb-2">Here's our promise:</p>
+          <p className="text-muted-foreground">
+            We diagnose the problem, give you a written fixed price, and you decide whether to go ahead — <strong>before</strong> any spanner gets turned. If we open something up and find a surprise, we stop and re-quote. You stay in control of the bill the whole way through.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    {/* SERVICES */}
+    <section className="bg-secondary section">
       <div className="container-prose">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <p className="eyebrow">What we do</p>
-          <h2 className="mb-4">Complete plumbing services across Melbourne</h2>
+          <p className="eyebrow">What we fix</p>
+          <h2 className="mb-4">The plumbing problems we sort every week</h2>
           <p className="text-muted-foreground text-lg">
-            Residential, commercial and emergency plumbing — all from one trusted local team.
+            Real problems, real outcomes. Click through for honest pricing ranges and what to expect.
           </p>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -89,7 +158,7 @@ const Home = () => (
               </div>
               <h3 className="text-lg mb-2 group-hover:text-accent transition-colors">{s.title}</h3>
               <p className="text-muted-foreground text-sm mb-4">{s.short}</p>
-              <span className="text-accent text-sm font-medium inline-flex items-center gap-1">Learn more <ArrowRight className="h-3 w-3" /></span>
+              <span className="text-accent text-sm font-medium inline-flex items-center gap-1">See pricing & details <ArrowRight className="h-3 w-3" /></span>
             </Link>
           ))}
         </div>
@@ -99,19 +168,69 @@ const Home = () => (
     {/* PROBLEM SELECTOR */}
     <ProblemSelector />
 
-    {/* PROCESS */}
+    {/* WHEN YOU MIGHT NOT NEED A PLUMBER */}
     <section className="section">
+      <div className="container-prose max-w-4xl">
+        <div className="mb-10">
+          <p className="eyebrow">Trust over upsell</p>
+          <h2 className="mb-4">When you probably don't need to call us</h2>
+          <p className="text-muted-foreground text-lg">
+            We'd rather lose a $200 job than charge you for something you can fix in five minutes. Try these first — if it's still playing up, then give us a ring.
+          </p>
+        </div>
+
+        <div className="space-y-4">
+          {[
+            {
+              t: "A toilet that's running quietly after a flush",
+              d: "Nine times out of ten it's the flapper or fill valve — a $15 part from Bunnings and a YouTube video. Only call a plumber if water is visibly leaking from the base or you've already replaced the parts.",
+            },
+            {
+              t: "A slow-draining bathroom sink",
+              d: "Try removing the pop-up plug and pulling out the hair trapped underneath. Then half a kettle of hot water (not boiling — it can crack porcelain). If that doesn't shift it, it's likely deeper in the line and worth a camera.",
+            },
+            {
+              t: "Low water pressure at one tap only",
+              d: "Unscrew the aerator on the end of the spout and clean out the sediment. If pressure's low everywhere in the house at the same time, that's when it's a real problem — call us.",
+            },
+          ].map((item) => (
+            <div key={item.t} className="bg-card border border-border rounded-xl p-6 flex gap-4">
+              <HandHeart className="h-6 w-6 text-accent flex-shrink-0 mt-0.5" />
+              <div>
+                <h3 className="text-base mb-1">{item.t}</h3>
+                <p className="text-muted-foreground text-sm">{item.d}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* PROCESS */}
+    <section className="bg-secondary section">
       <div className="container-prose">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <p className="eyebrow">How it works</p>
+          <p className="eyebrow">How a job actually goes</p>
           <h2 className="mb-3">Call. Quote. Fix. Done.</h2>
-          <p className="text-muted-foreground text-lg">No surprises, no run-around. Three simple steps.</p>
+          <p className="text-muted-foreground text-lg">No surprises at any step. Here's exactly what happens.</p>
         </div>
         <div className="grid md:grid-cols-3 gap-6">
           {[
-            { n: "1", t: "Call or get a 60-sec estimate", d: "Tell us what's going on. We'll book a time that suits — same-day if you need it." },
-            { n: "2", t: "Fixed-price quote", d: "Our plumber arrives, diagnoses the issue, and gives you a written fixed-price quote before starting." },
-            { n: "3", t: "Job done right", d: "We do the work, clean up, and back it with our workmanship guarantee. Pay only the quoted amount." },
+            {
+              n: "1",
+              t: "You call (or get a 60-sec estimate)",
+              d: "Tell us what's going on — even just over the phone we can usually narrow down what you're dealing with and ballpark a price. We'll book a window that suits, same-day if you need it.",
+            },
+            {
+              n: "2",
+              t: "We arrive, diagnose, quote in writing",
+              d: "Our plumber turns up in a marked van, takes a proper look (camera if needed), and hands you a written fixed-price quote. If you don't want to proceed, you only pay the call-out. No pressure.",
+            },
+            {
+              n: "3",
+              t: "Job done, site clean, guaranteed",
+              d: "We do the work, clean up properly (boots off, drop sheets down), and back it with a workmanship guarantee. You pay the quoted amount — not a dollar more.",
+            },
           ].map((s) => (
             <div key={s.n} className="bg-card p-7 rounded-xl border border-border shadow-[var(--shadow-card)] relative">
               <div className="absolute -top-4 left-7 h-10 w-10 rounded-full bg-accent text-accent-foreground flex items-center justify-center font-bold shadow-[var(--shadow-cta)]">{s.n}</div>
@@ -123,19 +242,19 @@ const Home = () => (
       </div>
     </section>
 
-    {/* WHY US + STATS */}
-    <section className="bg-secondary section">
+    {/* WHY US + STATS + STORY */}
+    <section className="section">
       <div className="container-prose grid lg:grid-cols-2 gap-12 items-center">
         <div>
-          <p className="eyebrow">Why JO Plumbing</p>
-          <h2 className="mb-6">Melbourne homeowners and businesses trust us</h2>
-          <ul className="space-y-4">
+          <p className="eyebrow">Why locals stick with us</p>
+          <h2 className="mb-6">Built on word-of-mouth, not Google ads</h2>
+          <ul className="space-y-4 mb-8">
             {[
               "Fully licensed Victorian plumbers and gas fitters",
-              "Transparent, upfront pricing — written quote before work starts",
-              "Same-day service and 24/7 emergency response",
-              "Workmanship guarantee on every job",
-              "Local team that knows Melbourne's eastern suburbs homes inside out",
+              "Written, fixed price before we start — every single job",
+              "Same-day service and genuine 24/7 emergency response",
+              "Workmanship guarantee in writing on every invoice",
+              "A local crew who knows the quirks of eastern suburbs homes",
             ].map((p) => (
               <li key={p} className="flex gap-3">
                 <Check className="h-6 w-6 text-success flex-shrink-0" />
@@ -143,15 +262,21 @@ const Home = () => (
               </li>
             ))}
           </ul>
+          <div className="bg-secondary border-l-4 border-accent rounded-r-xl p-6">
+            <p className="text-sm text-muted-foreground italic mb-2">A recent one:</p>
+            <p className="text-base">
+              "A Ringwood homeowner called us at 9pm — sewage was backing up into the laundry tub before her in-laws arrived the next morning. We were there in 40 minutes, cleared the line, ran the camera, and showed her the tree root we'd found. Quoted relining for two weeks later (she didn't want to deal with it that night), gave her a temporary fix, and she had a working bathroom by 10:30pm. Total bill: exactly what we'd quoted on the phone."
+            </p>
+          </div>
         </div>
         <div className="grid grid-cols-2 gap-4">
           {[
-            { n: "10+", l: "Years serving Melbourne" },
-            { n: "5,000+", l: "Jobs completed" },
-            { n: "24/7", l: "Emergency response" },
-            { n: "4.9★", l: "Average rating" },
+            { n: "10+", l: "Years on Melbourne's east" },
+            { n: "5,000+", l: "Jobs completed locally" },
+            { n: "24/7", l: "Real after-hours response" },
+            { n: "4.9★", l: "From verified reviews" },
           ].map((s) => (
-            <div key={s.l} className="bg-card p-6 rounded-xl text-center shadow-[var(--shadow-card)]">
+            <div key={s.l} className="bg-card p-6 rounded-xl text-center shadow-[var(--shadow-card)] border border-border">
               <p className="text-4xl font-bold text-accent mb-1">{s.n}</p>
               <p className="text-sm text-muted-foreground">{s.l}</p>
             </div>
@@ -161,22 +286,30 @@ const Home = () => (
     </section>
 
     {/* PRICING TEASER */}
-    <section className="section">
+    <section className="bg-secondary section">
       <div className="container-prose">
-        <div className="grid md:grid-cols-2 gap-10 items-center">
+        <div className="grid md:grid-cols-2 gap-10 items-start">
           <div>
             <p className="eyebrow">Pricing</p>
-            <h2 className="mb-4">Fixed prices. No surprises.</h2>
-            <p className="text-muted-foreground text-lg mb-6">
-              You get a written, fixed-price quote before any work starts. The number we say is the number you pay — even at 3am.
+            <h2 className="mb-4">Here's roughly what things cost</h2>
+            <p className="text-muted-foreground text-lg mb-4">
+              These are honest market ranges — not a bait-and-switch low number. Where you land in the range depends on access, parts, and how complex the job turns out to be.
+            </p>
+            <p className="text-muted-foreground mb-6">
+              The important bit: <strong>you'll see the exact price for your job in writing before we start</strong>. If something changes mid-job, we stop and re-quote. You always say yes or no.
             </p>
             <ul className="space-y-3 mb-8">
-              {["No hidden fees or 'emergency surcharge' tricks","Call-out credited to the job when you proceed","Payment plans available on larger jobs"].map((b) => (
+              {[
+                "No hidden 'emergency surcharge' tricks",
+                "Call-out credited to the job when you proceed",
+                "Payment plans available on larger jobs",
+                "If a repair isn't worth it, we'll tell you",
+              ].map((b) => (
                 <li key={b} className="flex gap-3"><Check className="h-5 w-5 text-success flex-shrink-0 mt-0.5" />{b}</li>
               ))}
             </ul>
             <div className="flex flex-wrap gap-3">
-              <Button asChild size="lg" className="bg-accent hover:bg-accent/90"><Link to="/pricing">View pricing guide</Link></Button>
+              <Button asChild size="lg" className="bg-accent hover:bg-accent/90"><Link to="/pricing">View full pricing guide</Link></Button>
               <Button asChild size="lg" variant="outline"><Link to="/estimate">60-sec instant estimate</Link></Button>
             </div>
           </div>
@@ -190,7 +323,7 @@ const Home = () => (
                 ["Tap washer replacement", "$130 – $250"],
                 ["Toilet cistern repair", "$180 – $370"],
                 ["Blocked drain (standard)", "$250 – $420"],
-                ["Hot water service", "$180 – $550"],
+                ["Hot water service repair", "$180 – $550"],
                 ["Dishwasher install", "$220 – $380"],
               ].map(([j, p]) => (
                 <li key={j} className="flex justify-between py-3">
@@ -200,7 +333,7 @@ const Home = () => (
               ))}
             </ul>
             <p className="text-xs text-muted-foreground mt-4">
-              Estimate ranges based on the Victorian plumbing market average (Apr 2026). Final price confirmed in a fixed written quote on site.
+              Ranges based on the Victorian plumbing market average (Apr 2026). Your exact price is locked in writing on site before any work begins.
             </p>
           </div>
         </div>
@@ -216,7 +349,7 @@ const Home = () => (
         <div>
           <p className="eyebrow text-accent">Free download</p>
           <h2 className="text-primary-foreground mb-2">The Melbourne homeowner's plumbing checklist</h2>
-          <p className="text-primary-foreground/85">10 things to check every season to avoid burst pipes, blocked drains and surprise bills.</p>
+          <p className="text-primary-foreground/85">10 things to check every season to dodge burst pipes, blocked drains and the bills that come with them.</p>
         </div>
         <Button asChild size="lg" className="bg-accent hover:bg-accent/90 whitespace-nowrap"><Link to="/contact">Get the checklist</Link></Button>
       </div>
@@ -228,7 +361,7 @@ const Home = () => (
         <div className="flex items-end justify-between mb-10 flex-wrap gap-4">
           <div>
             <p className="eyebrow">Learning centre</p>
-            <h2>Plumbing tips from the team</h2>
+            <h2>Honest answers, not sales pitches</h2>
           </div>
           <Link to="/blog" className="text-accent font-semibold inline-flex items-center gap-1 hover:underline">All articles <ArrowRight className="h-4 w-4" /></Link>
         </div>
@@ -251,15 +384,18 @@ const Home = () => (
     <section className="bg-secondary section">
       <div className="container-prose max-w-3xl">
         <div className="text-center mb-10">
-          <p className="eyebrow">FAQs</p>
-          <h2 className="mb-3">Frequently asked questions</h2>
-          <p className="text-muted-foreground">Quick answers to the things Melbourne customers ask us most.</p>
+          <p className="eyebrow">The questions everyone asks</p>
+          <h2 className="mb-3">Straight answers, no dodging</h2>
+          <p className="text-muted-foreground">If you've got a question that's not here, just call. We'd rather talk it through than have you guess.</p>
         </div>
         <Faq items={FAQS} />
       </div>
     </section>
 
-    <CtaBand title="Got a plumbing problem? Don't wait — it gets worse." subtitle="One call, fixed-price quote, sorted today. We're on the road across Melbourne's eastern suburbs 24/7." />
+    <CtaBand
+      title="Leaks don't fix themselves — and they get worse overnight."
+      subtitle="One phone call, a fixed price you agree to before we start, and it's sorted today. Local plumbers on the road across Melbourne's eastern suburbs, 24/7."
+    />
   </>
 );
 
