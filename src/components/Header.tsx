@@ -29,23 +29,18 @@ export const Header = () => {
       <div className="container-prose flex items-center justify-between h-20 gap-4">
         <Link
           to="/"
-          className="flex items-center gap-3 flex-shrink-0"
+          className="flex items-center flex-shrink-0"
           aria-label={SITE.name}
         >
-          {/* Show only the icon portion of the logo (left side of the image) */}
-          <div className="h-14 md:h-16 w-14 md:w-16 overflow-hidden flex-shrink-0">
-            <img
-              src={logo}
-              alt=""
-              aria-hidden="true"
-              className="h-full w-auto max-w-none object-cover object-left"
-              loading="eager"
-              decoding="async"
-            />
-          </div>
-          <span className="text-xl md:text-2xl font-extrabold tracking-tight text-foreground leading-none">
-            J.O. <span className="text-primary">Plumbing</span>
-          </span>
+          <img
+            src={logo}
+            alt={`${SITE.name} logo`}
+            className="h-14 md:h-16 w-auto object-contain"
+            width={482}
+            height={134}
+            loading="eager"
+            decoding="async"
+          />
         </Link>
         <nav className="hidden xl:flex items-center gap-6" aria-label="Primary">
           {nav.map((n) => (
