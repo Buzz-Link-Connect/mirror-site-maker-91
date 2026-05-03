@@ -35,7 +35,7 @@ export const Header = () => {
           <img
             src={logo}
             alt={`${SITE.name} logo`}
-            className="h-14 md:h-16 w-auto object-contain"
+            className="h-14 md:h-16 w-auto object-contain [filter:invert(13%)_sepia(58%)_saturate(2200%)_hue-rotate(202deg)_brightness(35%)_contrast(110%)]"
             width={280}
             height={140}
             loading="eager"
