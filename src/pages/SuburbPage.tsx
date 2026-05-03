@@ -35,6 +35,13 @@ const SuburbPage = () => {
   const otherNearby = SUBURBS.filter((s) => s !== suburb && SUBURB_META[s]?.region !== meta.region).slice(0, 8);
   const tel = `tel:${SITE.phone.replace(/\s/g, "")}`;
   const url = `${SITE.url}/areas/${slug}`;
+  const ogImage = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/og-suburb?` +
+    new URLSearchParams({
+      suburb,
+      postcode: meta.postcode,
+      region: meta.region,
+      problem: meta.problem,
+    }).toString();
 
   const title = `Plumber ${suburb} ${meta.postcode} | 24/7 Local Plumbing | ${SITE.shortName}`;
   const description = `Licensed plumber in ${suburb} ${meta.postcode}. Local same-day service for ${meta.problem}, blocked drains, burst pipes, gas and leak detection. Fixed-price quotes, ${SITE.phoneDisplay}.`;
@@ -146,7 +153,7 @@ const SuburbPage = () => {
         ogTitle={`Plumber in ${suburb} ${meta.postcode} — ${SITE.shortName}`}
         ogDescription={description}
         ogType="business.business"
-        ogImage={`${SITE.url}/og.jpg`}
+        ogImage={ogImage}
         jsonLd={{
           "@context": "https://schema.org",
           "@graph": [localBusinessSchema, suburbBusinessSchema, breadcrumbSchema, faqSchema(faqs)],
