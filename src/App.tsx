@@ -16,6 +16,7 @@ import BlogPost from "./pages/BlogPost";
 import BlogAdmin from "./pages/BlogAdmin";
 import Estimate from "./pages/Estimate";
 import SuburbPage from "./pages/SuburbPage";
+import SchemaValidator from "./pages/SchemaValidator";
 import NotFound from "./pages/NotFound";
 import {
   BlockedDrains, CCTVDrainInspections, DrainRelining, BurstPipes,
@@ -48,6 +49,7 @@ const router = createBrowserRouter([
       { path: "/blog-admin", element: <BlogAdmin /> },
       { path: "/estimate", element: <Estimate /> },
       { path: "/contact", element: <Contact /> },
+      { path: "/internal/schema-validator", element: <SchemaValidator /> },
       { path: "*", element: <NotFound /> },
     ],
   },
