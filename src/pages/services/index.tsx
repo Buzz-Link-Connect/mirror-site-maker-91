@@ -55,7 +55,7 @@ export const CCTVDrainInspections = () => (
     title="CCTV Camera Inspections"
     hero="See inside your pipes"
     image={cctv}
-    metaTitle="CCTV Drain Inspection Melbourne | HD Camera Drain Survey | JO Plumbing"
+    metaTitle="CCTV Drain Inspection Melbourne | JO Plumbing"
     metaDescription="HD CCTV drain camera surveys for property buyers, insurance claims and recurring blockages. Recorded footage you keep — and an honest verdict, not an upsell."
     intro="A CCTV inspection is one of those services where the value isn't the camera — it's the person interpreting what's on screen. The wrong plumber will use it as a sales tool to upsell relining you don't need. The right one uses it to save you thousands. Here's when an inspection genuinely pays off, what fair pricing looks like, and how to read the footage yourself."
     bullets={[
@@ -141,7 +141,7 @@ export const LeakDetection = () => (
     title="Leak Detection"
     hero="Find hidden leaks"
     image={leak}
-    metaTitle="Leak Detection Melbourne | Non-Invasive Water Leak Finders | JO Plumbing"
+    metaTitle="Leak Detection Melbourne | Hidden Leak Finders | JO Plumbing"
     metaDescription="Hidden leak in a wall, slab or shower? Non-invasive thermal & acoustic leak detection in Melbourne. Find it before it costs you a renovation."
     intro="A hidden leak rarely announces itself — usually you notice a damp skirting board, a strange sound in the wall when nothing is running, or a water bill that's quietly doubled. The challenge isn't fixing it; it's locating it without smashing every wall in the house. Here's how modern non-invasive detection works, what it costs, and the warning signs you shouldn't ignore."
     bullets={[
@@ -169,8 +169,8 @@ export const GasRepairs = () => (
     title="Gas Repairs"
     hero="Licensed gas fitters"
     image={gas}
-    metaTitle="Gas Repairs Melbourne | Gas Leak Detection & Appliance Repair | JO Plumbing"
-    metaDescription="Smell gas? Step-by-step what to do right now. Licensed Victorian gas fitters for leaks, faulty cooktops, ovens, heaters & hot water. Compliance certificate every job."
+    metaTitle="Gas Repairs Melbourne | Leaks & Appliances | JO Plumbing"
+    metaDescription="Smell gas? What to do right now. Licensed Victorian gas fitters for leaks, cooktops, ovens, heaters & hot water. Compliance certificate every job."
     intro="Gas is the one part of the home where 'have a go yourself' is genuinely dangerous — and where unlicensed work can void your insurance and risk lives. If you can smell gas right now, scroll down to the emergency steps. Otherwise, here's what licensed gas repair actually involves, what it should cost, and how to know whether the person quoting you is properly licensed in Victoria."
     bullets={[
       "Every job by a Victorian Building Authority (VBA) licensed gas fitter",
