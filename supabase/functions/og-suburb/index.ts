@@ -159,13 +159,19 @@ Deno.serve(async (req) => {
       }
     }
 
-    // Render
-    await ensureWasm();
-    const svg = buildSvg({ suburb, postcode, region, problem });
-    const png = new Resvg(svg, {
-      fitTo: { mode: "width", value: 1200 },
-      font: { loadSystemFonts: false, defaultFontFamily: "sans-serif" },
-    }).render().asPng();
+    // Render — fall back to static OG if rendering fails entirely.
+    let png: Uint8Array;
+    try {
+      await ensureWasm();
+      const svg = buildSvg({ suburb, postcode, region, problem });
+      png = new Resvg(svg, {
+        fitTo: { mode: "width", value: 1200 },
+        font: { loadSystemFonts: false, defaultFontFamily: "sans-serif" },
+      }).render().asPng();
+    } catch (renderErr) {
+      console.error("og-suburb render error — serving static fallback", renderErr);
+      return Response.redirect(FALLBACK_URL, 302);
+    }
 
     // Upload (best-effort — still serve the image even if upload fails)
     const { error: uploadErr } = await admin.storage
@@ -177,7 +183,7 @@ Deno.serve(async (req) => {
       });
 
     if (uploadErr) {
-      console.error("og-suburb upload error", uploadErr);
+      console.error("og-suburb upload error — serving inline PNG", uploadErr);
       return new Response(png, {
         headers: {
           ...corsHeaders,
@@ -189,10 +195,7 @@ Deno.serve(async (req) => {
 
     return Response.redirect(publicUrl, 302);
   } catch (e) {
-    console.error("og-suburb error", e);
-    return new Response(JSON.stringify({ error: e instanceof Error ? e.message : String(e) }), {
-      status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
+    console.error("og-suburb fatal error — serving static fallback", e);
+    return Response.redirect(FALLBACK_URL, 302);
   }
 });
