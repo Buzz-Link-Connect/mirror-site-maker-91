@@ -8,8 +8,12 @@ interface SeoProps {
   ogTitle?: string;
   ogDescription?: string;
   ogImage?: string;
+  ogType?: string;
+  ogSiteName?: string;
+  ogLocale?: string;
   canonical?: string;
   keywords?: string[];
+  robots?: string;
 }
 
 function setMeta(name: string, content: string, attr: "name" | "property" = "name") {
@@ -40,20 +44,30 @@ export const Seo = ({
   ogTitle,
   ogDescription,
   ogImage,
+  ogType,
+  ogSiteName,
+  ogLocale,
   canonical,
   keywords,
+  robots,
 }: SeoProps) => {
   useEffect(() => {
     document.title = title;
     setMeta("description", description);
     if (keywords && keywords.length) setMeta("keywords", keywords.join(", "));
+    if (robots) setMeta("robots", robots);
 
     const url = canonical || `https://joplumbing.com.au${path ?? window.location.pathname}`;
     setMeta("og:title", ogTitle || title, "property");
     setMeta("og:description", ogDescription || description, "property");
     setMeta("og:url", url, "property");
-    setMeta("og:type", "article", "property");
-    if (ogImage) setMeta("og:image", ogImage, "property");
+    setMeta("og:type", ogType || "website", "property");
+    setMeta("og:site_name", ogSiteName || "J.O. Plumbing", "property");
+    setMeta("og:locale", ogLocale || "en_AU", "property");
+    if (ogImage) {
+      setMeta("og:image", ogImage, "property");
+      setMeta("og:image:alt", ogTitle || title, "property");
+    }
 
     setMeta("twitter:card", ogImage ? "summary_large_image" : "summary");
     setMeta("twitter:title", ogTitle || title);
