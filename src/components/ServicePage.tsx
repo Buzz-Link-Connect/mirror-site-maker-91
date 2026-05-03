@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Seo } from "@/components/Seo";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
+import { ReviewsWidget } from "@/components/ReviewsWidget";
 import { SITE, SERVICES } from "@/lib/site";
 import { faqSchema, serviceSchema } from "@/lib/seo";
 
@@ -250,18 +251,8 @@ export const ServicePage = ({ slug, title, metaTitle, metaDescription, hero, int
         </div>
       </section>
 
-      {/* SOCIAL PROOF QUOTE */}
-      <section className="bg-primary text-primary-foreground section">
-        <div className="container-prose max-w-3xl text-center">
-          <div className="flex justify-center gap-1 text-accent mb-5">
-            {[0,1,2,3,4].map(i => <Star key={i} className="h-5 w-5 fill-current" />)}
-          </div>
-          <blockquote className="text-2xl md:text-3xl font-medium text-primary-foreground leading-snug mb-6">
-            "Showed up on time, explained everything before charging a dollar, and the price he quoted was the price we paid. First plumber I've actually trusted."
-          </blockquote>
-          <p className="text-primary-foreground/70 text-sm">— Verified Google review, Box Hill</p>
-        </div>
-      </section>
+      {/* LIVE REVIEWS WIDGET (Google + Facebook) */}
+      <ReviewsWidget />
 
       {/* FAQ */}
       {faqs.length > 0 && (
