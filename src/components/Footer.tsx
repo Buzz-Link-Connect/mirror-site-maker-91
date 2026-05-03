@@ -11,7 +11,7 @@ export const Footer = () => (
         <p className="text-sm text-primary-foreground/80 mb-4">
           Licensed Melbourne plumbers delivering fast, reliable service 24 hours a day, 7 days a week across Melbourne's eastern suburbs.
         </p>
-        <Link to="/estimate" className="inline-block px-4 py-2 bg-accent text-accent-foreground rounded-md text-sm font-semibold hover:bg-accent/90">Get instant estimate</Link>
+        <Link to="/estimate" className="inline-block px-4 py-2 bg-accent text-accent-foreground rounded-md text-sm font-semibold hover:bg-accent/90">60-sec instant estimate</Link>
       </div>
       <div>
         <h4 className="text-primary-foreground text-sm font-semibold uppercase tracking-wider mb-3">Services</h4>

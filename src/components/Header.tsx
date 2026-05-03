@@ -58,7 +58,7 @@ export const Header = () => {
         </nav>
         <div className="flex items-center gap-2">
           <Button asChild variant="outline" className="hidden md:inline-flex">
-            <Link to="/estimate">Get estimate</Link>
+            <Link to="/estimate">60-sec estimate</Link>
           </Button>
           <Button asChild className="hidden sm:inline-flex bg-accent hover:bg-accent/90 shadow-[var(--shadow-cta)]">
             <a href={`tel:${SITE.phone.replace(/\s/g, "")}`}>
