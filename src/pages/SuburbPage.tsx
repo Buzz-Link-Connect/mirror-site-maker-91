@@ -1,6 +1,9 @@
 import { useParams, Link, Navigate } from "react-router-dom";
 import { useState } from "react";
-import { Check, Phone, ChevronRight, MapPin, Star, Mail, Send } from "lucide-react";
+import {
+  Check, Phone, ChevronRight, MapPin, Star, Mail, Send,
+  ShieldCheck, Clock, FileText, BadgeCheck, PlayCircle, MessageSquare,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -10,9 +13,10 @@ import { supabase } from "@/integrations/supabase/client";
 import { Seo } from "@/components/Seo";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
+import { ReviewsWidget } from "@/components/ReviewsWidget";
 import { SITE, SUBURBS, SERVICES } from "@/lib/site";
 import { SUBURB_META } from "@/lib/suburbs";
-import { faqSchema } from "@/lib/seo";
+import { faqSchema, localBusinessSchema } from "@/lib/seo";
 
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
@@ -27,12 +31,22 @@ const SuburbPage = () => {
 
   if (!suburb || !meta) return <Navigate to="/areas" replace />;
 
-  // Region-aware nearby suburbs (same council/region first, then a few extras)
   const sameRegion = SUBURBS.filter((s) => s !== suburb && SUBURB_META[s]?.region === meta.region);
   const otherNearby = SUBURBS.filter((s) => s !== suburb && SUBURB_META[s]?.region !== meta.region).slice(0, 8);
+  const tel = `tel:${SITE.phone.replace(/\s/g, "")}`;
+  const url = `${SITE.url}/areas/${slug}`;
 
   const title = `Plumber ${suburb} ${meta.postcode} | 24/7 Local Plumbing | ${SITE.shortName}`;
-  const description = `Licensed plumber in ${suburb} ${meta.postcode}. Local same-day service for ${meta.problem}, blocked drains, burst pipes, gas and leak detection. Upfront pricing, ${SITE.phoneDisplay}.`;
+  const description = `Licensed plumber in ${suburb} ${meta.postcode}. Local same-day service for ${meta.problem}, blocked drains, burst pipes, gas and leak detection. Fixed-price quotes, ${SITE.phoneDisplay}.`;
+  const keywords = [
+    `plumber ${suburb}`,
+    `plumber ${suburb} ${meta.postcode}`,
+    `emergency plumber ${suburb}`,
+    `blocked drains ${suburb}`,
+    `gas fitter ${suburb}`,
+    `leak detection ${suburb}`,
+    `local plumber ${meta.region}`,
+  ];
 
   const neighbours = sameRegion.slice(0, 3).join(", ") || otherNearby.slice(0, 3).join(", ");
 
@@ -47,7 +61,7 @@ const SuburbPage = () => {
     },
     {
       q: `Do you charge a call-out fee for ${suburb} jobs?`,
-      a: `No hidden call-out fees in ${suburb} or anywhere in ${meta.region}. You get a fixed-price quote up front before any work starts — including after-hours and weekends. The price we quote is the price you pay.`,
+      a: `Our call-out is a flat ${SITE.callOutWeekdayDisplay} weekday / ${SITE.callOutAfterHoursDisplay} after-hours across ${suburb} and ${meta.region}. You get a fixed-price quote up front before any work starts — the price we quote is the price you pay.`,
     },
     {
       q: `Can you handle emergency burst pipes or gas leaks in ${suburb} after hours?`,
@@ -62,6 +76,43 @@ const SuburbPage = () => {
       a: `Yes — every plumber and gas fitter on the ${SITE.shortName} team is fully licensed by the Victorian Building Authority (VBA) and carries public liability insurance. All work in ${suburb} is compliant with Victorian plumbing regulations and comes with a workmanship guarantee.`,
     },
   ];
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
+      { "@type": "ListItem", position: 2, name: "Service Areas", item: `${SITE.url}/areas` },
+      { "@type": "ListItem", position: 3, name: suburb, item: url },
+    ],
+  };
+
+  const suburbBusinessSchema = {
+    "@context": "https://schema.org",
+    "@type": "Plumber",
+    "@id": `${url}#business`,
+    name: `${SITE.name} — ${suburb}`,
+    parentOrganization: { "@id": `${SITE.url}/#business` },
+    image: `${SITE.url}/og.jpg`,
+    url,
+    telephone: SITE.phone,
+    email: SITE.email,
+    priceRange: "$$",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: suburb,
+      postalCode: meta.postcode,
+      addressRegion: "VIC",
+      addressCountry: "AU",
+    },
+    areaServed: { "@type": "Place", name: `${suburb}, VIC ${meta.postcode}` },
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+      opens: "00:00",
+      closes: "23:59",
+    },
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -90,23 +141,14 @@ const SuburbPage = () => {
         title={title}
         description={description}
         path={`/areas/${slug}`}
+        keywords={keywords}
         jsonLd={{
           "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": "LocalBusiness",
-              "@id": `${SITE.url}/areas/${slug}#business`,
-              name: `${SITE.name} — ${suburb}`,
-              areaServed: { "@type": "Place", name: `${suburb}, VIC ${meta.postcode}` },
-              telephone: SITE.phone,
-              url: `${SITE.url}/areas/${slug}`,
-              address: { "@type": "PostalAddress", addressLocality: suburb, postalCode: meta.postcode, addressRegion: "VIC", addressCountry: "AU" },
-            },
-            faqSchema(faqs),
-          ],
+          "@graph": [localBusinessSchema, suburbBusinessSchema, breadcrumbSchema, faqSchema(faqs)],
         }}
       />
 
+      {/* Breadcrumb */}
       <section className="bg-secondary border-b border-border">
         <div className="container-prose py-4 text-sm text-muted-foreground flex items-center gap-1">
           <Link to="/" className="hover:text-accent">Home</Link>
@@ -117,70 +159,178 @@ const SuburbPage = () => {
         </div>
       </section>
 
-      <section className="bg-[image:var(--gradient-hero)] text-primary-foreground">
-        <div className="container-prose py-16 md:py-24">
-          <p className="eyebrow text-accent flex items-center gap-2"><MapPin className="h-3.5 w-3.5" />{suburb}, VIC {meta.postcode} · {meta.region}</p>
-          <h1 className="text-primary-foreground max-w-3xl mb-4">Plumber in {suburb}</h1>
-          <p className="text-lg text-primary-foreground/90 max-w-2xl mb-6">
-            Local, licensed plumbers servicing {suburb} and the {meta.region} area 24/7. From a dripping tap near {meta.landmark} to a flooded bathroom — we'll be on your doorstep fast, with upfront pricing and a workmanship guarantee.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Button asChild size="lg" className="bg-accent hover:bg-accent/90 shadow-[var(--shadow-cta)]">
-              <a href={`tel:${SITE.phone.replace(/\s/g,"")}`}><Phone className="mr-2 h-4 w-4" />{SITE.phoneDisplay}</a>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="bg-transparent border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">
-              <Link to="/estimate">Get instant estimate</Link>
-            </Button>
+      {/* HERO */}
+      <section className="relative overflow-hidden bg-[image:var(--gradient-hero)] text-primary-foreground">
+        <div className="container-prose py-14 md:py-20 grid lg:grid-cols-[1.1fr_1fr] gap-10 lg:gap-14 items-center">
+          <div>
+            <div className="inline-flex items-center gap-2 bg-primary-foreground/10 backdrop-blur px-3 py-1.5 rounded-full text-xs font-medium text-primary-foreground/90 mb-5 border border-primary-foreground/15">
+              <MapPin className="h-3.5 w-3.5 text-accent" />
+              <span>{suburb}, VIC {meta.postcode} · {meta.region}</span>
+            </div>
+            <h1 className="text-primary-foreground mb-5">Plumber in {suburb} {meta.postcode}</h1>
+            <p className="text-lg text-primary-foreground/85 mb-6 max-w-xl">
+              Local, licensed plumbers servicing {suburb} and the {meta.region} area 24/7. From a dripping tap near {meta.landmark} to a flooded bathroom — on your doorstep fast, with fixed-price quotes and a workmanship guarantee.
+            </p>
+
+            <div className="flex flex-wrap gap-3 mb-7">
+              <Button asChild size="lg" className="bg-accent hover:bg-accent/90 shadow-[var(--shadow-cta)]">
+                <a href={tel}><Phone className="mr-2 h-5 w-5" />Call now — {SITE.phoneDisplay}</a>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="bg-transparent border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">
+                <Link to="/estimate"><MessageSquare className="mr-2 h-5 w-5" />Get instant estimate</Link>
+              </Button>
+            </div>
+
+            <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2.5">
+              {[
+                `Local team across ${meta.region}`,
+                "VBA licensed plumbers & gas fitters",
+                "Fixed price before work starts",
+                "24/7 emergency — no inflated rates",
+              ].map((b) => (
+                <li key={b} className="flex gap-2.5 text-sm text-primary-foreground/90">
+                  <Check className="h-4 w-4 text-accent flex-shrink-0 mt-0.5" />
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className="mt-6 flex items-center gap-2 text-sm">
-            <div className="flex">{[...Array(5)].map((_, i) => <Star key={i} className="h-4 w-4 fill-accent text-accent" />)}</div>
-            <span className="text-primary-foreground/90">4.9/5 from local {suburb} customers</span>
+
+          {/* Floating local card */}
+          <div className="relative">
+            <div className="bg-card text-foreground rounded-2xl shadow-[var(--shadow-elevated)] p-6 border border-border">
+              <div className="flex items-center gap-2 mb-4">
+                <div className="flex">{[...Array(5)].map((_, i) => <Star key={i} className="h-4 w-4 fill-accent text-accent" />)}</div>
+                <span className="text-sm text-muted-foreground">4.9/5 from {suburb} customers</span>
+              </div>
+              <p className="eyebrow">Most common job in {suburb}</p>
+              <p className="text-lg font-semibold text-primary mb-3 capitalize">{meta.problem}</p>
+              <p className="text-sm text-muted-foreground mb-5">
+                Typical of {meta.housing} around {meta.landmark}. We diagnose and fix on the first visit.
+              </p>
+              <div className="grid grid-cols-2 gap-3 text-center">
+                <div className="bg-secondary rounded-lg p-3">
+                  <p className="text-xs text-muted-foreground">Weekday call-out</p>
+                  <p className="text-lg font-bold text-primary">{SITE.callOutWeekdayDisplay}</p>
+                </div>
+                <div className="bg-secondary rounded-lg p-3">
+                  <p className="text-xs text-muted-foreground">After-hours</p>
+                  <p className="text-lg font-bold text-primary">{SITE.callOutAfterHoursDisplay}</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
+      {/* TRUST BAR */}
+      <section className="bg-card border-b border-border">
+        <div className="container-prose py-6 grid grid-cols-2 md:grid-cols-4 gap-6">
+          {[
+            { icon: BadgeCheck, label: "VBA licensed", sub: "Plumbing & gas" },
+            { icon: Clock, label: "Same-day", sub: `In ${meta.region}` },
+            { icon: FileText, label: "Fixed price", sub: "Quoted in writing" },
+            { icon: ShieldCheck, label: "Guaranteed", sub: "Workmanship" },
+          ].map((t) => (
+            <div key={t.label} className="flex items-center gap-3">
+              <div className="h-10 w-10 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0">
+                <t.icon className="h-5 w-5 text-accent" />
+              </div>
+              <div>
+                <p className="font-semibold text-primary text-sm leading-tight">{t.label}</p>
+                <p className="text-xs text-muted-foreground">{t.sub}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* MAIN CONTENT + STICKY SIDEBAR */}
       <section className="section">
-        <div className="container-prose grid lg:grid-cols-3 gap-12">
-          <div className="lg:col-span-2 space-y-6">
-            <h2>Trusted local plumbers in {suburb} {meta.postcode}</h2>
-            <p className="text-muted-foreground text-lg">
-              {SITE.founder} and the {SITE.shortName} team have been fixing plumbing problems across {meta.region} for years. We know {suburb} — the streets around {meta.landmark}, the {meta.housing}, and the issues that come with them. The most common job we get called to in {suburb}? <strong className="text-foreground">{meta.problem}</strong>.
-            </p>
-            <p className="text-muted-foreground">
-              Whether you're in a heritage cottage, a 90s townhouse or a brand-new build, our licensed plumbers and gas fitters carry the right gear to handle your job on the first visit. No coming back, no surprise fees, no fuss.
-            </p>
+        <div className="container-prose grid lg:grid-cols-[1fr_320px] gap-10">
+          <div className="space-y-6">
+            <div className="mb-2">
+              <p className="eyebrow">Trusted local plumbers</p>
+              <h2 className="mb-2">Plumbing in {suburb} {meta.postcode}</h2>
+              <p className="text-muted-foreground">
+                {SITE.founder} and the {SITE.shortName} team have been fixing plumbing problems across {meta.region} for years. We know {suburb} — the streets around {meta.landmark}, the {meta.housing}, and the issues that come with them.
+              </p>
+            </div>
 
-            <h3 className="pt-4">Plumbing services we cover in {suburb}</h3>
-            <ul className="grid sm:grid-cols-2 gap-2">
-              {SERVICES.map((s) => (
-                <li key={s.slug}>
-                  <Link to={`/services/${s.slug}`} className="flex items-center gap-2 p-3 rounded-lg bg-secondary hover:bg-accent/10 hover:text-accent transition-colors">
-                    <Check className="h-4 w-4 text-success flex-shrink-0" />
-                    <span className="text-sm font-medium">{s.title}</span>
+            <article className="bg-card p-7 rounded-xl shadow-[var(--shadow-card)] border border-border">
+              <div className="flex items-center gap-3 mb-3">
+                <span className="h-8 w-8 rounded-full bg-accent text-accent-foreground font-bold text-sm flex items-center justify-center">1</span>
+                <h3 className="text-xl m-0">The most common job in {suburb}</h3>
+              </div>
+              <p className="text-muted-foreground leading-relaxed">
+                Across the {meta.housing} of {suburb}, the call-out we see most often is <strong className="text-foreground">{meta.problem}</strong>. We carry the diagnostic gear (jetters, CCTV cameras, leak-detection equipment) on every van so we can identify the cause and fix it on the first visit — not book a follow-up.
+              </p>
+            </article>
+
+            <article className="bg-card p-7 rounded-xl shadow-[var(--shadow-card)] border border-border">
+              <div className="flex items-center gap-3 mb-3">
+                <span className="h-8 w-8 rounded-full bg-accent text-accent-foreground font-bold text-sm flex items-center justify-center">2</span>
+                <h3 className="text-xl m-0">Honest pricing in {meta.region}</h3>
+              </div>
+              <p className="text-muted-foreground leading-relaxed">
+                Flat {SITE.callOutWeekdayDisplay} weekday call-out, {SITE.callOutAfterHoursDisplay} after-hours — no surcharge on parts or hourly rate at night or on weekends. Every job is quoted in writing before we start, and the price we quote is the price you pay.
+              </p>
+            </article>
+
+            <article className="bg-card p-7 rounded-xl shadow-[var(--shadow-card)] border border-border">
+              <div className="flex items-center gap-3 mb-3">
+                <span className="h-8 w-8 rounded-full bg-accent text-accent-foreground font-bold text-sm flex items-center justify-center">3</span>
+                <h3 className="text-xl m-0">Why {suburb} locals choose {SITE.shortName}</h3>
+              </div>
+              <ul className="space-y-2.5">
+                {[
+                  `Local team — fast response anywhere in ${meta.region}`,
+                  "Licensed Victorian plumbers and gas fitters (VBA registered)",
+                  "Fixed-price quotes before any work starts",
+                  "Workmanship guarantee on every job",
+                  "24/7 emergency response with no inflated surcharges",
+                ].map((b) => (
+                  <li key={b} className="flex gap-2.5 text-muted-foreground"><Check className="h-5 w-5 text-success flex-shrink-0 mt-0.5" />{b}</li>
+                ))}
+              </ul>
+            </article>
+
+            {/* Services we cover */}
+            <div className="pt-2">
+              <h3 className="mb-4">Plumbing services we cover in {suburb}</h3>
+              <div className="grid sm:grid-cols-2 gap-3">
+                {SERVICES.map((s) => (
+                  <Link
+                    key={s.slug}
+                    to={`/services/${s.slug}`}
+                    className="group bg-card border border-border rounded-xl p-4 hover:border-accent hover:shadow-[var(--shadow-card)] transition-all"
+                  >
+                    <p className="font-semibold text-primary group-hover:text-accent transition-colors flex items-center justify-between">
+                      {s.title}
+                      <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                    </p>
+                    <p className="text-xs text-muted-foreground mt-1">{s.short}</p>
                   </Link>
-                </li>
-              ))}
-            </ul>
-
-            <h3 className="pt-4">Why {suburb} locals choose {SITE.shortName}</h3>
-            <ul className="space-y-3">
-              {[
-                `Local team — fast response anywhere in ${meta.region}`,
-                "Licensed Victorian plumbers and gas fitters",
-                "Fixed-price quotes before any work starts",
-                "Workmanship guarantee on every job",
-                "24/7 emergency response with no inflated surcharges",
-              ].map((b) => (
-                <li key={b} className="flex gap-3"><Check className="h-5 w-5 text-success flex-shrink-0 mt-0.5" />{b}</li>
-              ))}
-            </ul>
+                ))}
+              </div>
+            </div>
           </div>
 
-          <aside className="space-y-6">
-            <div className="bg-card border border-border rounded-xl p-6 shadow-[var(--shadow-card)] sticky top-28">
-              <h3 className="text-lg mb-1">Request a callback in {suburb}</h3>
-              <p className="text-sm text-muted-foreground mb-4">Quick estimate or book a visit — we'll call you back fast.</p>
-              <form onSubmit={handleSubmit} className="space-y-3">
+          {/* Sticky sidebar — callback form */}
+          <aside className="lg:sticky lg:top-24 lg:self-start space-y-4">
+            <div className="bg-[image:var(--gradient-hero)] text-primary-foreground p-6 rounded-xl shadow-[var(--shadow-elevated)]">
+              <p className="text-xs uppercase tracking-wider text-primary-foreground/70 font-semibold mb-2">Talk to a real plumber</p>
+              <p className="text-2xl font-bold text-primary-foreground mb-1">{SITE.phoneDisplay}</p>
+              <p className="text-sm text-primary-foreground/80 mb-4">{SITE.hours}</p>
+              <Button asChild size="lg" className="w-full bg-accent hover:bg-accent/90 shadow-[var(--shadow-cta)]">
+                <a href={tel}><Phone className="mr-2 h-4 w-4" />Call now</a>
+              </Button>
+            </div>
+
+            <div className="bg-card border border-border rounded-xl p-5 shadow-[var(--shadow-card)]">
+              <h3 className="text-base mb-1">Request a callback in {suburb}</h3>
+              <p className="text-xs text-muted-foreground mb-3">Quick estimate or book a visit — we'll call you back fast.</p>
+              <form onSubmit={handleSubmit} className="space-y-2.5">
                 <div>
                   <Label htmlFor="name" className="sr-only">Name</Label>
                   <Input id="name" placeholder="Your name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
@@ -198,29 +348,89 @@ const SuburbPage = () => {
                   <Textarea id="message" placeholder={`Briefly describe the issue in ${suburb}…`} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} rows={3} />
                 </div>
                 <Button type="submit" disabled={submitting} className="w-full bg-accent hover:bg-accent/90">
-                  <Send className="mr-2 h-4 w-4" />{submitting ? "Sending…" : `Request callback`}
+                  <Send className="mr-2 h-4 w-4" />{submitting ? "Sending…" : "Request callback"}
                 </Button>
               </form>
-              <div className="mt-4 pt-4 border-t border-border space-y-2">
-                <Button asChild variant="outline" className="w-full">
-                  <a href={`tel:${SITE.phone.replace(/\s/g,"")}`}><Phone className="mr-2 h-4 w-4" />{SITE.phoneDisplay}</a>
-                </Button>
-                <a href={`mailto:${SITE.email}?subject=Plumbing enquiry — ${suburb}`} className="flex items-center justify-center gap-2 text-sm text-muted-foreground hover:text-accent">
-                  <Mail className="h-3.5 w-3.5" />{SITE.email}
-                </a>
+              <a href={`mailto:${SITE.email}?subject=Plumbing enquiry — ${suburb}`} className="mt-3 flex items-center justify-center gap-2 text-xs text-muted-foreground hover:text-accent">
+                <Mail className="h-3.5 w-3.5" />{SITE.email}
+              </a>
+            </div>
+
+            <div className="bg-secondary p-5 rounded-xl border border-border">
+              <div className="flex items-center gap-2 mb-2">
+                <MapPin className="h-4 w-4 text-accent" />
+                <p className="text-xs uppercase tracking-wider text-primary font-semibold">Service area</p>
               </div>
+              <p className="text-sm text-muted-foreground">{suburb} {meta.postcode} & all of {meta.region}.</p>
             </div>
           </aside>
         </div>
       </section>
 
+      {/* WHAT TO EXPECT — VIDEO PLACEHOLDER */}
+      <section className="bg-secondary section">
+        <div className="container-prose">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <p className="eyebrow">Watch before you book</p>
+            <h2 className="mb-3">What to expect from a {suburb} call-out</h2>
+            <p className="text-muted-foreground">Short videos walking you through exactly what happens when we arrive on a job in {suburb} — so there are no surprises.</p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-5">
+            {[
+              { label: "What to expect", desc: `From the moment we knock on your ${suburb} door until we leave the site clean.` },
+              { label: "How it works", desc: `The actual diagnosis-to-fix process for ${meta.problem}.` },
+              { label: "Cost & options", desc: "What drives the price and which option suits your situation." },
+            ].map((v) => (
+              <div key={v.label} className="group relative aspect-video bg-primary/90 rounded-xl overflow-hidden cursor-pointer shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-elevated)] transition-all">
+                <div className="absolute inset-0 bg-[image:var(--gradient-overlay)]" />
+                <div className="relative h-full flex flex-col items-center justify-center text-primary-foreground p-5 text-center">
+                  <PlayCircle className="h-14 w-14 mb-3 text-primary-foreground/90 group-hover:text-accent group-hover:scale-110 transition-all" />
+                  <p className="font-semibold mb-1">{v.label}</p>
+                  <p className="text-xs text-primary-foreground/80">{v.desc}</p>
+                  <span className="absolute top-3 right-3 text-[10px] uppercase tracking-wider bg-accent text-accent-foreground px-2 py-0.5 rounded-full font-bold">Coming soon</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* HOW IT WORKS */}
+      <section className="section">
+        <div className="container-prose">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <p className="eyebrow">Our process</p>
+            <h2 className="mb-3">Four steps, zero surprises</h2>
+            <p className="text-muted-foreground">The same process whether it's a $250 tap repair in {suburb} or a $15,000 relining job.</p>
+          </div>
+          <div className="grid md:grid-cols-4 gap-6">
+            {[
+              { n: "01", t: "You call or request a callback", d: `Speak to a real plumber — never a call centre. We listen, ask the right questions and book the right slot for ${suburb}.` },
+              { n: "02", t: "We diagnose on site", d: `Licensed plumber arrives in a marked van — often within the hour anywhere in ${meta.region}. We assess and show you the actual issue.` },
+              { n: "03", t: "Fixed quote in writing", d: "You see the price before any work starts. If there are options, you see all of them — repair vs. replace." },
+              { n: "04", t: "We fix it & clean up", d: "Workmanship guaranteed. Compliance certificate where required. Site left cleaner than we found it." },
+            ].map((s) => (
+              <div key={s.n} className="bg-card p-6 rounded-xl border border-border hover:border-accent transition-colors">
+                <div className="text-4xl font-bold text-accent/20 mb-2">{s.n}</div>
+                <h3 className="text-lg mb-2">{s.t}</h3>
+                <p className="text-sm text-muted-foreground">{s.d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* LIVE REVIEWS WIDGET */}
+      <ReviewsWidget />
+
+      {/* COVERAGE */}
       {sameRegion.length > 0 && (
         <section className="bg-secondary section">
           <div className="container-prose">
             <p className="eyebrow">Service coverage</p>
             <h2 className="mb-3">We also cover {meta.region}</h2>
             <p className="text-muted-foreground mb-6 max-w-3xl">
-              {SITE.shortName} services every suburb across the {meta.region} area — same local team, same upfront pricing. If you're near {suburb}, we're already in your neighbourhood.
+              {SITE.shortName} services every suburb across {meta.region} — same local team, same upfront pricing. If you're near {suburb}, we're already in your neighbourhood.
             </p>
             <div className="flex flex-wrap gap-2">
               {sameRegion.map((s) => (
@@ -245,15 +455,22 @@ const SuburbPage = () => {
         </section>
       )}
 
+      {/* FAQ */}
       <section className="section">
         <div className="container-prose max-w-3xl">
-          <p className="eyebrow text-center">FAQs</p>
-          <h2 className="text-center mb-8">Common questions from {suburb}</h2>
+          <div className="text-center mb-10">
+            <p className="eyebrow">FAQs</p>
+            <h2 className="mb-3">Common questions from {suburb}</h2>
+            <p className="text-muted-foreground">Still not sure? Call us — there's no charge for a phone conversation.</p>
+          </div>
           <Faq items={faqs} />
         </div>
       </section>
 
-      <CtaBand title={`Need a plumber in ${suburb}?`} subtitle={`Same-day local service across ${meta.region}. Speak to a licensed plumber 24/7.`} />
+      <CtaBand
+        title={`Need a plumber in ${suburb}?`}
+        subtitle={`Same-day local service across ${meta.region}. Speak to a licensed plumber 24/7 — fixed price quoted before any work starts.`}
+      />
     </>
   );
 };
