@@ -35,13 +35,17 @@ const SuburbPage = () => {
   const otherNearby = SUBURBS.filter((s) => s !== suburb && SUBURB_META[s]?.region !== meta.region).slice(0, 8);
   const tel = `tel:${SITE.phone.replace(/\s/g, "")}`;
   const url = `${SITE.url}/areas/${slug}`;
-  const ogImage = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/og-suburb?` +
-    new URLSearchParams({
-      suburb,
-      postcode: meta.postcode,
-      region: meta.region,
-      problem: meta.problem,
-    }).toString();
+  const ogFallback = `${SITE.url}/og-default.jpg`;
+  const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+  const ogImage = supabaseUrl
+    ? `${supabaseUrl}/functions/v1/og-suburb?` +
+      new URLSearchParams({
+        suburb,
+        postcode: meta.postcode,
+        region: meta.region,
+        problem: meta.problem,
+      }).toString()
+    : ogFallback;
 
   const title = `Plumber ${suburb} ${meta.postcode} | 24/7 Local Plumbing | ${SITE.shortName}`;
   const description = `Licensed plumber in ${suburb} ${meta.postcode}. Local same-day service for ${meta.problem}, blocked drains, burst pipes, gas and leak detection. Fixed-price quotes, ${SITE.phoneDisplay}.`;
