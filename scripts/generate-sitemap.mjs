@@ -55,12 +55,38 @@ if (suburbNames.length === 0) {
   process.exit(1);
 }
 
-// --- Static blog fallbacks --------------------------------------------------
+// --- Blog posts (currently published) --------------------------------------
 const blogPosts = [
-  "blocked-drains-melbourne",
-  "hot-water-system-buying-guide",
-  "burst-pipe-emergency-checklist",
-  "leak-detection-warning-signs",
+  "hot-water-changeover-cost-melbourne",
+  "rainwater-tank-installation-cost-melbourne",
+  "sewer-connection-cost-melbourne",
+  "bathroom-renovation-plumbing-cost-melbourne",
+  "hydronic-heating-installation-cost-melbourne",
+  "gas-meter-upgrade-cost-melbourne",
+  "septic-system-cost-melbourne",
+  "new-build-rough-in-plumbing-cost-melbourne",
+  "backflow-prevention-device-cost-melbourne",
+  "stormwater-drain-installation-cost-melbourne",
+  "how-to-choose-a-plumber-melbourne",
+  "burst-pipes-home-insurance-australia",
+  "gas-compliance-vba-melbourne",
+  "low-water-pressure-causes-melbourne",
+  "cost-install-replace-toilet-melbourne",
+  "tree-roots-in-drains-melbourne",
+  "cost-replace-sewer-line-melbourne",
+  "gas-vs-electric-vs-heat-pump-hot-water",
+  "no-hot-water-troubleshooting-melbourne",
+  "how-much-replace-hot-water-system-melbourne",
+  "gas-repairs-installation-cost-melbourne",
+  "gas-leak-warning-signs-what-to-do",
+  "pipe-relining-methods-reviewed",
+  "best-blocked-drain-plumbers-melbourne",
+  "hidden-water-leak-signs",
+  "drain-relining-cost-melbourne",
+  "drain-relining-vs-replacement",
+  "cctv-inspection-vs-excavation",
+  "drain-blockage-warning-signs",
+  "blocked-drain-cost-melbourne",
 ];
 
 // --- Build XML --------------------------------------------------------------
