@@ -1,4 +1,4 @@
-import { SITE } from "./site";
+import { SITE, SUBURBS } from "./site";
 
 // ---------- Reviews ----------
 // Representative verified reviews used for Review structured data.
@@ -54,30 +54,71 @@ const reviewObjectsFor = (itemType: string, itemName: string) =>
 // ---------- LocalBusiness (Plumber) ----------
 // Reviews + AggregateRating live here because Google's Review snippet rich result
 // supports LocalBusiness — not Service.
+// Parse "38 Mock St, Forest Hill VIC 3131"
+const [streetAddress, localityChunk] = SITE.address.split(",").map((s) => s.trim());
+const postalMatch = localityChunk?.match(/^(.*)\s+([A-Z]{2,3})\s+(\d{4})$/);
+const addressLocality = postalMatch?.[1] ?? SITE.city;
+const addressRegion = postalMatch?.[2] ?? SITE.state;
+const postalCode = postalMatch?.[3] ?? "";
+
 export const localBusinessSchema = {
   "@context": "https://schema.org",
-  "@type": "Plumber",
+  "@type": ["LocalBusiness", "Plumber"],
   "@id": `${SITE.url}/#business`,
   name: SITE.name,
   image: `${SITE.url}/og.jpg`,
+  logo: `${SITE.url}/og.jpg`,
   url: SITE.url,
   telephone: SITE.phone,
   email: SITE.email,
   priceRange: "$$",
+  currenciesAccepted: "AUD",
+  paymentAccepted: "Cash, Credit Card, EFT",
   address: {
     "@type": "PostalAddress",
-    addressLocality: SITE.city,
-    addressRegion: SITE.state,
+    streetAddress,
+    addressLocality,
+    addressRegion,
+    postalCode,
     addressCountry: "AU",
   },
-  areaServed: SITE.region,
+  areaServed: [
+    { "@type": "AdministrativeArea", name: SITE.region },
+    ...SUBURBS.map((s) => ({
+      "@type": "City",
+      name: s,
+      containedInPlace: { "@type": "AdministrativeArea", name: SITE.state, "address": { "@type": "PostalAddress", addressCountry: "AU" } },
+    })),
+  ],
   aggregateRating: aggregateRatingSchema,
   review: reviewObjectsFor("Plumber", SITE.name),
-  openingHoursSpecification: {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-    opens: "00:00",
-    closes: "23:59",
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+      opens: "07:00",
+      closes: "20:00",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      description: "24/7 Emergency Response",
+      dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+      opens: "00:00",
+      closes: "23:59",
+    },
+  ],
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: SITE.phone,
+    contactType: "emergency",
+    areaServed: "AU",
+    availableLanguage: ["English"],
+    hoursAvailable: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+      opens: "00:00",
+      closes: "23:59",
+    },
   },
 };
 
