@@ -46,7 +46,7 @@ export const ServicePage = ({ slug, title, metaTitle, metaDescription, hero, int
         path={`/services/${slug}`}
         jsonLd={{
           "@context": "https://schema.org",
-          "@graph": [serviceSchema(title, metaDescription), ...(faqs.length ? [faqSchema(faqs)] : [])],
+          "@graph": [localBusinessSchema, serviceSchema(title, metaDescription), ...(faqs.length ? [faqSchema(faqs)] : [])],
         }}
       />
 
