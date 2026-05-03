@@ -13,36 +13,40 @@ import hero from "@/assets/hero-plumber.jpg";
 
 const FAQS = [
   {
-    q: "Why do some plumbers seem so much cheaper?",
-    a: "Usually because the first number isn't the real number. A low call-out often means parts, labour and 'extras' get added once they're under your sink. We quote the whole job in writing before we touch a thing — so the price you agree to is the price you pay.",
+    q: "Why do some plumbers seem cheaper than you?",
+    a: "Because the number on the ad isn't the number on the invoice. A $0 or $49 call-out usually means the markup gets buried in 'parts', 'labour hours' or 'extras' once they're already in your house and you're not going to send them away. We quote the whole job in writing up front. If our number's higher than someone else's, ask them to put theirs in writing too — then compare. That's the only fair fight.",
   },
   {
-    q: "What can actually go wrong with a blocked drain?",
-    a: "Most blockages are simple — hair, wipes, food scraps — and we clear them in under an hour. The tricky ones are tree roots, collapsed clay pipes, or blockages past your boundary. If we see signs of that on the camera, we'll show you the footage, explain your options, and give you a fixed price before doing anything more.",
+    q: "Can the price actually change after you start?",
+    a: "Only if something genuinely changes — and only after we've stopped, shown you, and you've said yes to a new fixed price. Example: we open a wall to fix one leaking joint and find the copper behind it is corroded through. We don't just keep going and add it to the bill. We pause, show you the pipe, give you a written variation, and you decide. If you say no, we put it back together and you only pay for what was originally quoted. No silent extras. Ever.",
   },
   {
-    q: "Do you ever recommend NOT doing a repair?",
-    a: "Yes — fairly often. If your hot water unit is 15+ years old, sometimes a $400 repair just buys you 6 months. We'll tell you straight when replacement is the smarter spend, and when it's worth patching for now.",
+    q: "What's the worst-case scenario with a blocked drain?",
+    a: "Honestly? Tree roots through a collapsed clay pipe under a concrete driveway. That can mean camera inspection, hydro-jetting, then either pipe relining ($2.5k–$6k) or excavation and replacement (more again). The good news: 8 out of 10 blockages we see are nothing like that — they're hair, wipes, fat or roots in an accessible section, cleared in under an hour for $250–$420. We run a camera on anything that looks suspicious and show you the footage on the screen before we recommend a thing.",
+  },
+  {
+    q: "Do I always need a plumber, or can I fix it myself?",
+    a: "Plenty of stuff you can sort yourself — a running toilet flapper, a slow sink full of hair, a tap aerator clogged with sediment. We'd genuinely rather you tried that first than pay us $200 to do it. Where you need a licensed plumber: anything gas, anything hot water, anything behind a wall or under a slab, and anything you need a compliance certificate for (insurance won't cover unlicensed work if it floods later). If you're not sure, ring us — we'll tell you over the phone, free.",
+  },
+  {
+    q: "What happens if you find a bigger problem than expected?",
+    a: "We stop work and have a conversation. We show you what we've found — usually with the camera, or by literally pointing at it — explain your options (fix now, fix later, replace, leave it), and give you a written price for each. You're never locked in. If the bigger problem can wait safely, we'll tell you. If it can't, we'll tell you that too. Your call, every time.",
   },
   {
     q: "How quickly can you actually get here?",
-    a: "For genuine emergencies in Melbourne's eastern suburbs (burst pipe, no water, sewage backing up), usually within the hour. Standard jobs are same-day or next morning. If we can't get to you fast enough, we'll tell you upfront — not waste your time.",
+    a: "Genuine emergencies in Melbourne's eastern suburbs — burst pipe, no water, sewage backing up — usually within the hour. Standard jobs are same-day or first thing next morning. If we're slammed and can't get to you fast enough, we'll say so straight up so you can ring someone else, instead of having you wait around all day.",
   },
   {
     q: "Do you charge a call-out fee?",
-    a: "Yes — $55 weekdays, $165 after-hours and weekends. It's not a profit centre, it covers fuel, time and showing up. If you go ahead with the job, that fee comes off the invoice.",
-  },
-  {
-    q: "Will the price blow out once you start?",
-    a: "Not without a conversation first. If we open up a wall and find something we couldn't see (rotted pipework, a second leak), we stop, show you, and give you a new fixed price. You decide whether to proceed. No silent extras on the invoice.",
+    a: "Yes — $55 weekdays, $165 after-hours, weekends and public holidays. It covers fuel, the van, and our plumber's time getting to you. If you go ahead with the job, that fee comes off the invoice. If you decide not to proceed after seeing the quote, you only pay the call-out and we leave. No pressure, no hard sell.",
   },
   {
     q: "Are you licensed and insured?",
-    a: "Every plumber and gas fitter on our team is licensed by the Victorian Building Authority. We carry full public liability and every job is logged and compliant. Ask to see the licence — we'll happily show you.",
+    a: "Every plumber and gas fitter on the team is licensed by the Victorian Building Authority. Full public liability insurance. Every gas and hot water job comes with the compliance certificate it's legally meant to have. Ask to see the licence card on site — we'll show you, no awkwardness.",
   },
   {
     q: "Do you do payment plans?",
-    a: "On larger jobs (relining, hot water replacement, gas installs), yes. We can split it across a few payments. Just ask when you get the quote.",
+    a: "On bigger jobs (relining, hot water replacement, full gas installs), yes — we can split it across a few payments. Just ask when you're looking at the quote, before the work starts.",
   },
 ];
 
@@ -62,10 +66,13 @@ const Home = () => (
       <div className="container-prose relative py-12 md:py-20 text-primary-foreground">
         <p className="eyebrow text-accent">Melbourne's eastern suburbs · 24/7 emergency</p>
         <h1 className="text-primary-foreground max-w-2xl mb-4">
-          Water everywhere? Drain backed up? Take a breath — we'll have it sorted today.
+          Burst pipe at 11pm? Toilet blocked an hour before guests? Breathe — a local plumber's already on the way.
         </h1>
-        <p className="text-base md:text-lg text-primary-foreground/90 max-w-2xl mb-6">
-          Licensed local plumbers who tell you the price in writing <em>before</em> we start the job. No surprise bills, no "while we're here" extras, no 3am phone shock.
+        <p className="text-base md:text-lg text-primary-foreground/90 max-w-2xl mb-4">
+          You'll get a written, fixed price <em>before</em> any work starts — and you say yes or no. No "while we're here" extras, no after-hours bill shock, no guessing what it's going to cost.
+        </p>
+        <p className="text-sm text-primary-foreground/80 max-w-2xl mb-6">
+          Same-day across Melbourne's eastern suburbs. Genuine 24/7 emergencies — usually on your doorstep within the hour.
         </p>
         <div className="flex flex-wrap gap-3">
           <Button asChild size="lg" className="bg-accent hover:bg-accent/90 shadow-[var(--shadow-cta)] text-base h-12 px-6">
@@ -93,45 +100,70 @@ const Home = () => (
     {/* REVIEWS STRIP */}
     <ReviewsStrip />
 
-    {/* REAL TALK — pricing transparency */}
+    {/* PRICING — radical transparency */}
     <section className="section">
       <div className="container-prose max-w-4xl">
         <div className="mb-10">
-          <p className="eyebrow">Real talk</p>
-          <h2 className="mb-4">Let's be honest about plumbing costs</h2>
+          <p className="eyebrow">Pricing, the honest version</p>
+          <h2 className="mb-4">Fixed price in writing — before we touch a thing</h2>
           <p className="text-muted-foreground text-lg">
-            Most people calling a plumber are stressed, and the first thing they want to know is: <em>"How much is this going to cost me?"</em> Here's the honest answer — it depends. And here's exactly what it depends on, so you're not guessing.
+            Here's how it works at our place: we turn up, take a proper look, then hand you a written fixed-price quote. You read it. You decide. Nothing happens until you say go. If you don't want to proceed, you only pay the call-out and we leave — no pressure, no hard sell.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6 mb-8">
-          <div className="bg-card border border-border rounded-xl p-6">
-            <h3 className="text-lg mb-3 flex items-center gap-2"><AlertTriangle className="h-5 w-5 text-accent" /> What makes a job cheaper</h3>
-            <ul className="space-y-2 text-muted-foreground text-sm">
-              <li>• Easy access — under-sink, exposed pipework, ground floor</li>
-              <li>• Standard parts we carry on the van</li>
-              <li>• A clean, simple blockage (hair, food, soap)</li>
-              <li>• Booked during weekday business hours</li>
-              <li>• One issue, not three things stacked together</li>
-            </ul>
-          </div>
-          <div className="bg-card border border-border rounded-xl p-6">
-            <h3 className="text-lg mb-3 flex items-center gap-2"><AlertTriangle className="h-5 w-5 text-accent" /> What pushes the price up</h3>
-            <ul className="space-y-2 text-muted-foreground text-sm">
-              <li>• Tree roots or collapsed clay pipes (camera + relining)</li>
-              <li>• Pipes hidden behind tiles, slabs or two-storey walls</li>
-              <li>• After-hours, weekend or public holiday call-outs</li>
-              <li>• Old fittings that crumble the moment you touch them</li>
-              <li>• Council-side work or jobs needing compliance certificates</li>
-            </ul>
-          </div>
+        <div className="bg-secondary border-l-4 border-accent rounded-r-xl p-6 mb-10">
+          <p className="font-semibold mb-2">Our promise to you:</p>
+          <ul className="space-y-2 text-muted-foreground">
+            <li>✓ Written fixed price <strong>before</strong> any work begins</li>
+            <li>✓ You approve the quote — nothing starts until you do</li>
+            <li>✓ No hidden fees, no "emergency surcharge" tricks, no surprise line items</li>
+            <li>✓ Call-out fee credited back to the invoice when you go ahead</li>
+          </ul>
         </div>
 
-        <div className="bg-secondary border-l-4 border-accent rounded-r-xl p-6">
-          <p className="font-semibold mb-2">Here's our promise:</p>
-          <p className="text-muted-foreground">
-            We diagnose the problem, give you a written fixed price, and you decide whether to go ahead — <strong>before</strong> any spanner gets turned. If we open something up and find a surprise, we stop and re-quote. You stay in control of the bill the whole way through.
+        <div className="mb-10">
+          <h3 className="mb-3">Here's when plumbing jobs can get more expensive</h3>
+          <p className="text-muted-foreground mb-5">
+            We'd rather tell you this up front than have you feel ambushed when the quote comes in. Real plumbing prices move around, and here's exactly why:
           </p>
+          <div className="grid md:grid-cols-2 gap-4">
+            {[
+              { t: "Hard-to-reach pipework", d: "Pipes behind tiles, under slabs, inside two-storey walls or up in roof cavities all take longer to access — and sometimes mean cutting and patching afterwards." },
+              { t: "How bad the problem actually is", d: "A simple hair-clog blockage is one thing. Tree roots through a collapsed clay pipe is a completely different job — camera, hydro-jet, possibly relining." },
+              { t: "After-hours and emergency call-outs", d: "11pm Saturday burst pipe costs more than 10am Tuesday. We're honest about it: weekend and after-hours rates are higher because we're paying our plumber to leave home." },
+              { t: "Hidden damage we find on the job", d: "Sometimes we open a wall and find rotten pipework, a second leak, or DIY work that needs redoing. If that happens, we stop and re-quote — never silent extras." },
+            ].map((it) => (
+              <div key={it.t} className="bg-card border border-border rounded-xl p-5">
+                <h4 className="font-semibold mb-2 flex items-start gap-2"><AlertTriangle className="h-4 w-4 text-accent flex-shrink-0 mt-1" /> {it.t}</h4>
+                <p className="text-sm text-muted-foreground">{it.d}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-sm text-muted-foreground mt-5 italic">
+            The rule: if anything changes mid-job, we stop, show you what we've found, and get your sign-off on a new fixed price. You stay in control of the bill from start to finish.
+          </p>
+        </div>
+
+        <div>
+          <h3 className="mb-3">Rough price ranges (so you're not guessing)</h3>
+          <p className="text-muted-foreground mb-4">
+            These are honest Victorian market averages — not a bait-and-switch low number. Your exact price gets locked in writing on site.
+          </p>
+          <div className="bg-card border border-border rounded-xl divide-y divide-border">
+            {[
+              ["Tap washer / mixer repair", "$130 – $250"],
+              ["Toilet cistern repair", "$180 – $370"],
+              ["Blocked drain (standard, accessible)", "$250 – $420"],
+              ["Blocked drain with camera + jet", "$450 – $850"],
+              ["Hot water service repair", "$180 – $550"],
+              ["Burst pipe repair (accessible)", "$280 – $650"],
+            ].map(([j, p]) => (
+              <div key={j} className="flex justify-between items-center px-5 py-3">
+                <span className="font-medium text-sm md:text-base">{j}</span>
+                <span className="text-accent font-semibold whitespace-nowrap">{p}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
