@@ -55,24 +55,23 @@ export const Seo = ({
     document.title = title;
     setMeta("description", description);
     if (keywords && keywords.length) setMeta("keywords", keywords.join(", "));
-    if (robots) setMeta("robots", robots);
+    setMeta("robots", robots || "index, follow");
 
     const url = canonical || `https://joplumbing.com.au${path ?? window.location.pathname}`;
+    const image = ogImage || "https://joplumbing.com.au/og.jpg";
     setMeta("og:title", ogTitle || title, "property");
     setMeta("og:description", ogDescription || description, "property");
     setMeta("og:url", url, "property");
     setMeta("og:type", ogType || "website", "property");
     setMeta("og:site_name", ogSiteName || "J.O. Plumbing", "property");
     setMeta("og:locale", ogLocale || "en_AU", "property");
-    if (ogImage) {
-      setMeta("og:image", ogImage, "property");
-      setMeta("og:image:alt", ogTitle || title, "property");
-    }
+    setMeta("og:image", image, "property");
+    setMeta("og:image:alt", ogTitle || title, "property");
 
-    setMeta("twitter:card", ogImage ? "summary_large_image" : "summary");
+    setMeta("twitter:card", "summary_large_image");
     setMeta("twitter:title", ogTitle || title);
     setMeta("twitter:description", ogDescription || description);
-    if (ogImage) setMeta("twitter:image", ogImage);
+    setMeta("twitter:image", image);
 
     setLink("canonical", url);
 
