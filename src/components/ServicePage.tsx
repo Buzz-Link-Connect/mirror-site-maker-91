@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Seo } from "@/components/Seo";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
+import { ReviewsWidget } from "@/components/ReviewsWidget";
 import { SITE, SERVICES } from "@/lib/site";
 import { faqSchema, serviceSchema } from "@/lib/seo";
 
