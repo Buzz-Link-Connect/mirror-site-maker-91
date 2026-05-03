@@ -35,11 +35,11 @@ const Home = () => (
       <div className="absolute inset-0 bg-[image:var(--gradient-overlay)]" />
       <div className="container-prose relative py-12 md:py-20 text-primary-foreground">
         <p className="eyebrow text-accent">Melbourne's trusted plumbers · 24/7</p>
-        <h1 className="text-primary-foreground max-w-3xl mb-5">
-          Burst pipe? Blocked drain? Cracked pipe needing relining? We'll be there fast.
+        <h1 className="text-primary-foreground max-w-xl mb-4">
+          Burst pipe? Blocked drain? We'll be there fast.
         </h1>
-        <p className="text-lg md:text-xl text-primary-foreground/90 max-w-2xl mb-8">
-          Licensed Melbourne plumbers, on the road 24/7. Upfront fixed pricing, same-day service, no nasty surprises on the invoice.
+        <p className="text-base md:text-lg text-primary-foreground/90 max-w-xl mb-6">
+          Licensed Melbourne plumbers, 24/7. Upfront pricing, same-day service.
         </p>
         <div className="flex flex-wrap gap-3">
           <Button asChild size="lg" className="bg-accent hover:bg-accent/90 shadow-[var(--shadow-cta)] text-base h-12 px-6">
