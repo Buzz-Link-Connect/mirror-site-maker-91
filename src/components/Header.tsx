@@ -29,7 +29,7 @@ export const Header = () => {
       <div className="container-prose flex items-center justify-between h-20 gap-4">
         <Link
           to="/"
-          className="flex items-center flex-shrink-0 bg-primary rounded-xl px-4 py-2.5 shadow-[var(--shadow-cta)] ring-2 ring-accent/30 hover:ring-accent transition-all"
+          className="flex items-center flex-shrink-0"
           aria-label={SITE.name}
         >
           <img
