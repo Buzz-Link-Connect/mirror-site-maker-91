@@ -30,10 +30,10 @@ const Home = () => (
     />
 
     {/* HERO */}
-    <section className="relative overflow-hidden">
-      <img src={hero} alt="J.O. Plumbing Australia team standing in front of branded work van in Melbourne" width={1920} height={1440} className="absolute inset-0 w-full h-full object-cover object-[50%_30%] md:object-[50%_35%]" />
+    <section className="relative overflow-hidden min-h-[520px] md:min-h-[640px] flex items-center">
+      <img src={hero} alt="J.O. Plumbing Australia team standing in front of branded work van in Melbourne" width={1920} height={1440} className="absolute inset-0 w-full h-full object-cover object-[60%_30%] md:object-[55%_35%]" />
       <div className="absolute inset-0 bg-[image:var(--gradient-overlay)]" />
-      <div className="container-prose relative py-20 md:py-32 text-primary-foreground">
+      <div className="container-prose relative py-12 md:py-20 text-primary-foreground">
         <p className="eyebrow text-accent">Melbourne's trusted plumbers · 24/7</p>
         <h1 className="text-primary-foreground max-w-3xl mb-5">
           Burst pipe? Blocked drain? Cracked pipe needing relining? We'll be there fast.
