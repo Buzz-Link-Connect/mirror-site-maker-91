@@ -35,7 +35,7 @@ export const CallbackButton = () => {
           <span className="absolute inset-0 rounded-full bg-accent-foreground/20 animate-ping" />
           <PhoneCall className="h-4 w-4 relative" />
         </span>
-        <span className="hidden sm:inline whitespace-nowrap">Request a Call Back</span>
+        <span className="whitespace-nowrap">Request a Call Back</span>
       </button>
 
       {/* Modal */}
