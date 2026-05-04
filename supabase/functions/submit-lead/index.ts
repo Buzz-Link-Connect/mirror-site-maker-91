@@ -235,6 +235,13 @@ async function postToBuzzLink(lead: Lead) {
   if (!contactId) throw new Error("No contact id returned from BuzzLink");
 
   console.log(`BuzzLink contact upserted: ${contactId}; custom fields sent: ${customFields.length}`);
+  console.log(`[estimator-submission] buzzlink_payload ${JSON.stringify({
+    contactId,
+    service: lead.service,
+    urgency: URGENCY_LABELS[lead.urgency] || lead.urgency,
+    property: lead.property,
+    customFields,
+  })}`);
 
   // 2. Add a note with the full estimate details
   const noteRes = await fetch(`${BUZZLINK_BASE}/contacts/${contactId}/notes`, {
