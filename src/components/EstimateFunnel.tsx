@@ -341,6 +341,7 @@ export const EstimateFunnel = ({ variant = "page", source = "estimate-funnel" }:
   const [urgency, setUrgency] = useState(URGENCY.find((u) => u.value === prefUrgency)?.value || "");
   const [details, setDetails] = useState({ name: "", email: "", phone: "", suburb: prefSuburb, message: "" });
   const [loading, setLoading] = useState(false);
+  const [calculating, setCalculating] = useState(false);
   const [done, setDone] = useState(false);
 
   const branchQuestions = useMemo(() => (service ? BRANCHES[service] || [] : []), [service]);
