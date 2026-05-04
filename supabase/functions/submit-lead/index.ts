@@ -89,18 +89,31 @@ function normalizeFieldName(value = "") {
   return value.toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
-function findCustomFieldId(fields: any[], candidates: string[]) {
+function findCustomFieldId(fields: any[], candidates: string[], usedIds: Set<string>) {
   const normalizedCandidates = candidates.map(normalizeFieldName);
-  for (const field of fields) {
-    const searchable = [field?.name, field?.fieldKey, field?.key, field?.label, field?.placeholder]
-      .filter(Boolean)
-      .map((value) => normalizeFieldName(String(value)));
-    if (searchable.some((value) => normalizedCandidates.some((candidate) => (
-      value === candidate || value.endsWith(candidate) || value.includes(candidate)
-    )))) {
-      return field.id;
+
+  // Pass 1: exact match on name/fieldKey/key/label/placeholder
+  for (const candidate of normalizedCandidates) {
+    for (const field of fields) {
+      if (usedIds.has(field.id)) continue;
+      const searchable = [field?.name, field?.fieldKey, field?.key, field?.label, field?.placeholder]
+        .filter(Boolean)
+        .map((v) => normalizeFieldName(String(v)));
+      if (searchable.some((v) => v === candidate)) return field.id;
     }
   }
+
+  // Pass 2: fieldKey endsWith candidate (e.g. "contact.service" ends with "service")
+  for (const candidate of normalizedCandidates) {
+    for (const field of fields) {
+      if (usedIds.has(field.id)) continue;
+      const keys = [field?.fieldKey, field?.key]
+        .filter(Boolean)
+        .map((v) => normalizeFieldName(String(v)));
+      if (keys.some((v) => v.endsWith(candidate))) return field.id;
+    }
+  }
+
   return undefined;
 }
 
