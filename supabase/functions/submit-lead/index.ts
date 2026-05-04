@@ -89,18 +89,31 @@ function normalizeFieldName(value = "") {
   return value.toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
-function findCustomFieldId(fields: any[], candidates: string[]) {
+function findCustomFieldId(fields: any[], candidates: string[], usedIds: Set<string>) {
   const normalizedCandidates = candidates.map(normalizeFieldName);
-  for (const field of fields) {
-    const searchable = [field?.name, field?.fieldKey, field?.key, field?.label, field?.placeholder]
-      .filter(Boolean)
-      .map((value) => normalizeFieldName(String(value)));
-    if (searchable.some((value) => normalizedCandidates.some((candidate) => (
-      value === candidate || value.endsWith(candidate) || value.includes(candidate)
-    )))) {
-      return field.id;
+
+  // Pass 1: exact match on name/fieldKey/key/label/placeholder
+  for (const candidate of normalizedCandidates) {
+    for (const field of fields) {
+      if (usedIds.has(field.id)) continue;
+      const searchable = [field?.name, field?.fieldKey, field?.key, field?.label, field?.placeholder]
+        .filter(Boolean)
+        .map((v) => normalizeFieldName(String(v)));
+      if (searchable.some((v) => v === candidate)) return field.id;
     }
   }
+
+  // Pass 2: fieldKey endsWith candidate (e.g. "contact.service" ends with "service")
+  for (const candidate of normalizedCandidates) {
+    for (const field of fields) {
+      if (usedIds.has(field.id)) continue;
+      const keys = [field?.fieldKey, field?.key]
+        .filter(Boolean)
+        .map((v) => normalizeFieldName(String(v)));
+      if (keys.some((v) => v.endsWith(candidate))) return field.id;
+    }
+  }
+
   return undefined;
 }
 
@@ -123,20 +136,31 @@ async function buildBuzzLinkCustomFields(apiKey: string, locationId: string, lea
   const fields = json?.customFields || json?.fields || [];
   const answersText = formatAnswers(lead.answers);
   const values = [
-    { candidates: ["suburb"], value: lead.suburb },
-    { candidates: ["service", "job service", "plumbing service"], value: lead.service },
-    { candidates: ["urgency"], value: URGENCY_LABELS[lead.urgency] || lead.urgency },
-    { candidates: ["property", "property type"], value: lead.property },
-    { candidates: ["indicative range", "estimate range", "price range", "estimated price"], value: calculateIndicativeRange(lead) },
-    { candidates: ["answers", "estimate answers", "job details"], value: answersText },
+    { candidates: ["suburb", "estimator_postcode"], value: lead.suburb },
+    { candidates: ["estimator_service", "service"], value: lead.service },
+    { candidates: ["estimator_urgency", "urgency"], value: URGENCY_LABELS[lead.urgency] || lead.urgency },
+    { candidates: ["estimator_property_type", "property_type"], value: lead.property },
+    { candidates: ["estimator_price_range", "price_range"], value: calculateIndicativeRange(lead) },
+    { candidates: ["estimator_issue_details", "estimator_job_notes", "answers_summary"], value: answersText },
   ];
 
-  return values
-    .map(({ candidates, value }) => {
-      const id = findCustomFieldId(fields, candidates);
-      return id && value ? { id, field_value: value } : null;
-    })
-    .filter(Boolean);
+  const usedIds = new Set<string>();
+  const result: { id: string; field_value: string }[] = [];
+  for (const { candidates, value } of values) {
+    if (!value) continue;
+    const id = findCustomFieldId(fields, candidates, usedIds);
+    if (!id) {
+      console.warn(`No BuzzLink custom field matched for candidates: ${candidates.join(", ")}`);
+      continue;
+    }
+    usedIds.add(id);
+    result.push({ id, field_value: value });
+  }
+
+  // Log the available fields so we can verify mapping when something is missing
+  console.log(`BuzzLink fields available: ${fields.map((f: any) => f?.fieldKey || f?.name).join(", ")}`);
+  console.log(`BuzzLink mapped: ${result.map((r) => r.id).join(", ")}`);
+  return result;
 }
 
 async function postToBuzzLink(lead: Lead) {
