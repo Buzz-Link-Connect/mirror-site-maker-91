@@ -61,31 +61,40 @@ const Home = () => (
     />
 
     {/* HERO */}
-    <section className="relative overflow-hidden flex items-center">
+    <section className="relative overflow-hidden flex items-center min-h-[640px]">
       <img src={hero} alt="J.O. Plumbing Australia team standing in front of branded work van in Melbourne" width={1920} height={1440} className="absolute inset-0 w-full h-full object-cover object-[60%_30%] md:object-[55%_35%]" />
+      {/* Layered overlays for depth + readability */}
       <div className="absolute inset-0 bg-[image:var(--gradient-overlay)]" />
-      <div className="container-prose relative py-10 md:py-16 text-primary-foreground w-full">
-        <div className="grid lg:grid-cols-[1.05fr_1fr] gap-8 lg:gap-12 items-center">
+      <div className="absolute inset-0 bg-gradient-to-r from-primary/85 via-primary/55 to-transparent" />
+      <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-accent/20 blur-3xl pointer-events-none" />
+
+      <div className="container-prose relative py-12 md:py-20 text-primary-foreground w-full">
+        <div className="grid lg:grid-cols-[1.05fr_1fr] gap-10 lg:gap-14 items-center">
           {/* LEFT — message + CTAs */}
           <div>
-            <p className="eyebrow text-accent mb-3">Melbourne's eastern suburbs · 24/7</p>
-            <h1 className="text-primary-foreground mb-4">
-              Honest plumbing. Fixed prices. No surprises.
+            <span className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 px-3 py-1 text-xs font-medium tracking-wide text-primary-foreground mb-5">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
+              Melbourne's Eastern Suburbs · 24/7
+            </span>
+            <h1 className="text-primary-foreground mb-5 leading-[1.05] tracking-tight">
+              Honest plumbing.<br />
+              <span className="bg-gradient-to-r from-accent to-primary-glow bg-clip-text text-transparent">Fixed prices.</span><br />
+              No surprises.
             </h1>
-            <p className="text-base md:text-lg text-primary-foreground/90 mb-7">
+            <p className="text-base md:text-lg text-primary-foreground/85 mb-8 max-w-md">
               Written quote before we start. Same-day service across Melbourne's east.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3">
-              <Button asChild size="lg" className="bg-accent hover:bg-accent/90 shadow-[var(--shadow-cta)] text-base h-14 px-7">
-                <a href={`tel:${SITE.phone.replace(/\s/g,"")}`}><Phone className="mr-2 h-5 w-5" />Call Now</a>
+              <Button asChild size="lg" className="bg-accent hover:bg-accent/90 shadow-[var(--shadow-cta)] text-base h-14 px-7 group">
+                <a href={`tel:${SITE.phone.replace(/\s/g,"")}`}><Phone className="mr-2 h-5 w-5 group-hover:rotate-12 transition-transform" />Call Now</a>
               </Button>
-              <Button asChild size="lg" variant="outline" className="bg-transparent border-primary-foreground/50 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground h-14 px-7">
+              <Button asChild size="lg" variant="outline" className="bg-primary-foreground/5 backdrop-blur-sm border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/15 hover:text-primary-foreground hover:border-primary-foreground/60 h-14 px-7">
                 <a href="#estimator"><MessageSquare className="mr-2 h-5 w-5" />Get a Quick Estimate</a>
               </Button>
             </div>
 
-            <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-primary-foreground/90">
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-primary-foreground/90">
               {[
                 { icon: Star, label: "4.9★ rated" },
                 { icon: Shield, label: "Licensed & insured" },
