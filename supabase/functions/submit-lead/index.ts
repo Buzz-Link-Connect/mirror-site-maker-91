@@ -136,12 +136,12 @@ async function buildBuzzLinkCustomFields(apiKey: string, locationId: string, lea
   const fields = json?.customFields || json?.fields || [];
   const answersText = formatAnswers(lead.answers);
   const values = [
-    { candidates: ["suburb", "estimator_postcode"], value: lead.suburb },
-    { candidates: ["estimator_service", "service"], value: lead.service },
-    { candidates: ["estimator_urgency", "urgency"], value: URGENCY_LABELS[lead.urgency] || lead.urgency },
-    { candidates: ["estimator_property_type", "property_type"], value: lead.property },
-    { candidates: ["estimator_price_range", "price_range"], value: calculateIndicativeRange(lead) },
-    { candidates: ["estimator_issue_details", "estimator_job_notes", "answers_summary"], value: answersText },
+    { candidates: ["suburb", "estimator_postcode", "postcode"], value: lead.suburb },
+    { candidates: ["estimator_service", "service", "service_type", "job_type"], value: lead.service },
+    { candidates: ["estimator_urgency", "urgency", "timeframe", "when"], value: URGENCY_LABELS[lead.urgency] || lead.urgency },
+    { candidates: ["estimator_property_type", "property_type", "property"], value: lead.property },
+    { candidates: ["estimator_price_range", "price_range", "indicative_range", "indicative range", "estimate", "estimated_price"], value: calculateIndicativeRange(lead) },
+    { candidates: ["estimator_issue_details", "estimator_job_notes", "answers_summary", "answers", "issue_details", "job_notes", "details", "notes"], value: answersText },
   ];
 
   const usedIds = new Set<string>();
