@@ -96,17 +96,21 @@ const SuburbPage = () => {
     ],
   };
 
+  const geo = SUBURB_GEO[suburb];
   const suburbBusinessSchema = {
     "@context": "https://schema.org",
-    "@type": "Plumber",
+    "@type": ["LocalBusiness", "Plumber"],
     "@id": `${url}#business`,
     name: `${SITE.name} — ${suburb}`,
     parentOrganization: { "@id": `${SITE.url}/#business` },
     image: `${SITE.url}/og.jpg`,
+    logo: `${SITE.url}/og.jpg`,
     url,
     telephone: SITE.phone,
     email: SITE.email,
     priceRange: "$$",
+    currenciesAccepted: "AUD",
+    paymentAccepted: "Cash, Credit Card, EFT",
     address: {
       "@type": "PostalAddress",
       addressLocality: suburb,
@@ -114,12 +118,54 @@ const SuburbPage = () => {
       addressRegion: "VIC",
       addressCountry: "AU",
     },
-    areaServed: { "@type": "Place", name: `${suburb}, VIC ${meta.postcode}` },
-    openingHoursSpecification: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-      opens: "00:00",
-      closes: "23:59",
+    ...(geo && {
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: geo.lat,
+        longitude: geo.lng,
+      },
+    }),
+    areaServed: [
+      { "@type": "Place", name: `${suburb}, VIC ${meta.postcode}` },
+      { "@type": "AdministrativeArea", name: `${meta.region}, Victoria` },
+      ...(geo
+        ? [{
+            "@type": "GeoCircle",
+            geoMidpoint: { "@type": "GeoCoordinates", latitude: geo.lat, longitude: geo.lng },
+            geoRadius: 5000,
+          }]
+        : []),
+    ],
+    knowsAbout: [
+      meta.problem,
+      "Blocked drains",
+      "Burst pipes",
+      "Hot water systems",
+      "Gas fitting",
+      "Leak detection",
+      "CCTV drain inspections",
+    ],
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+        opens: "07:00",
+        closes: "20:00",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        description: "24/7 Emergency Response",
+        dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+        opens: "00:00",
+        closes: "23:59",
+      },
+    ],
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: SITE.phone,
+      contactType: "emergency",
+      areaServed: { "@type": "Place", name: `${suburb}, VIC ${meta.postcode}` },
+      availableLanguage: ["English"],
     },
   };
 
