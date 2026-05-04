@@ -98,7 +98,7 @@ const Home = () => {
                 <a href={`tel:${SITE.phone.replace(/\s/g,"")}`}><Phone className="mr-2 h-5 w-5 group-hover:rotate-12 transition-transform" />Call Now</a>
               </Button>
               <Button asChild size="lg" variant="outline" className="bg-primary-foreground/5 backdrop-blur-sm border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/15 hover:text-primary-foreground hover:border-primary-foreground/60 h-14 px-7">
-                <a href="#estimator"><MessageSquare className="mr-2 h-5 w-5" />Get a Quick Estimate<ArrowRight className="ml-2 h-5 w-5 hidden lg:inline-block animate-[nudge-x_1.2s_ease-in-out_infinite] text-accent" /><ArrowRight className="ml-2 h-5 w-5 lg:hidden rotate-90 animate-[nudge-y_1.2s_ease-in-out_infinite] text-accent" /></a>
+                <a href="#estimator" onClick={triggerPulse}><MessageSquare className="mr-2 h-5 w-5" />Get a Quick Estimate<ArrowRight className="ml-2 h-5 w-5 hidden lg:inline-block animate-[nudge-x_1.2s_ease-in-out_infinite] text-accent" /><ArrowRight className="ml-2 h-5 w-5 lg:hidden rotate-90 animate-[nudge-y_1.2s_ease-in-out_infinite] text-accent" /></a>
               </Button>
             </div>
 
