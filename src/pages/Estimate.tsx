@@ -1,6 +1,6 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { z } from "zod";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Check, Loader2, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -134,14 +134,25 @@ const detailsSchema = z.object({
 });
 
 const Estimate = () => {
+  const [searchParams] = useSearchParams();
+  const prefService = searchParams.get("service") || "";
+  const prefUrgency = searchParams.get("urgency") || "";
+  const prefSuburb = searchParams.get("suburb") || "";
+
   const [step, setStep] = useState(0);
-  const [service, setService] = useState("");
+  const [service, setService] = useState(prefService && BRANCHES[prefService] !== undefined ? prefService : "");
   const [branchAnswers, setBranchAnswers] = useState<Record<string, string>>({});
   const [property, setProperty] = useState("");
-  const [urgency, setUrgency] = useState("");
-  const [details, setDetails] = useState({ name: "", email: "", phone: "", suburb: "", message: "" });
+  const [urgency, setUrgency] = useState(URGENCY.find((u) => u.value === prefUrgency)?.value || "");
+  const [details, setDetails] = useState({ name: "", email: "", phone: "", suburb: prefSuburb, message: "" });
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
+
+  // Skip ahead past any pre-filled steps from the hero mini-form
+  useEffect(() => {
+    if (service) setStep((s) => (s === 0 ? 1 : s));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const branchQuestions = useMemo(() => (service ? BRANCHES[service] || [] : []), [service]);
 
