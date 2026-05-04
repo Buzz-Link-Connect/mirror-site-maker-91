@@ -5,6 +5,7 @@ import { Seo } from "@/components/Seo";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
 import { ProblemSelector } from "@/components/ProblemSelector";
+import { EstimateFunnel } from "@/components/EstimateFunnel";
 import { ReviewsStrip } from "@/components/Reviews";
 import { SITE, SERVICES } from "@/lib/site";
 import { faqSchema, localBusinessSchema } from "@/lib/seo";
