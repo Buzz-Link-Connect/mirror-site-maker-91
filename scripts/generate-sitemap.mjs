@@ -125,6 +125,13 @@ const robots =
   `Disallow: /internal/\n` +
   `Disallow: /blog-admin\n` +
   `\n` +
+  `# Search Atlas / BuzzLink crawlers\n` +
+  `User-agent: SearchAtlas\n` +
+  `Allow: /\n` +
+  `\n` +
+  `User-agent: Googlebot\n` +
+  `Allow: /\n` +
+  `\n` +
   `Sitemap: ${SITE_URL}/sitemap.xml\n`;
 
 writeFileSync(resolve(root, "public/robots.txt"), robots);
