@@ -269,6 +269,17 @@ Deno.serve(async (req) => {
     }
     const lead = parsed.data;
 
+    console.log(`[estimator-submission] received ${JSON.stringify({
+      source: lead.source,
+      service: lead.service,
+      urgency: lead.urgency,
+      urgency_label: URGENCY_LABELS[lead.urgency] || lead.urgency,
+      property: lead.property,
+      suburb: lead.suburb,
+      indicative_range: calculateIndicativeRange(lead),
+      answer_keys: Object.keys(lead.answers || {}),
+    })}`);
+
     // Save to DB (backup, never lose a lead)
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL")!,
