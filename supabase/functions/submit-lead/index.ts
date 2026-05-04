@@ -35,7 +35,8 @@ async function postToBuzzLink(lead: z.infer<typeof LeadSchema>) {
   const [firstName, ...rest] = lead.name.split(" ");
   const lastName = rest.join(" ") || "-";
 
-  const tags = ["website-lead", "pricing-estimator"];
+  // "estimate-new" is the trigger tag for the BuzzLink workflow
+  const tags = ["website-lead", "pricing-estimator", "estimate-new"];
   if (lead.urgency === "emergency") tags.push("emergency");
   if (lead.service) tags.push(lead.service.toLowerCase().replace(/\s+/g, "-"));
 
@@ -99,26 +100,8 @@ async function postToBuzzLink(lead: z.infer<typeof LeadSchema>) {
     body: JSON.stringify({ body: fullNote, userId: contactId }),
   }).catch((e) => console.error("Note add failed:", e));
 
-  // 3. Trigger workflow (Pricing Estimator) if configured
-  if (workflowId) {
-    const wfRes = await fetch(
-      `${BUZZLINK_BASE}/contacts/${contactId}/workflow/${workflowId}`,
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          Version: BUZZLINK_VERSION,
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({}),
-      },
-    );
-    if (!wfRes.ok) {
-      const t = await wfRes.text();
-      console.error(`Workflow trigger failed [${wfRes.status}]: ${t}`);
-    }
-  }
+  // Workflow is auto-triggered by the "estimate-new" tag added above.
+  // No explicit workflow API call needed.
 
   return { contactId };
 }
