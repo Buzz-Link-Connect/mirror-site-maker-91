@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useState } from "react";
 import { Phone, MessageSquare, Shield, Clock, Star, Wrench, Check, Download, ArrowRight, Calendar, AlertTriangle, HandHeart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Seo } from "@/components/Seo";
@@ -51,7 +52,14 @@ const FAQS = [
   },
 ];
 
-const Home = () => (
+const Home = () => {
+  const [pulse, setPulse] = useState(false);
+  const triggerPulse = () => {
+    setPulse(false);
+    requestAnimationFrame(() => setPulse(true));
+    setTimeout(() => setPulse(false), 1600);
+  };
+  return (
   <>
     <Seo
       title="Plumber Melbourne Eastern Suburbs | Honest Pricing | J.O. Plumbing"
@@ -90,7 +98,7 @@ const Home = () => (
                 <a href={`tel:${SITE.phone.replace(/\s/g,"")}`}><Phone className="mr-2 h-5 w-5 group-hover:rotate-12 transition-transform" />Call Now</a>
               </Button>
               <Button asChild size="lg" variant="outline" className="bg-primary-foreground/5 backdrop-blur-sm border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/15 hover:text-primary-foreground hover:border-primary-foreground/60 h-14 px-7">
-                <a href="#estimator"><MessageSquare className="mr-2 h-5 w-5" />Get a Quick Estimate<ArrowRight className="ml-2 h-5 w-5 hidden lg:inline-block animate-[nudge-x_1.2s_ease-in-out_infinite] text-accent" /><ArrowRight className="ml-2 h-5 w-5 lg:hidden rotate-90 animate-[nudge-y_1.2s_ease-in-out_infinite] text-accent" /></a>
+                <a href="#estimator" onClick={triggerPulse}><MessageSquare className="mr-2 h-5 w-5" />Get a Quick Estimate<ArrowRight className="ml-2 h-5 w-5 hidden lg:inline-block animate-[nudge-x_1.2s_ease-in-out_infinite] text-accent" /><ArrowRight className="ml-2 h-5 w-5 lg:hidden rotate-90 animate-[nudge-y_1.2s_ease-in-out_infinite] text-accent" /></a>
               </Button>
             </div>
 
@@ -109,8 +117,8 @@ const Home = () => (
 
           {/* RIGHT — full estimator, embedded (no redirect) */}
           <div className="relative">
-            <div className="absolute -inset-1 bg-gradient-to-br from-accent/40 to-primary-glow/30 rounded-2xl blur-lg opacity-70" />
-            <div id="estimator" className="relative bg-card text-foreground rounded-2xl shadow-[var(--shadow-elevated)] border border-border overflow-hidden scroll-mt-24">
+            <div className={`absolute -inset-1 bg-gradient-to-br from-accent/40 to-primary-glow/30 rounded-2xl blur-lg opacity-70 transition-opacity ${pulse ? "opacity-100 animate-pulse" : ""}`} />
+            <div id="estimator" className={`relative bg-card text-foreground rounded-2xl shadow-[var(--shadow-elevated)] border overflow-hidden scroll-mt-24 transition-all duration-300 ${pulse ? "border-accent ring-4 ring-accent/40 animate-[pulse-highlight_1.5s_ease-out]" : "border-border"}`}>
               <div className="bg-gradient-to-r from-secondary to-card px-5 py-4 border-b border-border text-center">
                 <p className="text-[11px] font-semibold tracking-[0.15em] uppercase text-accent mb-1">60-sec instant estimate</p>
                 <h2 className="text-xl md:text-2xl font-bold text-foreground mb-1 leading-tight">Get your plumbing estimate</h2>
@@ -457,6 +465,7 @@ const Home = () => (
       subtitle="One phone call, a fixed price you agree to before we start, and it's sorted today. Local plumbers on the road across Melbourne's eastern suburbs, 24/7."
     />
   </>
-);
+  );
+};
 
 export default Home;

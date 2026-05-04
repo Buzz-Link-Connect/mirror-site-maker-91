@@ -96,6 +96,11 @@ export default {
           "0%, 100%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(6px)" },
         },
+        "pulse-highlight": {
+          "0%": { transform: "scale(1)", boxShadow: "0 0 0 0 hsl(var(--accent) / 0.6)" },
+          "50%": { transform: "scale(1.015)", boxShadow: "0 0 0 14px hsl(var(--accent) / 0)" },
+          "100%": { transform: "scale(1)", boxShadow: "0 0 0 0 hsl(var(--accent) / 0)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
