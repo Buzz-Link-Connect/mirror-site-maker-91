@@ -510,10 +510,10 @@ const SuburbPage = () => {
                 const m = SUBURB_META[s];
                 if (!m) return null;
                 const anchors = [
-                  `Plumber ${m.name} ${m.postcode} — ${m.problem}`,
-                  `${m.name} emergency plumbing near ${m.landmark}`,
-                  `Local ${m.name} plumber for ${m.housing}`,
-                  `${m.name} ${m.postcode} blocked drains, gas & burst pipes`,
+                  `${suburb} → ${m.name} ${m.postcode}: plumber for ${m.problem}`,
+                  `${suburb} dispatch to ${m.name} — emergency plumbing near ${m.landmark}`,
+                  `Local ${m.name} plumber from our ${suburb} run — ${m.housing}`,
+                  `${suburb} & ${m.name} ${m.postcode} — blocked drains, gas & burst pipes`,
                 ];
                 return (
                   <Link
