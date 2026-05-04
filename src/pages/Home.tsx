@@ -73,6 +73,7 @@ const FAQS = [
 
 const Home = () => {
   const [pulse, setPulse] = useState(false);
+  const [lightbox, setLightbox] = useState<typeof GALLERY[number] | null>(null);
   const triggerPulse = () => {
     setPulse(false);
     requestAnimationFrame(() => setPulse(true));
