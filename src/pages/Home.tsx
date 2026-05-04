@@ -13,6 +13,23 @@ import { faqSchema, localBusinessSchema, teamSchema } from "@/lib/seo";
 import { POSTS } from "./Blog";
 import hero from "@/assets/hero-plumber.jpg";
 import teamPhoto from "@/assets/team-jo-plumbing.jpg";
+import gJob1 from "@/assets/gallery/job-1.jpg";
+import gJob2 from "@/assets/gallery/job-2.jpg";
+import gJob3 from "@/assets/gallery/job-3.jpg";
+import gReline1 from "@/assets/gallery/reline-1.jpg";
+import gReline2 from "@/assets/gallery/reline-2.jpg";
+import gSalisburyBefore from "@/assets/gallery/salisbury-broken-drain.jpg";
+import gSalisburyAfter from "@/assets/gallery/salisbury-repair.jpg";
+
+const GALLERY = [
+  { src: gSalisburyBefore, alt: "CCTV camera footage of a broken, root-infested drain in Salisbury before repair", caption: "Before — collapsed clay drain, Salisbury" },
+  { src: gSalisburyAfter, alt: "Smooth, sealed drain interior after pipe relining repair", caption: "After — same drain, fully relined" },
+  { src: gReline2, alt: "Tree roots and debris inside a stormwater pipe captured by drain camera", caption: "Tree roots invading a stormwater pipe" },
+  { src: gReline1, alt: "Inside view of a freshly relined sewer pipe", caption: "Freshly relined sewer pipe — no dig" },
+  { src: gJob2, alt: "Modern open-plan kitchen renovation with new plumbing fit-off in Melbourne", caption: "Kitchen reno fit-off, inner east" },
+  { src: gJob3, alt: "Marble bathroom with freestanding bath and twin vessel basins after plumbing rough-in and fit-off", caption: "Bathroom rough-in & fit-off" },
+  { src: gJob1, alt: "Galley kitchen with new tapware and undermount sink installed by JO Plumbing", caption: "Kitchen tapware & sink install" },
+];
 
 const FAQS = [
   {
@@ -178,7 +195,35 @@ const Home = () => {
       </div>
     </section>
 
-    {/* PRICING — radical transparency */}
+    {/* RECENT WORK GALLERY */}
+    <section className="bg-secondary section">
+      <div className="container-prose">
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <p className="eyebrow">Recent work</p>
+          <h2 className="mb-4">Real jobs, real results</h2>
+          <p className="text-muted-foreground text-lg">
+            A few recent jobs from around Melbourne's eastern suburbs — drain cameras, relines, kitchen and bathroom fit-offs.
+          </p>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {GALLERY.map((g) => (
+            <figure key={g.src} className="group relative overflow-hidden rounded-xl border border-border bg-card shadow-[var(--shadow-card)]">
+              <img
+                src={g.src}
+                alt={g.alt}
+                loading="lazy"
+                className="w-full h-48 md:h-56 object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary/90 to-transparent text-primary-foreground text-xs md:text-sm p-3 pt-8 font-medium">
+                {g.caption}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+
     <section className="section">
       <div className="container-prose max-w-4xl">
         <div className="mb-10">
