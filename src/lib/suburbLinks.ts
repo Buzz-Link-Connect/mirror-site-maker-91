@@ -9,30 +9,32 @@ export const slugifySuburb = (s: string) =>
 
 export type SuburbLink = { suburb: string; href: string; anchor: string };
 
-const sameRegionPhrasings = (m: SuburbMeta) => [
-  `${m.name} ${m.postcode} plumbers — local help with ${m.problem}`,
-  `Plumber in ${m.name} for ${m.problem} near ${m.landmark}`,
-  `Licensed plumbing in ${m.name} ${m.postcode} — ${m.housing}`,
-  `Same-day ${m.name} plumber covering ${m.problem}`,
+// Each anchor is parameterised on the SOURCE suburb as well as the target,
+// so anchor text never collides across the site.
+const sameRegionPhrasings = (m: SuburbMeta, src: string) => [
+  `From ${src}: ${m.name} ${m.postcode} plumbers — local help with ${m.problem}`,
+  `${src} to ${m.name}: plumber for ${m.problem} near ${m.landmark}`,
+  `${src} team in ${m.name} ${m.postcode} — licensed work on ${m.housing}`,
+  `${src}-based same-day ${m.name} plumber covering ${m.problem}`,
 ];
 
-const otherNearbyPhrasings = (m: SuburbMeta, suburb: string) => [
-  `Also serving ${m.name} ${m.postcode} for ${m.problem}`,
-  `${m.name} plumbing — ${m.region} response from the ${suburb} team`,
+const otherNearbyPhrasings = (m: SuburbMeta, src: string) => [
+  `${src} crew also serving ${m.name} ${m.postcode} for ${m.problem}`,
+  `${m.name} plumbing — ${m.region} response from the ${src} team`,
 ];
 
-const coverageGridPhrasings = (m: SuburbMeta) => [
-  `Plumber ${m.name} ${m.postcode} — ${m.problem}`,
-  `${m.name} emergency plumbing near ${m.landmark}`,
-  `Local ${m.name} plumber for ${m.housing}`,
-  `${m.name} ${m.postcode} blocked drains, gas & burst pipes`,
+const coverageGridPhrasings = (m: SuburbMeta, src: string) => [
+  `${src} → ${m.name} ${m.postcode}: plumber for ${m.problem}`,
+  `${src} dispatch to ${m.name} — emergency plumbing near ${m.landmark}`,
+  `Local ${m.name} plumber from our ${src} run — ${m.housing}`,
+  `${src} & ${m.name} ${m.postcode} — blocked drains, gas & burst pipes`,
 ];
 
-const coverageChipAnchors = (s: string, m: SuburbMeta | undefined) => [
-  `${s} plumber`,
-  `Plumbing ${s} ${m?.postcode ?? ""}`.trim(),
-  `${s} same-day plumbing`,
-  `Licensed plumber in ${s}`,
+const coverageChipAnchors = (target: string, src: string, m: SuburbMeta | undefined) => [
+  `${target} plumber from ${src}`,
+  `Plumbing ${target} ${m?.postcode ?? ""} (via ${src})`.replace(/\s+/g, " ").trim(),
+  `${target} same-day plumbing — ${src} team`,
+  `Licensed plumber in ${target} (${src} dispatch)`,
 ];
 
 export function getSuburbInternalLinks(suburb: string): SuburbLink[] {
