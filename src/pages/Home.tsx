@@ -13,6 +13,23 @@ import { faqSchema, localBusinessSchema, teamSchema } from "@/lib/seo";
 import { POSTS } from "./Blog";
 import hero from "@/assets/hero-plumber.jpg";
 import teamPhoto from "@/assets/team-jo-plumbing.jpg";
+import gJob1 from "@/assets/gallery/job-1.jpg";
+import gJob2 from "@/assets/gallery/job-2.jpg";
+import gJob3 from "@/assets/gallery/job-3.jpg";
+import gReline1 from "@/assets/gallery/reline-1.jpg";
+import gReline2 from "@/assets/gallery/reline-2.jpg";
+import gSalisburyBefore from "@/assets/gallery/salisbury-broken-drain.jpg";
+import gSalisburyAfter from "@/assets/gallery/salisbury-repair.jpg";
+
+const GALLERY = [
+  { src: gSalisburyBefore, alt: "CCTV camera footage of a broken, root-infested drain in Salisbury before repair", caption: "Before — collapsed clay drain, Salisbury" },
+  { src: gSalisburyAfter, alt: "Smooth, sealed drain interior after pipe relining repair", caption: "After — same drain, fully relined" },
+  { src: gReline2, alt: "Tree roots and debris inside a stormwater pipe captured by drain camera", caption: "Tree roots invading a stormwater pipe" },
+  { src: gReline1, alt: "Inside view of a freshly relined sewer pipe", caption: "Freshly relined sewer pipe — no dig" },
+  { src: gJob2, alt: "Modern open-plan kitchen renovation with new plumbing fit-off in Melbourne", caption: "Kitchen reno fit-off, inner east" },
+  { src: gJob3, alt: "Marble bathroom with freestanding bath and twin vessel basins after plumbing rough-in and fit-off", caption: "Bathroom rough-in & fit-off" },
+  { src: gJob1, alt: "Galley kitchen with new tapware and undermount sink installed by JO Plumbing", caption: "Kitchen tapware & sink install" },
+];
 
 const FAQS = [
   {
