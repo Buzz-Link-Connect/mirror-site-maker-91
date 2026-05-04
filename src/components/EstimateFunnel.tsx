@@ -379,15 +379,41 @@ export const EstimateFunnel = ({ variant = "page", source = "estimate-funnel" }:
   };
 
   if (calculating) {
+    const stages = [
+      { label: "Details received", sub: "Your info is in" },
+      { label: "Calculating estimate", sub: "Matching to job pricing" },
+      { label: "Ready", sub: "Almost there" },
+    ];
     return (
-      <div className="py-12 flex flex-col items-center justify-center text-center animate-fade-in">
-        <div className="relative h-20 w-20 mb-6">
-          <div className="absolute inset-0 rounded-full border-4 border-accent/20" />
-          <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-accent animate-spin" />
-          <div className="absolute inset-0 rounded-full bg-accent/10 animate-ping" />
+      <div className="py-10 animate-fade-in">
+        <div className="flex flex-col items-center text-center mb-8">
+          <div className="relative h-16 w-16 mb-4">
+            <div className="absolute inset-0 rounded-full border-4 border-accent/20" />
+            <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-accent animate-spin" />
+          </div>
+          <h3 className="mb-1">Calculating your estimate…</h3>
+          <p className="text-sm text-muted-foreground">Crunching the numbers based on your job details.</p>
         </div>
-        <h3 className="mb-2">Calculating your estimate…</h3>
-        <p className="text-sm text-muted-foreground max-w-xs">Crunching the numbers based on your job details.</p>
+        <ol className="space-y-3 max-w-sm mx-auto">
+          {stages.map((s, i) => (
+            <li
+              key={s.label}
+              className="flex items-start gap-3 animate-fade-in"
+              style={{ animationDelay: `${i * 400}ms`, animationFillMode: "both" }}
+            >
+              <span
+                className="mt-0.5 h-6 w-6 rounded-full bg-accent text-accent-foreground flex items-center justify-center shrink-0 animate-scale-in"
+                style={{ animationDelay: `${i * 400}ms`, animationFillMode: "both" }}
+              >
+                <Check className="h-3.5 w-3.5" />
+              </span>
+              <div className="text-left">
+                <p className="text-sm font-medium text-foreground leading-tight">{s.label}</p>
+                <p className="text-xs text-muted-foreground">{s.sub}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     );
   }
