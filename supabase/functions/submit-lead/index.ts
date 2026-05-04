@@ -144,12 +144,23 @@ async function buildBuzzLinkCustomFields(apiKey: string, locationId: string, lea
     { candidates: ["answers", "estimate answers", "job details"], value: answersText },
   ];
 
-  return values
-    .map(({ candidates, value }) => {
-      const id = findCustomFieldId(fields, candidates);
-      return id && value ? { id, field_value: value } : null;
-    })
-    .filter(Boolean);
+  const usedIds = new Set<string>();
+  const result: { id: string; field_value: string }[] = [];
+  for (const { candidates, value } of values) {
+    if (!value) continue;
+    const id = findCustomFieldId(fields, candidates, usedIds);
+    if (!id) {
+      console.warn(`No BuzzLink custom field matched for candidates: ${candidates.join(", ")}`);
+      continue;
+    }
+    usedIds.add(id);
+    result.push({ id, field_value: value });
+  }
+
+  // Log the available fields so we can verify mapping when something is missing
+  console.log(`BuzzLink fields available: ${fields.map((f: any) => f?.fieldKey || f?.name).join(", ")}`);
+  console.log(`BuzzLink mapped: ${result.map((r) => r.id).join(", ")}`);
+  return result;
 }
 
 async function postToBuzzLink(lead: Lead) {
