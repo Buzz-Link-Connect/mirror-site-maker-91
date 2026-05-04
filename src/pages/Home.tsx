@@ -111,7 +111,7 @@ const Home = () => {
       <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-accent/20 blur-3xl pointer-events-none" />
 
       <div className="container-prose relative py-12 md:py-20 text-primary-foreground w-full">
-        <div className="grid lg:grid-cols-[1.05fr_1fr] gap-10 lg:gap-14 items-center">
+        <div className="grid lg:grid-cols-[1.05fr_1fr] gap-14 lg:gap-14 items-center">
           {/* LEFT — message + CTAs */}
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 px-3 py-1 text-xs font-medium tracking-wide text-primary-foreground mb-5">
