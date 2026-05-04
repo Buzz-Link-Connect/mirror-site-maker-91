@@ -96,14 +96,14 @@
   }
 }
 
-/* Lift LeadConnector chat widget above mobile sticky call bar */
+/* Hide LeadConnector chat widget on mobile to avoid overlapping the
+   "Request a Call Back" button and the estimator card. */
 @media (max-width: 1023px) {
-  body > chat-widget {
-    display: block;
-    transform: translateY(-72px);
-    will-change: transform;
+  chat-widget {
+    display: none !important;
   }
 }
+
 
 
 
