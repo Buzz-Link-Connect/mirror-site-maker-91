@@ -538,10 +538,10 @@ const SuburbPage = () => {
                   {otherNearby.map((s, i) => {
                     const m = SUBURB_META[s];
                     const anchorOptions = [
-                      `${s} plumber`,
-                      `Plumbing ${s} ${m?.postcode ?? ""}`.trim(),
-                      `${s} same-day plumbing`,
-                      `Licensed plumber in ${s}`,
+                      `${s} plumber from ${suburb}`,
+                      `Plumbing ${s} ${m?.postcode ?? ""} (via ${suburb})`.replace(/\s+/g, " ").trim(),
+                      `${s} same-day plumbing — ${suburb} team`,
+                      `Licensed plumber in ${s} (${suburb} dispatch)`,
                     ];
                     return (
                       <Link key={s} to={`/areas/${slugify(s)}`} className="px-3 py-1.5 bg-background rounded-full text-sm text-muted-foreground hover:text-accent transition-colors">
