@@ -375,7 +375,7 @@ export const EstimateFunnel = ({ variant = "page", source = "estimate-funnel" }:
     setTimeout(() => {
       setCalculating(false);
       setDone(true);
-    }, 1400);
+    }, 1800);
   };
 
   if (calculating) {
