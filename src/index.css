@@ -95,3 +95,17 @@
     @apply inline-block text-xs font-semibold uppercase tracking-widest text-accent mb-3;
   }
 }
+
+/* Hide LeadConnector chat widget on mobile to avoid overlapping the
+   "Request a Call Back" button and the estimator card. */
+@media (max-width: 1023px) {
+  chat-widget {
+    display: none !important;
+  }
+}
+
+
+
+
+
+
