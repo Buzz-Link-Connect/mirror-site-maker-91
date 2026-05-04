@@ -131,6 +131,61 @@ const detailsSchema = z.object({
   message: z.string().trim().max(2000).optional().or(z.literal("")),
 });
 
+// Base price ranges (AUD) per service
+const BASE_PRICING: Record<string, [number, number]> = {
+  "Blocked drain": [220, 480],
+  "CCTV inspection": [280, 450],
+  "Drain relining": [2200, 6500],
+  "Burst pipe": [320, 850],
+  "Leak detection": [350, 650],
+  "Gas repair": [240, 580],
+  "Gas installation": [380, 1400],
+  "Leaking tap/toilet": [180, 380],
+  "Other": [180, 550],
+};
+
+const calcEstimate = (
+  service: string,
+  answers: Record<string, string>,
+  property: string,
+  urgency: string,
+): { low: number; high: number; label: string } | null => {
+  const base = BASE_PRICING[service];
+  if (!base) return null;
+  let [low, high] = base;
+
+  // Branch modifiers
+  if (service === "Blocked drain") {
+    if (answers.fixture === "Outside drain") { low *= 1.2; high *= 1.4; }
+    if (answers.fixture === "Multiple") { low *= 1.5; high *= 1.6; }
+    if (answers.water_backup === "Yes") { low *= 1.15; high *= 1.25; }
+  }
+  if (service === "Drain relining") {
+    if (answers.length === "5-15m") { low *= 1.4; high *= 1.5; }
+    if (answers.length === "15m+") { low *= 1.8; high *= 2.2; }
+  }
+  if (service === "Burst pipe") {
+    if (answers.location === "Wall/Ceiling") { low *= 1.3; high *= 1.5; }
+    if (answers.location === "Under floor") { low *= 1.4; high *= 1.7; }
+  }
+  if (service === "Gas installation") {
+    if (answers.appliance === "Gas hot water") { low *= 1.2; high *= 1.4; }
+    if (answers.appliance === "New line") { low *= 1.5; high *= 1.8; }
+  }
+
+  // Property modifier
+  if (property === "Commercial") { low *= 1.25; high *= 1.35; }
+  if (property === "Apartment" || property === "Strata") { low *= 1.05; high *= 1.15; }
+
+  // Urgency modifier (after-hours / emergency callout)
+  if (urgency === "emergency") { low += 120; high += 180; }
+  else if (urgency === "today") { low += 40; high += 80; }
+
+  // Round to nearest $10
+  const round = (n: number) => Math.round(n / 10) * 10;
+  return { low: round(low), high: round(high), label: service };
+};
+
 type Props = {
   variant?: "page" | "compact";
   source?: string;
