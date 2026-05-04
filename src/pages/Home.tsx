@@ -64,63 +64,46 @@ const Home = () => (
     <section className="relative overflow-hidden flex items-center">
       <img src={hero} alt="J.O. Plumbing Australia team standing in front of branded work van in Melbourne" width={1920} height={1440} className="absolute inset-0 w-full h-full object-cover object-[60%_30%] md:object-[55%_35%]" />
       <div className="absolute inset-0 bg-[image:var(--gradient-overlay)]" />
-      <div className="container-prose relative py-12 md:py-20 text-primary-foreground w-full">
-        <div className="grid lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-14 items-center">
+      <div className="container-prose relative py-10 md:py-16 text-primary-foreground w-full">
+        <div className="grid lg:grid-cols-[1.05fr_1fr] gap-8 lg:gap-12 items-center">
           {/* LEFT — message + CTAs */}
           <div>
-            <p className="eyebrow text-accent">Melbourne's eastern suburbs · 24/7 emergency</p>
+            <p className="eyebrow text-accent mb-3">Melbourne's eastern suburbs · 24/7</p>
             <h1 className="text-primary-foreground mb-4">
-              Burst pipe at 11pm? Hot water gone cold before work? Breathe — a local plumber's already on the way.
+              Honest plumbing. Fixed prices. No surprises.
             </h1>
-            <p className="text-base md:text-lg text-primary-foreground/90 mb-3">
-              Upfront pricing in writing <em>before</em> we touch a thing. Same-day service. No "while we're here" extras, no after-hours bill shock.
-            </p>
-            <p className="text-sm text-primary-foreground/80 mb-7">
-              You'll know what it costs and what we're doing before any spanner comes out. No pressure, no sales script — just a real plumber telling you straight.
+            <p className="text-base md:text-lg text-primary-foreground/90 mb-7">
+              Written quote before we start. Same-day service across Melbourne's east.
             </p>
 
-            <div className="flex flex-col sm:flex-row flex-wrap gap-4">
-              {/* PRIMARY CTA */}
-              <div className="flex flex-col">
-                <Button asChild size="lg" className="bg-accent hover:bg-accent/90 shadow-[var(--shadow-cta)] text-base h-14 px-7">
-                  <a href={`tel:${SITE.phone.replace(/\s/g,"")}`}><Phone className="mr-2 h-5 w-5" />Call Now — 24/7 Plumbing Help</a>
-                </Button>
-                <p className="text-xs text-primary-foreground/80 mt-2 sm:text-center">
-                  Speak directly with a plumber · No call centres
-                </p>
-              </div>
-              {/* SECONDARY CTA */}
-              <div className="flex flex-col">
-                <Button asChild size="lg" variant="outline" className="bg-transparent border-primary-foreground/50 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground h-14 px-7">
-                  <Link to="/estimate"><MessageSquare className="mr-2 h-5 w-5" />Get a Quick Estimate</Link>
-                </Button>
-                <p className="text-xs text-primary-foreground/80 mt-2 sm:text-center">
-                  Takes 30 seconds · No obligation · Just a rough guide
-                </p>
-              </div>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Button asChild size="lg" className="bg-accent hover:bg-accent/90 shadow-[var(--shadow-cta)] text-base h-14 px-7">
+                <a href={`tel:${SITE.phone.replace(/\s/g,"")}`}><Phone className="mr-2 h-5 w-5" />Call Now</a>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="bg-transparent border-primary-foreground/50 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground h-14 px-7">
+                <a href="#estimator"><MessageSquare className="mr-2 h-5 w-5" />Get a Quick Estimate</a>
+              </Button>
             </div>
 
-            <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl">
+            <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-primary-foreground/90">
               {[
-                { icon: Star, label: "4.9★ from local homeowners" },
+                { icon: Star, label: "4.9★ rated" },
                 { icon: Shield, label: "Licensed & insured" },
-                { icon: Wrench, label: "1,000+ jobs completed" },
-                { icon: Clock, label: "Often there within the hour" },
+                { icon: Clock, label: "Often within the hour" },
               ].map(({ icon: Icon, label }) => (
-                <div key={label} className="flex items-center gap-2 text-sm text-primary-foreground/90">
-                  <Icon className="h-5 w-5 text-accent flex-shrink-0" /> {label}
+                <div key={label} className="flex items-center gap-1.5">
+                  <Icon className="h-4 w-4 text-accent flex-shrink-0" /> {label}
                 </div>
               ))}
             </div>
           </div>
 
           {/* RIGHT — full estimator, embedded (no redirect) */}
-          <div className="bg-card text-foreground rounded-2xl shadow-[var(--shadow-elevated)] border border-border overflow-hidden">
-            <div className="bg-secondary px-6 py-4 border-b border-border">
-              <p className="text-sm font-semibold text-accent">Want an idea of cost before you call?</p>
-              <p className="text-xs text-muted-foreground mt-1">Quick guided estimator. No obligation, no spam.</p>
+          <div id="estimator" className="bg-card text-foreground rounded-2xl shadow-[var(--shadow-elevated)] border border-border overflow-hidden scroll-mt-24">
+            <div className="bg-secondary px-5 py-3 border-b border-border">
+              <p className="text-sm font-semibold text-accent">Quick estimate — no obligation</p>
             </div>
-            <div className="p-6">
+            <div className="p-5">
               <EstimateFunnel variant="compact" source="home-hero" />
             </div>
           </div>
