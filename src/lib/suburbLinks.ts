@@ -54,7 +54,7 @@ export function getSuburbInternalLinks(suburb: string): SuburbLink[] {
   sameRegion.slice(0, 4).forEach((s, i) => {
     const m = SUBURB_META[s];
     if (!m) return;
-    const phrasings = sameRegionPhrasings(m);
+    const phrasings = sameRegionPhrasings(m, suburb);
     links.push({ suburb: s, href: `/areas/${slugifySuburb(s)}`, anchor: phrasings[i % phrasings.length] });
   });
 
@@ -70,14 +70,14 @@ export function getSuburbInternalLinks(suburb: string): SuburbLink[] {
   sameRegion.forEach((s, i) => {
     const m = SUBURB_META[s];
     if (!m) return;
-    const anchors = coverageGridPhrasings(m);
+    const anchors = coverageGridPhrasings(m, suburb);
     links.push({ suburb: s, href: `/areas/${slugifySuburb(s)}`, anchor: anchors[i % anchors.length] });
   });
 
   // 4. Coverage chips — other nearby
   otherNearby.forEach((s, i) => {
     const m = SUBURB_META[s];
-    const anchors = coverageChipAnchors(s, m);
+    const anchors = coverageChipAnchors(s, suburb, m);
     links.push({ suburb: s, href: `/areas/${slugifySuburb(s)}`, anchor: anchors[i % anchors.length] });
   });
 
