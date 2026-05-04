@@ -270,9 +270,20 @@ export const EstimateFunnel = ({ variant = "page", source = "estimate-funnel" }:
           </div>
         </div>
 
-        <Button asChild size="lg" className="w-full bg-accent hover:bg-accent/90">
-          <a href={`tel:${SITE.phone.replace(/\s/g, "")}`}><Phone className="mr-2 h-4 w-4" />Call {SITE.phoneDisplay} to lock it in</a>
-        </Button>
+        <div className="grid sm:grid-cols-2 gap-3">
+          <Button asChild size="lg" className="w-full bg-accent hover:bg-accent/90">
+            <a href={`tel:${SITE.phone.replace(/\s/g, "")}`}><Phone className="mr-2 h-4 w-4" />Call {SITE.phoneDisplay}</a>
+          </Button>
+          <Button
+            type="button"
+            size="lg"
+            variant="outline"
+            className="w-full"
+            onClick={() => downloadEstimatePdf({ est, service, property, urgency, answers: branchAnswers, details })}
+          >
+            <Download className="mr-2 h-4 w-4" />Download PDF
+          </Button>
+        </div>
       </div>
     );
   }
