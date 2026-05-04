@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { z } from "zod";
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowLeft, Check, Loader2, Phone } from "lucide-react";
+import { ArrowLeft, Check, Loader2, Phone, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -131,6 +131,61 @@ const detailsSchema = z.object({
   message: z.string().trim().max(2000).optional().or(z.literal("")),
 });
 
+// Base price ranges (AUD) per service
+const BASE_PRICING: Record<string, [number, number]> = {
+  "Blocked drain": [220, 480],
+  "CCTV inspection": [280, 450],
+  "Drain relining": [2200, 6500],
+  "Burst pipe": [320, 850],
+  "Leak detection": [350, 650],
+  "Gas repair": [240, 580],
+  "Gas installation": [380, 1400],
+  "Leaking tap/toilet": [180, 380],
+  "Other": [180, 550],
+};
+
+const calcEstimate = (
+  service: string,
+  answers: Record<string, string>,
+  property: string,
+  urgency: string,
+): { low: number; high: number; label: string } | null => {
+  const base = BASE_PRICING[service];
+  if (!base) return null;
+  let [low, high] = base;
+
+  // Branch modifiers
+  if (service === "Blocked drain") {
+    if (answers.fixture === "Outside drain") { low *= 1.2; high *= 1.4; }
+    if (answers.fixture === "Multiple") { low *= 1.5; high *= 1.6; }
+    if (answers.water_backup === "Yes") { low *= 1.15; high *= 1.25; }
+  }
+  if (service === "Drain relining") {
+    if (answers.length === "5-15m") { low *= 1.4; high *= 1.5; }
+    if (answers.length === "15m+") { low *= 1.8; high *= 2.2; }
+  }
+  if (service === "Burst pipe") {
+    if (answers.location === "Wall/Ceiling") { low *= 1.3; high *= 1.5; }
+    if (answers.location === "Under floor") { low *= 1.4; high *= 1.7; }
+  }
+  if (service === "Gas installation") {
+    if (answers.appliance === "Gas hot water") { low *= 1.2; high *= 1.4; }
+    if (answers.appliance === "New line") { low *= 1.5; high *= 1.8; }
+  }
+
+  // Property modifier
+  if (property === "Commercial") { low *= 1.25; high *= 1.35; }
+  if (property === "Apartment" || property === "Strata") { low *= 1.05; high *= 1.15; }
+
+  // Urgency modifier (after-hours / emergency callout)
+  if (urgency === "emergency") { low += 120; high += 180; }
+  else if (urgency === "today") { low += 40; high += 80; }
+
+  // Round to nearest $10
+  const round = (n: number) => Math.round(n / 10) * 10;
+  return { low: round(low), high: round(high), label: service };
+};
+
 type Props = {
   variant?: "page" | "compact";
   source?: string;
@@ -182,17 +237,37 @@ export const EstimateFunnel = ({ variant = "page", source = "estimate-funnel" }:
   };
 
   if (done) {
+    const est = calcEstimate(service, branchAnswers, property, urgency);
     return (
-      <div className="text-center py-6">
-        <div className="h-14 w-14 rounded-full bg-success/10 text-success mx-auto flex items-center justify-center mb-4">
-          <Check className="h-7 w-7" />
+      <div className="py-2">
+        <div className="text-center mb-5">
+          <div className="h-14 w-14 rounded-full bg-success/10 text-success mx-auto flex items-center justify-center mb-4">
+            <Check className="h-7 w-7" />
+          </div>
+          <h3 className="mb-2">Here's your estimate</h3>
+          <p className="text-muted-foreground text-sm">Based on your answers — confirmed in writing before any work starts.</p>
         </div>
-        <h3 className="mb-3">Got it — we're on the way</h3>
-        <p className="text-muted-foreground mb-6 text-sm">
-          A licensed plumber will be in touch shortly. For an emergency right now, please call.
-        </p>
-        <Button asChild size="lg" className="bg-accent hover:bg-accent/90">
-          <a href={`tel:${SITE.phone.replace(/\s/g, "")}`}><Phone className="mr-2 h-4 w-4" />Call {SITE.phoneDisplay}</a>
+
+        {est && (
+          <div className="rounded-2xl border-2 border-accent/30 bg-accent/5 p-6 text-center mb-5">
+            <p className="text-xs uppercase tracking-wide text-muted-foreground mb-1">Estimated price range</p>
+            <p className="text-3xl sm:text-4xl font-bold text-accent">
+              ${est.low.toLocaleString()} – ${est.high.toLocaleString()}
+            </p>
+            <p className="text-sm text-muted-foreground mt-2">{est.label} · {property}{urgency === "emergency" ? " · after-hours callout included" : ""}</p>
+          </div>
+        )}
+
+        <div className="rounded-xl bg-muted/40 p-4 text-sm text-muted-foreground mb-5 flex gap-3">
+          <ShieldCheck className="h-5 w-5 text-accent shrink-0 mt-0.5" />
+          <div>
+            <p className="font-medium text-foreground mb-1">No surprises guarantee</p>
+            We've sent a copy to {details.email}. A licensed plumber will call you shortly to confirm a fixed price before any work starts. You're under no obligation.
+          </div>
+        </div>
+
+        <Button asChild size="lg" className="w-full bg-accent hover:bg-accent/90">
+          <a href={`tel:${SITE.phone.replace(/\s/g, "")}`}><Phone className="mr-2 h-4 w-4" />Call {SITE.phoneDisplay} to lock it in</a>
         </Button>
       </div>
     );
@@ -279,7 +354,7 @@ export const EstimateFunnel = ({ variant = "page", source = "estimate-funnel" }:
         </div>
         <Button onClick={submit} disabled={loading} size="lg" className="w-full mt-5 bg-accent hover:bg-accent/90">
           {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-          Send my estimate request
+          Show my instant estimate
         </Button>
       </div>
     );
