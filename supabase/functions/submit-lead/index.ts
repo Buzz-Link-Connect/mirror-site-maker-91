@@ -146,20 +146,25 @@ async function buildBuzzLinkCustomFields(apiKey: string, locationId: string, lea
 
   const usedIds = new Set<string>();
   const result: { id: string; field_value: string }[] = [];
+  const mappingTrace: { candidates: string[]; matchedId?: string; matchedKey?: string; value: string }[] = [];
   for (const { candidates, value } of values) {
     if (!value) continue;
     const id = findCustomFieldId(fields, candidates, usedIds);
     if (!id) {
       console.warn(`No BuzzLink custom field matched for candidates: ${candidates.join(", ")}`);
+      mappingTrace.push({ candidates, value });
       continue;
     }
     usedIds.add(id);
+    const matchedKey = fields.find((f: any) => f.id === id)?.fieldKey || fields.find((f: any) => f.id === id)?.name;
     result.push({ id, field_value: value });
+    mappingTrace.push({ candidates, matchedId: id, matchedKey, value });
   }
 
   // Log the available fields so we can verify mapping when something is missing
   console.log(`BuzzLink fields available: ${fields.map((f: any) => f?.fieldKey || f?.name).join(", ")}`);
   console.log(`BuzzLink mapped: ${result.map((r) => r.id).join(", ")}`);
+  console.log(`[estimator-submission] buzzlink_field_mapping ${JSON.stringify(mappingTrace)}`);
   return result;
 }
 
@@ -230,6 +235,13 @@ async function postToBuzzLink(lead: Lead) {
   if (!contactId) throw new Error("No contact id returned from BuzzLink");
 
   console.log(`BuzzLink contact upserted: ${contactId}; custom fields sent: ${customFields.length}`);
+  console.log(`[estimator-submission] buzzlink_payload ${JSON.stringify({
+    contactId,
+    service: lead.service,
+    urgency: URGENCY_LABELS[lead.urgency] || lead.urgency,
+    property: lead.property,
+    customFields,
+  })}`);
 
   // 2. Add a note with the full estimate details
   const noteRes = await fetch(`${BUZZLINK_BASE}/contacts/${contactId}/notes`, {
@@ -263,6 +275,17 @@ Deno.serve(async (req) => {
       );
     }
     const lead = parsed.data;
+
+    console.log(`[estimator-submission] received ${JSON.stringify({
+      source: lead.source,
+      service: lead.service,
+      urgency: lead.urgency,
+      urgency_label: URGENCY_LABELS[lead.urgency] || lead.urgency,
+      property: lead.property,
+      suburb: lead.suburb,
+      indicative_range: calculateIndicativeRange(lead),
+      answer_keys: Object.keys(lead.answers || {}),
+    })}`);
 
     // Save to DB (backup, never lose a lead)
     const supabase = createClient(
