@@ -48,7 +48,10 @@ const SuburbPage = () => {
     : ogFallback;
 
   const title = `Plumber ${suburb} ${meta.postcode} | 24/7 Local Plumbing | ${SITE.shortName}`;
-  const description = `Licensed plumber in ${suburb} ${meta.postcode}. Local same-day service for ${meta.problem}, blocked drains, burst pipes, gas and leak detection. Fixed-price quotes, ${SITE.phoneDisplay}.`;
+  // Unique description per suburb — first sentence pulls from the hand-written intro
+  // so each page has a meaningfully different meta description for SEO.
+  const introShort = meta.intro.length > 110 ? meta.intro.slice(0, 107).trimEnd() + "…" : meta.intro;
+  const description = `${introShort} Local same-day service for ${meta.problem} in ${suburb} ${meta.postcode}. Fixed-price quotes, ${SITE.phoneDisplay}.`;
   const keywords = [
     `plumber ${suburb}`,
     `plumber ${suburb} ${meta.postcode}`,
@@ -185,7 +188,7 @@ const SuburbPage = () => {
             </div>
             <h1 className="text-primary-foreground mb-5">Plumber in {suburb} {meta.postcode}</h1>
             <p className="text-lg text-primary-foreground/85 mb-6 max-w-xl">
-              Local, licensed plumbers servicing {suburb} and the {meta.region} area 24/7. From a dripping tap near {meta.landmark} to a flooded bathroom — on your doorstep fast, with fixed-price quotes and a workmanship guarantee.
+              {meta.intro}
             </p>
 
             <div className="flex flex-wrap gap-3 mb-7">
@@ -278,8 +281,11 @@ const SuburbPage = () => {
                 <span className="h-8 w-8 rounded-full bg-accent text-accent-foreground font-bold text-sm flex items-center justify-center">1</span>
                 <h3 className="text-xl m-0">The most common job in {suburb}</h3>
               </div>
+              <p className="text-muted-foreground leading-relaxed mb-3">
+                {meta.localNote}
+              </p>
               <p className="text-muted-foreground leading-relaxed">
-                Across the {meta.housing} of {suburb}, the call-out we see most often is <strong className="text-foreground">{meta.problem}</strong>. We carry the diagnostic gear (jetters, CCTV cameras, leak-detection equipment) on every van so we can identify the cause and fix it on the first visit — not book a follow-up.
+                <strong className="text-foreground">Local tip:</strong> {meta.tip}
               </p>
             </article>
 
