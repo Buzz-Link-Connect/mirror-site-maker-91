@@ -101,12 +101,22 @@ export default {
           "50%": { transform: "scale(1.015)", boxShadow: "0 0 0 14px hsl(var(--accent) / 0)" },
           "100%": { transform: "scale(1)", boxShadow: "0 0 0 0 hsl(var(--accent) / 0)" },
         },
+        "fade-in": {
+          "0%": { opacity: "0", transform: "translateY(8px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        "scale-in": {
+          "0%": { transform: "scale(0.85)", opacity: "0" },
+          "100%": { transform: "scale(1)", opacity: "1" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "nudge-x": "nudge-x 1.2s ease-in-out infinite",
         "nudge-y": "nudge-y 1.2s ease-in-out infinite",
+        "fade-in": "fade-in 0.4s ease-out",
+        "scale-in": "scale-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)",
       },
     },
   },
