@@ -60,39 +60,110 @@ const Home = () => (
     />
 
     {/* HERO */}
-    <section className="relative overflow-hidden min-h-[520px] md:min-h-[640px] flex items-center">
+    <section className="relative overflow-hidden flex items-center">
       <img src={hero} alt="J.O. Plumbing Australia team standing in front of branded work van in Melbourne" width={1920} height={1440} className="absolute inset-0 w-full h-full object-cover object-[60%_30%] md:object-[55%_35%]" />
       <div className="absolute inset-0 bg-[image:var(--gradient-overlay)]" />
-      <div className="container-prose relative py-12 md:py-20 text-primary-foreground">
-        <p className="eyebrow text-accent">Melbourne's eastern suburbs · 24/7 emergency</p>
-        <h1 className="text-primary-foreground max-w-2xl mb-4">
-          Burst pipe at 11pm? Toilet blocked an hour before guests? Breathe — a local plumber's already on the way.
-        </h1>
-        <p className="text-base md:text-lg text-primary-foreground/90 max-w-2xl mb-4">
-          You'll get a written, fixed price <em>before</em> any work starts — and you say yes or no. No "while we're here" extras, no after-hours bill shock, no guessing what it's going to cost.
-        </p>
-        <p className="text-sm text-primary-foreground/80 max-w-2xl mb-6">
-          Same-day across Melbourne's eastern suburbs. Genuine 24/7 emergencies — usually on your doorstep within the hour.
-        </p>
-        <div className="flex flex-wrap gap-3">
-          <Button asChild size="lg" className="bg-accent hover:bg-accent/90 shadow-[var(--shadow-cta)] text-base h-12 px-6">
-            <a href={`tel:${SITE.phone.replace(/\s/g,"")}`}><Phone className="mr-2 h-5 w-5" />Call now — 24/7</a>
-          </Button>
-          <Button asChild size="lg" variant="outline" className="bg-transparent border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground h-12 px-6">
-            <Link to="/estimate"><MessageSquare className="mr-2 h-5 w-5" />60-sec instant estimate</Link>
-          </Button>
-        </div>
-        <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl">
-          {[
-            { icon: Star, label: "4.9★ from local homeowners" },
-            { icon: Shield, label: "Fully licensed & insured" },
-            { icon: Clock, label: "Same-day, often within the hour" },
-            { icon: Wrench, label: "Fixed price before we start" },
-          ].map(({ icon: Icon, label }) => (
-            <div key={label} className="flex items-center gap-2 text-sm text-primary-foreground/90">
-              <Icon className="h-5 w-5 text-accent" /> {label}
+      <div className="container-prose relative py-12 md:py-20 text-primary-foreground w-full">
+        <div className="grid lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-14 items-center">
+          {/* LEFT — message + CTAs */}
+          <div>
+            <p className="eyebrow text-accent">Melbourne's eastern suburbs · 24/7 emergency</p>
+            <h1 className="text-primary-foreground mb-4">
+              Burst pipe at 11pm? Hot water gone cold before work? Breathe — a local plumber's already on the way.
+            </h1>
+            <p className="text-base md:text-lg text-primary-foreground/90 mb-3">
+              Upfront pricing in writing <em>before</em> we touch a thing. Same-day service. No "while we're here" extras, no after-hours bill shock.
+            </p>
+            <p className="text-sm text-primary-foreground/80 mb-7">
+              You'll know what it costs and what we're doing before any spanner comes out. No pressure, no sales script — just a real plumber telling you straight.
+            </p>
+
+            <div className="flex flex-col sm:flex-row flex-wrap gap-4">
+              {/* PRIMARY CTA */}
+              <div className="flex flex-col">
+                <Button asChild size="lg" className="bg-accent hover:bg-accent/90 shadow-[var(--shadow-cta)] text-base h-14 px-7">
+                  <a href={`tel:${SITE.phone.replace(/\s/g,"")}`}><Phone className="mr-2 h-5 w-5" />Call Now — 24/7 Plumbing Help</a>
+                </Button>
+                <p className="text-xs text-primary-foreground/80 mt-2 sm:text-center">
+                  Speak directly with a plumber · No call centres
+                </p>
+              </div>
+              {/* SECONDARY CTA */}
+              <div className="flex flex-col">
+                <Button asChild size="lg" variant="outline" className="bg-transparent border-primary-foreground/50 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground h-14 px-7">
+                  <Link to="/estimate"><MessageSquare className="mr-2 h-5 w-5" />Get a Quick Estimate</Link>
+                </Button>
+                <p className="text-xs text-primary-foreground/80 mt-2 sm:text-center">
+                  Takes 30 seconds · No obligation · Just a rough guide
+                </p>
+              </div>
             </div>
-          ))}
+
+            <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl">
+              {[
+                { icon: Star, label: "4.9★ from local homeowners" },
+                { icon: Shield, label: "Licensed & insured" },
+                { icon: Wrench, label: "1,000+ jobs completed" },
+                { icon: Clock, label: "Often there within the hour" },
+              ].map(({ icon: Icon, label }) => (
+                <div key={label} className="flex items-center gap-2 text-sm text-primary-foreground/90">
+                  <Icon className="h-5 w-5 text-accent flex-shrink-0" /> {label}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* RIGHT — mini estimate tool */}
+          <div className="bg-card text-foreground rounded-2xl shadow-[var(--shadow-elevated)] border border-border overflow-hidden">
+            <div className="bg-secondary px-6 py-4 border-b border-border">
+              <p className="text-sm font-semibold text-accent">Want an idea of cost before you call?</p>
+              <p className="text-xs text-muted-foreground mt-1">Three quick questions. No name, no email, no spam.</p>
+            </div>
+            <form
+              className="p-6 space-y-4"
+              onSubmit={(e) => {
+                e.preventDefault();
+                const data = new FormData(e.currentTarget);
+                const params = new URLSearchParams();
+                data.forEach((v, k) => params.set(k, String(v)));
+                window.location.href = `/estimate?${params.toString()}`;
+              }}
+            >
+              <div>
+                <label htmlFor="issue" className="block text-sm font-medium mb-1.5">What's the issue?</label>
+                <select id="issue" name="issue" required className="w-full h-11 rounded-md border border-input bg-background px-3 text-sm">
+                  <option value="">Select a problem…</option>
+                  <option>Blocked drain</option>
+                  <option>Burst or leaking pipe</option>
+                  <option>Hot water not working</option>
+                  <option>Toilet issue</option>
+                  <option>Tap or mixer</option>
+                  <option>Gas appliance / leak</option>
+                  <option>Something else</option>
+                </select>
+              </div>
+              <div>
+                <label htmlFor="urgency" className="block text-sm font-medium mb-1.5">How urgent?</label>
+                <select id="urgency" name="urgency" required className="w-full h-11 rounded-md border border-input bg-background px-3 text-sm">
+                  <option value="">Select urgency…</option>
+                  <option>Emergency — need help now</option>
+                  <option>Today if possible</option>
+                  <option>Within the next few days</option>
+                  <option>Just getting a price</option>
+                </select>
+              </div>
+              <div>
+                <label htmlFor="postcode" className="block text-sm font-medium mb-1.5">Postcode</label>
+                <input id="postcode" name="postcode" type="text" inputMode="numeric" maxLength={4} pattern="[0-9]{4}" placeholder="e.g. 3128" required className="w-full h-11 rounded-md border border-input bg-background px-3 text-sm" />
+              </div>
+              <Button type="submit" size="lg" className="w-full bg-accent hover:bg-accent/90 h-12 text-base">
+                See Rough Pricing <ArrowRight className="ml-1 h-4 w-4" />
+              </Button>
+              <p className="text-xs text-muted-foreground text-center leading-relaxed">
+                Just a rough guide — we always confirm a fixed price in writing before any work starts.
+              </p>
+            </form>
+          </div>
         </div>
       </div>
     </section>
