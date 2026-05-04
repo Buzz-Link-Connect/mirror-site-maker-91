@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Phone, MessageSquare, Shield, Clock, Star, Wrench, Check, Download, ArrowRight, Calendar, AlertTriangle, HandHeart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -73,7 +73,21 @@ const FAQS = [
 
 const Home = () => {
   const [pulse, setPulse] = useState(false);
-  const [lightbox, setLightbox] = useState<typeof GALLERY[number] | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const lightbox = lightboxIndex !== null ? GALLERY[lightboxIndex] : null;
+  const touchStartX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
+  const showPrev = () => setLightboxIndex((i) => (i === null ? i : (i - 1 + GALLERY.length) % GALLERY.length));
+  const showNext = () => setLightboxIndex((i) => (i === null ? i : (i + 1) % GALLERY.length));
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft") showPrev();
+      if (e.key === "ArrowRight") showNext();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [lightboxIndex]);
   const triggerPulse = () => {
     setPulse(false);
     requestAnimationFrame(() => setPulse(true));
@@ -208,11 +222,11 @@ const Home = () => {
           </p>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {GALLERY.map((g) => (
+          {GALLERY.map((g, i) => (
             <figure key={g.src} className="group relative overflow-hidden rounded-xl border border-border bg-card shadow-[var(--shadow-card)]">
               <button
                 type="button"
-                onClick={() => setLightbox(g)}
+                onClick={() => setLightboxIndex(i)}
                 className="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 aria-label={`View larger: ${g.caption}`}
               >
@@ -232,19 +246,58 @@ const Home = () => {
       </div>
     </section>
 
-    <Dialog open={!!lightbox} onOpenChange={(o) => !o && setLightbox(null)}>
+    <Dialog open={!!lightbox} onOpenChange={(o) => !o && setLightboxIndex(null)}>
       <DialogContent className="max-w-5xl p-0 bg-background border-border overflow-hidden">
         {lightbox && (
           <>
             <DialogTitle className="sr-only">{lightbox.caption}</DialogTitle>
             <DialogDescription className="sr-only">{lightbox.alt}</DialogDescription>
-            <img
-              src={lightbox.src}
-              alt={lightbox.alt}
-              className="w-full max-h-[80vh] object-contain bg-black"
-            />
-            <div className="p-4 text-sm md:text-base text-foreground">
-              {lightbox.caption}
+            <div
+              className="relative select-none touch-pan-y"
+              onTouchStart={(e) => {
+                touchStartX.current = e.touches[0].clientX;
+                touchStartY.current = e.touches[0].clientY;
+              }}
+              onTouchEnd={(e) => {
+                if (touchStartX.current === null || touchStartY.current === null) return;
+                const dx = e.changedTouches[0].clientX - touchStartX.current;
+                const dy = e.changedTouches[0].clientY - touchStartY.current;
+                if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+                  if (dx < 0) showNext();
+                  else showPrev();
+                }
+                touchStartX.current = null;
+                touchStartY.current = null;
+              }}
+            >
+              <img
+                src={lightbox.src}
+                alt={lightbox.alt}
+                draggable={false}
+                className="w-full max-h-[80vh] object-contain bg-black"
+              />
+              <button
+                type="button"
+                onClick={showPrev}
+                aria-label="Previous photo"
+                className="hidden md:flex absolute left-2 top-1/2 -translate-y-1/2 h-10 w-10 items-center justify-center rounded-full bg-background/80 hover:bg-background border border-border text-foreground"
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                onClick={showNext}
+                aria-label="Next photo"
+                className="hidden md:flex absolute right-2 top-1/2 -translate-y-1/2 h-10 w-10 items-center justify-center rounded-full bg-background/80 hover:bg-background border border-border text-foreground"
+              >
+                ›
+              </button>
+            </div>
+            <div className="p-4 text-sm md:text-base text-foreground flex items-center justify-between gap-4">
+              <span>{lightbox.caption}</span>
+              <span className="text-xs text-muted-foreground tabular-nums">
+                {(lightboxIndex ?? 0) + 1} / {GALLERY.length}
+              </span>
             </div>
           </>
         )}
