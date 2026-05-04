@@ -17,6 +17,7 @@ import { ReviewsWidget } from "@/components/ReviewsWidget";
 import { SITE, SUBURBS, SERVICES } from "@/lib/site";
 import { SUBURB_META } from "@/lib/suburbs";
 import { faqSchema, localBusinessSchema } from "@/lib/seo";
+import { buildSuburbSeo } from "@/lib/suburbSeo";
 
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
@@ -47,20 +48,13 @@ const SuburbPage = () => {
       }).toString()
     : ogFallback;
 
-  const title = `Plumber ${suburb} ${meta.postcode} | 24/7 Local Plumbing | ${SITE.shortName}`;
-  // Unique description per suburb — first sentence pulls from the hand-written intro
-  // so each page has a meaningfully different meta description for SEO.
-  const introShort = meta.intro.length > 110 ? meta.intro.slice(0, 107).trimEnd() + "…" : meta.intro;
-  const description = `${introShort} Local same-day service for ${meta.problem} in ${suburb} ${meta.postcode}. Fixed-price quotes, ${SITE.phoneDisplay}.`;
-  const keywords = [
-    `plumber ${suburb}`,
-    `plumber ${suburb} ${meta.postcode}`,
-    `emergency plumber ${suburb}`,
-    `blocked drains ${suburb}`,
-    `gas fitter ${suburb}`,
-    `leak detection ${suburb}`,
-    `local plumber ${meta.region}`,
-  ];
+  // Suburb-specific SEO templates: title + meta description vary per suburb
+  // (chosen via stable hash of suburb name) and weave in unique metadata
+  // so no two pages share the same title or description pattern.
+  const seoTpl = buildSuburbSeo(suburb, meta);
+  const title = seoTpl.title;
+  const description = seoTpl.description;
+  const keywords = seoTpl.keywords;
 
   const neighbours = sameRegion.slice(0, 3).join(", ") || otherNearby.slice(0, 3).join(", ");
 
