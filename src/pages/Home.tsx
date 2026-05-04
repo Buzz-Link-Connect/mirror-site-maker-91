@@ -195,7 +195,35 @@ const Home = () => {
       </div>
     </section>
 
-    {/* PRICING — radical transparency */}
+    {/* RECENT WORK GALLERY */}
+    <section className="bg-secondary section">
+      <div className="container-prose">
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <p className="eyebrow">Recent work</p>
+          <h2 className="mb-4">Real jobs, real results</h2>
+          <p className="text-muted-foreground text-lg">
+            A few recent jobs from around Melbourne's eastern suburbs — drain cameras, relines, kitchen and bathroom fit-offs.
+          </p>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {GALLERY.map((g) => (
+            <figure key={g.src} className="group relative overflow-hidden rounded-xl border border-border bg-card shadow-[var(--shadow-card)]">
+              <img
+                src={g.src}
+                alt={g.alt}
+                loading="lazy"
+                className="w-full h-48 md:h-56 object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary/90 to-transparent text-primary-foreground text-xs md:text-sm p-3 pt-8 font-medium">
+                {g.caption}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+
     <section className="section">
       <div className="container-prose max-w-4xl">
         <div className="mb-10">
