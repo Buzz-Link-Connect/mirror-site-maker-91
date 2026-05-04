@@ -188,7 +188,7 @@ const SuburbPage = () => {
             </div>
             <h1 className="text-primary-foreground mb-5">Plumber in {suburb} {meta.postcode}</h1>
             <p className="text-lg text-primary-foreground/85 mb-6 max-w-xl">
-              Local, licensed plumbers servicing {suburb} and the {meta.region} area 24/7. From a dripping tap near {meta.landmark} to a flooded bathroom — on your doorstep fast, with fixed-price quotes and a workmanship guarantee.
+              {meta.intro}
             </p>
 
             <div className="flex flex-wrap gap-3 mb-7">
