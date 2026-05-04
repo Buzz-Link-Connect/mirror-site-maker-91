@@ -122,6 +122,38 @@ export const localBusinessSchema = {
   },
 };
 
+// ---------- Team / Organization Members ----------
+// Person entries for the team. Replace placeholder names with real ones for best SEO value.
+export const TEAM_MEMBERS: { name: string; jobTitle: string; description?: string }[] = [
+  { name: "Jordan O.", jobTitle: "Founder & Licensed Plumber", description: "Founder of J.O. Plumbing Australia. Victorian-licensed plumber and gas fitter serving Melbourne's eastern suburbs." },
+  { name: "Team Member", jobTitle: "Licensed Plumber", description: "Licensed Victorian plumber on the J.O. Plumbing team." },
+  { name: "Team Member", jobTitle: "Licensed Plumber", description: "Licensed Victorian plumber on the J.O. Plumbing team." },
+];
+
+export const teamSchema = (teamImageUrl: string) => ({
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${SITE.url}/#organization`,
+  name: SITE.name,
+  url: SITE.url,
+  logo: `${SITE.url}/og.jpg`,
+  image: teamImageUrl,
+  numberOfEmployees: { "@type": "QuantitativeValue", value: TEAM_MEMBERS.length },
+  employee: TEAM_MEMBERS.map((m) => ({
+    "@type": "Person",
+    name: m.name,
+    jobTitle: m.jobTitle,
+    description: m.description,
+    worksFor: { "@id": `${SITE.url}/#business` },
+    image: teamImageUrl,
+  })),
+  member: TEAM_MEMBERS.map((m) => ({
+    "@type": "Person",
+    name: m.name,
+    jobTitle: m.jobTitle,
+  })),
+});
+
 // ---------- FAQ ----------
 export const faqSchema = (faqs: { q: string; a: string }[]) => ({
   "@context": "https://schema.org",
