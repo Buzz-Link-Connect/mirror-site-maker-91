@@ -66,7 +66,7 @@ const Home = () => {
       title="Plumber Melbourne Eastern Suburbs | Honest Pricing | J.O. Plumbing"
       description="Straight-talking Melbourne plumbers. Fixed prices in writing before we start, same-day service, 24/7 emergencies. Blocked drains, burst pipes, gas, hot water across the eastern suburbs."
       path="/"
-      jsonLd={{ "@context": "https://schema.org", "@graph": [localBusinessSchema, faqSchema(FAQS)] }}
+      jsonLd={{ "@context": "https://schema.org", "@graph": [localBusinessSchema, faqSchema(FAQS), teamSchema(`${SITE.url}/team.jpg`)] }}
     />
 
     {/* HERO */}
