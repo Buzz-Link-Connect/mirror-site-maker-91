@@ -137,6 +137,47 @@ const Home = () => {
     {/* REVIEWS STRIP */}
     <ReviewsStrip />
 
+    {/* MEET THE TEAM */}
+    <section className="section">
+      <div className="container-prose">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+          <div className="relative order-2 lg:order-1">
+            <div className="absolute -inset-2 bg-gradient-to-br from-accent/30 to-primary/20 rounded-2xl blur-xl opacity-60" />
+            <img
+              src={teamPhoto}
+              alt="The J.O. Plumbing Australia team standing in front of their branded work van in Melbourne's eastern suburbs"
+              width={1480}
+              height={1110}
+              loading="lazy"
+              className="relative w-full h-auto rounded-2xl shadow-[var(--shadow-elevated)] border border-border object-cover"
+            />
+          </div>
+          <div className="order-1 lg:order-2">
+            <p className="eyebrow">Meet the team</p>
+            <h2 className="mb-4">Real local plumbers — not a faceless call centre</h2>
+            <p className="text-muted-foreground text-lg mb-6">
+              When you ring J.O. Plumbing, one of these blokes turns up at your door. Same team, same van, every job. Licensed, insured, and living right here in Melbourne's eastern suburbs.
+            </p>
+            <ul className="space-y-3 mb-7">
+              {[
+                "Fully licensed Victorian plumbers & gas fitters",
+                "Marked van, uniform, ID — you'll know exactly who's at the door",
+                "Family-run business with skin in the local community",
+              ].map((t) => (
+                <li key={t} className="flex items-start gap-3">
+                  <Check className="h-5 w-5 text-accent shrink-0 mt-0.5" />
+                  <span className="text-foreground">{t}</span>
+                </li>
+              ))}
+            </ul>
+            <Button asChild size="lg" variant="outline">
+              <Link to="/about">More about us<ArrowRight className="ml-2 h-4 w-4" /></Link>
+            </Button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     {/* PRICING — radical transparency */}
     <section className="section">
       <div className="container-prose max-w-4xl">
