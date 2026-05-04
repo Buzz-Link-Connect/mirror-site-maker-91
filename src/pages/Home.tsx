@@ -73,7 +73,21 @@ const FAQS = [
 
 const Home = () => {
   const [pulse, setPulse] = useState(false);
-  const [lightbox, setLightbox] = useState<typeof GALLERY[number] | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const lightbox = lightboxIndex !== null ? GALLERY[lightboxIndex] : null;
+  const touchStartX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
+  const showPrev = () => setLightboxIndex((i) => (i === null ? i : (i - 1 + GALLERY.length) % GALLERY.length));
+  const showNext = () => setLightboxIndex((i) => (i === null ? i : (i + 1) % GALLERY.length));
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft") showPrev();
+      if (e.key === "ArrowRight") showNext();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [lightboxIndex]);
   const triggerPulse = () => {
     setPulse(false);
     requestAnimationFrame(() => setPulse(true));
