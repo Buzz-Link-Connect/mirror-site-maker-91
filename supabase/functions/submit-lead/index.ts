@@ -35,7 +35,8 @@ async function postToBuzzLink(lead: z.infer<typeof LeadSchema>) {
   const [firstName, ...rest] = lead.name.split(" ");
   const lastName = rest.join(" ") || "-";
 
-  const tags = ["website-lead", "pricing-estimator"];
+  // "estimate-new" is the trigger tag for the BuzzLink workflow
+  const tags = ["website-lead", "pricing-estimator", "estimate-new"];
   if (lead.urgency === "emergency") tags.push("emergency");
   if (lead.service) tags.push(lead.service.toLowerCase().replace(/\s+/g, "-"));
 
