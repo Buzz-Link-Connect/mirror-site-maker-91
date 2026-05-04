@@ -111,9 +111,10 @@ const Home = () => (
           <div className="relative">
             <div className="absolute -inset-1 bg-gradient-to-br from-accent/40 to-primary-glow/30 rounded-2xl blur-lg opacity-70" />
             <div id="estimator" className="relative bg-card text-foreground rounded-2xl shadow-[var(--shadow-elevated)] border border-border overflow-hidden scroll-mt-24">
-              <div className="bg-gradient-to-r from-secondary to-card px-5 py-4 border-b border-border flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-accent" />
-                <p className="text-sm font-semibold text-foreground">Quick estimate — no obligation</p>
+              <div className="bg-gradient-to-r from-secondary to-card px-5 py-4 border-b border-border text-center">
+                <p className="text-[11px] font-semibold tracking-[0.15em] uppercase text-accent mb-1">60-sec instant estimate</p>
+                <h2 className="text-xl md:text-2xl font-bold text-foreground mb-1 leading-tight">Get your plumbing estimate</h2>
+                <p className="text-xs text-muted-foreground">Takes 30 seconds. No obligation.</p>
               </div>
               <div className="p-5">
                 <EstimateFunnel variant="compact" source="home-hero" />
