@@ -86,13 +86,16 @@ const SuburbPage = () => {
     },
   ];
 
+  // BreadcrumbList — gives Google a hierarchical trail to render in SERPs
+  // (Home › Service Areas › {Region} › {Suburb}). Each item has an absolute URL.
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
       { "@type": "ListItem", position: 2, name: "Service Areas", item: `${SITE.url}/areas` },
-      { "@type": "ListItem", position: 3, name: suburb, item: url },
+      { "@type": "ListItem", position: 3, name: `${meta.region} plumbers`, item: `${SITE.url}/areas#${slugify(meta.region)}` },
+      { "@type": "ListItem", position: 4, name: `${suburb} ${meta.postcode}`, item: url },
     ],
   };
 
