@@ -281,8 +281,11 @@ const SuburbPage = () => {
                 <span className="h-8 w-8 rounded-full bg-accent text-accent-foreground font-bold text-sm flex items-center justify-center">1</span>
                 <h3 className="text-xl m-0">The most common job in {suburb}</h3>
               </div>
+              <p className="text-muted-foreground leading-relaxed mb-3">
+                {meta.localNote}
+              </p>
               <p className="text-muted-foreground leading-relaxed">
-                Across the {meta.housing} of {suburb}, the call-out we see most often is <strong className="text-foreground">{meta.problem}</strong>. We carry the diagnostic gear (jetters, CCTV cameras, leak-detection equipment) on every van so we can identify the cause and fix it on the first visit — not book a follow-up.
+                <strong className="text-foreground">Local tip:</strong> {meta.tip}
               </p>
             </article>
 
