@@ -52,7 +52,14 @@ const FAQS = [
   },
 ];
 
-const Home = () => (
+const Home = () => {
+  const [pulse, setPulse] = useState(false);
+  const triggerPulse = () => {
+    setPulse(false);
+    requestAnimationFrame(() => setPulse(true));
+    setTimeout(() => setPulse(false), 1600);
+  };
+  return (
   <>
     <Seo
       title="Plumber Melbourne Eastern Suburbs | Honest Pricing | J.O. Plumbing"
