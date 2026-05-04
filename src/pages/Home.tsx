@@ -12,6 +12,7 @@ import { SITE, SERVICES } from "@/lib/site";
 import { faqSchema, localBusinessSchema } from "@/lib/seo";
 import { POSTS } from "./Blog";
 import hero from "@/assets/hero-plumber.jpg";
+import teamPhoto from "@/assets/team-jo-plumbing.jpg";
 
 const FAQS = [
   {
