@@ -114,7 +114,7 @@ const Home = () => (
               <div className="bg-gradient-to-r from-secondary to-card px-5 py-4 border-b border-border text-center">
                 <p className="text-[11px] font-semibold tracking-[0.15em] uppercase text-accent mb-1">60-sec instant estimate</p>
                 <h2 className="text-xl md:text-2xl font-bold text-foreground mb-1 leading-tight">Get your plumbing estimate</h2>
-                <p className="text-xs text-muted-foreground">Takes 30 seconds. No obligation.</p>
+                
               </div>
               <div className="p-5">
                 <EstimateFunnel variant="compact" source="home-hero" />
