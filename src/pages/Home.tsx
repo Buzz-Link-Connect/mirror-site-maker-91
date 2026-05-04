@@ -210,20 +210,46 @@ const Home = () => {
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {GALLERY.map((g) => (
             <figure key={g.src} className="group relative overflow-hidden rounded-xl border border-border bg-card shadow-[var(--shadow-card)]">
-              <img
-                src={g.src}
-                alt={g.alt}
-                loading="lazy"
-                className="w-full h-48 md:h-56 object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary/90 to-transparent text-primary-foreground text-xs md:text-sm p-3 pt-8 font-medium">
-                {g.caption}
-              </figcaption>
+              <button
+                type="button"
+                onClick={() => setLightbox(g)}
+                className="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                aria-label={`View larger: ${g.caption}`}
+              >
+                <img
+                  src={g.src}
+                  alt={g.alt}
+                  loading="lazy"
+                  className="w-full h-48 md:h-56 object-cover group-hover:scale-105 transition-transform duration-500 cursor-zoom-in"
+                />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary/90 to-transparent text-primary-foreground text-xs md:text-sm p-3 pt-8 font-medium pointer-events-none">
+                  {g.caption}
+                </figcaption>
+              </button>
             </figure>
           ))}
         </div>
       </div>
     </section>
+
+    <Dialog open={!!lightbox} onOpenChange={(o) => !o && setLightbox(null)}>
+      <DialogContent className="max-w-5xl p-0 bg-background border-border overflow-hidden">
+        {lightbox && (
+          <>
+            <DialogTitle className="sr-only">{lightbox.caption}</DialogTitle>
+            <DialogDescription className="sr-only">{lightbox.alt}</DialogDescription>
+            <img
+              src={lightbox.src}
+              alt={lightbox.alt}
+              className="w-full max-h-[80vh] object-contain bg-black"
+            />
+            <div className="p-4 text-sm md:text-base text-foreground">
+              {lightbox.caption}
+            </div>
+          </>
+        )}
+      </DialogContent>
+    </Dialog>
 
 
     <section className="section">
