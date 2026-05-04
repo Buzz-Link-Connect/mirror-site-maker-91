@@ -96,13 +96,16 @@
   }
 }
 
-/* Push LeadConnector chat widget above mobile sticky call bar */
+/* Lift LeadConnector chat widget above mobile sticky call bar */
 @media (max-width: 1023px) {
-  lc-live-chat,
-  #lc-live-chat,
-  .lc-live-chat,
-  [class*="lc-widget"],
-  [id^="lc_chat"] {
-    bottom: 80px !important;
+  chat-widget {
+    --widget-bottom-offset: 72px;
+    bottom: 72px !important;
+  }
+  chat-widget > div,
+  chat-widget * [class*="launcher"],
+  chat-widget * [class*="prompt"] {
+    margin-bottom: 72px !important;
   }
 }
+
