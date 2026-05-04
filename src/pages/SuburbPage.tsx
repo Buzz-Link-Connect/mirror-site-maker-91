@@ -151,9 +151,11 @@ const SuburbPage = () => {
         path={`/areas/${slug}`}
         canonical={url}
         keywords={keywords}
-        ogTitle={`Plumber in ${suburb} ${meta.postcode} — ${SITE.shortName}`}
+        ogTitle={title}
         ogDescription={description}
         ogType="business.business"
+        ogSiteName={SITE.name}
+        ogLocale="en_AU"
         ogImage={ogImage}
         jsonLd={{
           "@context": "https://schema.org",
