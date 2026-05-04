@@ -23,7 +23,123 @@ const LeadSchema = z.object({
 const BUZZLINK_BASE = "https://services.leadconnectorhq.com";
 const BUZZLINK_VERSION = "2021-07-28";
 
-async function postToBuzzLink(lead: z.infer<typeof LeadSchema>) {
+type Lead = z.infer<typeof LeadSchema>;
+
+const BASE_PRICING: Record<string, [number, number]> = {
+  "Blocked drain": [220, 480],
+  "CCTV inspection": [280, 450],
+  "Drain relining": [2200, 6500],
+  "Burst pipe": [320, 850],
+  "Leak detection": [350, 650],
+  "Gas repair": [240, 580],
+  "Gas installation": [380, 1400],
+  "Leaking tap/toilet": [180, 380],
+  Other: [180, 550],
+};
+
+const URGENCY_LABELS: Record<string, string> = {
+  emergency: "Emergency — now",
+  today: "Today / same-day",
+  week: "This week",
+  quote: "Just a quote",
+};
+
+function calculateIndicativeRange(lead: Lead) {
+  const base = BASE_PRICING[lead.service || "Other"];
+  if (!base) return "";
+
+  let [low, high] = base;
+  const answers = lead.answers || {};
+
+  if (lead.service === "Blocked drain") {
+    if (answers.fixture === "Outside drain") { low *= 1.2; high *= 1.4; }
+    if (answers.fixture === "Multiple") { low *= 1.5; high *= 1.6; }
+    if (answers.water_backup === "Yes") { low *= 1.15; high *= 1.25; }
+  }
+  if (lead.service === "Drain relining") {
+    if (answers.length === "5-15m") { low *= 1.4; high *= 1.5; }
+    if (answers.length === "15m+") { low *= 1.8; high *= 2.2; }
+  }
+  if (lead.service === "Burst pipe") {
+    if (answers.location === "Wall/Ceiling") { low *= 1.3; high *= 1.5; }
+    if (answers.location === "Under floor") { low *= 1.4; high *= 1.7; }
+  }
+  if (lead.service === "Gas installation") {
+    if (answers.appliance === "Gas hot water") { low *= 1.2; high *= 1.4; }
+    if (answers.appliance === "New line") { low *= 1.5; high *= 1.8; }
+  }
+
+  if (lead.property === "Commercial") { low *= 1.25; high *= 1.35; }
+  if (lead.property === "Apartment" || lead.property === "Strata") { low *= 1.05; high *= 1.15; }
+
+  if (lead.urgency === "emergency") { low += 120; high += 180; }
+  else if (lead.urgency === "today") { low += 40; high += 80; }
+
+  const round = (n: number) => Math.round(n / 10) * 10;
+  return `$${round(low).toLocaleString("en-AU")} – $${round(high).toLocaleString("en-AU")} AUD`;
+}
+
+function formatAnswers(answers: Lead["answers"]) {
+  return Object.entries(answers || {})
+    .map(([k, v]) => `${k.replace(/_/g, " ")}: ${v}`)
+    .join("\n");
+}
+
+function normalizeFieldName(value = "") {
+  return value.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+function findCustomFieldId(fields: any[], candidates: string[]) {
+  const normalizedCandidates = candidates.map(normalizeFieldName);
+  for (const field of fields) {
+    const searchable = [field?.name, field?.fieldKey, field?.key, field?.label, field?.placeholder]
+      .filter(Boolean)
+      .map((value) => normalizeFieldName(String(value)));
+    if (searchable.some((value) => normalizedCandidates.some((candidate) => (
+      value === candidate || value.endsWith(candidate) || value.includes(candidate)
+    )))) {
+      return field.id;
+    }
+  }
+  return undefined;
+}
+
+async function buildBuzzLinkCustomFields(apiKey: string, locationId: string, lead: Lead) {
+  const res = await fetch(`${BUZZLINK_BASE}/locations/${locationId}/customFields`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      Version: BUZZLINK_VERSION,
+      Accept: "application/json",
+    },
+  });
+
+  if (!res.ok) {
+    console.error(`BuzzLink custom field lookup failed [${res.status}]: ${await res.text()}`);
+    return [];
+  }
+
+  const json = await res.json();
+  const fields = json?.customFields || json?.fields || [];
+  const answersText = formatAnswers(lead.answers);
+  const values = [
+    { candidates: ["suburb"], value: lead.suburb },
+    { candidates: ["service", "job service", "plumbing service"], value: lead.service },
+    { candidates: ["urgency"], value: URGENCY_LABELS[lead.urgency] || lead.urgency },
+    { candidates: ["property", "property type"], value: lead.property },
+    { candidates: ["indicative range", "estimate range", "price range", "estimated price"], value: calculateIndicativeRange(lead) },
+    { candidates: ["answers", "estimate answers", "job details"], value: answersText },
+  ];
+
+  return values
+    .map(({ candidates, value }) => {
+      const id = findCustomFieldId(fields, candidates);
+      return id && value ? { id, field_value: value } : null;
+    })
+    .filter(Boolean);
+}
+
+async function postToBuzzLink(lead: Lead) {
   const apiKey = Deno.env.get("BUZZLINK_API_KEY");
   const locationId = Deno.env.get("BUZZLINK_LOCATION_ID");
   const workflowId = Deno.env.get("BUZZLINK_WORKFLOW_ID"); // optional
@@ -41,14 +157,14 @@ async function postToBuzzLink(lead: z.infer<typeof LeadSchema>) {
   if (lead.service) tags.push(lead.service.toLowerCase().replace(/\s+/g, "-"));
 
   // Build a readable note from all answers
-  const answersText = Object.entries(lead.answers || {})
-    .map(([k, v]) => `${k}: ${v}`)
-    .join("\n");
+  const answersText = formatAnswers(lead.answers);
+  const customFields = await buildBuzzLinkCustomFields(apiKey, locationId, lead);
   const fullNote = [
     `Service: ${lead.service}`,
     `Property: ${lead.property}`,
-    `Urgency: ${lead.urgency}`,
+    `Urgency: ${URGENCY_LABELS[lead.urgency] || lead.urgency}`,
     `Suburb: ${lead.suburb}`,
+    `Indicative range: ${calculateIndicativeRange(lead)}`,
     answersText ? `\nDetails:\n${answersText}` : "",
     lead.message ? `\nNotes:\n${lead.message}` : "",
   ].filter(Boolean).join("\n");
@@ -67,6 +183,7 @@ async function postToBuzzLink(lead: z.infer<typeof LeadSchema>) {
     country: "AU",
     source: lead.source,
     tags,
+    ...(customFields.length ? { customFields } : {}),
   };
 
   const upsertRes = await fetch(`${BUZZLINK_BASE}/contacts/upsert`, {
@@ -88,8 +205,10 @@ async function postToBuzzLink(lead: z.infer<typeof LeadSchema>) {
   const contactId = upsertJson?.contact?.id || upsertJson?.id;
   if (!contactId) throw new Error("No contact id returned from BuzzLink");
 
+  console.log(`BuzzLink contact upserted: ${contactId}; custom fields sent: ${customFields.length}`);
+
   // 2. Add a note with the full estimate details
-  await fetch(`${BUZZLINK_BASE}/contacts/${contactId}/notes`, {
+  const noteRes = await fetch(`${BUZZLINK_BASE}/contacts/${contactId}/notes`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${apiKey}`,
@@ -97,8 +216,9 @@ async function postToBuzzLink(lead: z.infer<typeof LeadSchema>) {
       "Content-Type": "application/json",
       Accept: "application/json",
     },
-    body: JSON.stringify({ body: fullNote, userId: contactId }),
-  }).catch((e) => console.error("Note add failed:", e));
+    body: JSON.stringify({ body: fullNote }),
+  });
+  if (!noteRes.ok) console.error(`Note add failed [${noteRes.status}]: ${await noteRes.text()}`);
 
   // Workflow is auto-triggered by the "estimate-new" tag added above.
   // No explicit workflow API call needed.
