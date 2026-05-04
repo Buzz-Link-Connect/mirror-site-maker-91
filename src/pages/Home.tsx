@@ -465,6 +465,7 @@ const Home = () => {
       subtitle="One phone call, a fixed price you agree to before we start, and it's sorted today. Local plumbers on the road across Melbourne's eastern suburbs, 24/7."
     />
   </>
-);
+  );
+};
 
 export default Home;
