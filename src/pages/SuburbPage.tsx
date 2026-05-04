@@ -334,10 +334,10 @@ const SuburbPage = () => {
                     const m = SUBURB_META[s];
                     if (!m) return null;
                     const phrasings = [
-                      `${m.name} ${m.postcode} plumbers — local help with ${m.problem}`,
-                      `Plumber in ${m.name} for ${m.problem} near ${m.landmark}`,
-                      `Licensed plumbing in ${m.name} ${m.postcode} — ${m.housing}`,
-                      `Same-day ${m.name} plumber covering ${m.problem}`,
+                      `From ${suburb}: ${m.name} ${m.postcode} plumbers — local help with ${m.problem}`,
+                      `${suburb} to ${m.name}: plumber for ${m.problem} near ${m.landmark}`,
+                      `${suburb} team in ${m.name} ${m.postcode} — licensed work on ${m.housing}`,
+                      `${suburb}-based same-day ${m.name} plumber covering ${m.problem}`,
                     ];
                     return (
                       <li key={s} className="flex gap-2.5 text-muted-foreground">
@@ -352,7 +352,7 @@ const SuburbPage = () => {
                     const m = SUBURB_META[s];
                     if (!m) return null;
                     const phrasings = [
-                      `Also serving ${m.name} ${m.postcode} for ${m.problem}`,
+                      `${suburb} crew also serving ${m.name} ${m.postcode} for ${m.problem}`,
                       `${m.name} plumbing — ${m.region} response from the ${suburb} team`,
                     ];
                     return (
@@ -510,10 +510,10 @@ const SuburbPage = () => {
                 const m = SUBURB_META[s];
                 if (!m) return null;
                 const anchors = [
-                  `Plumber ${m.name} ${m.postcode} — ${m.problem}`,
-                  `${m.name} emergency plumbing near ${m.landmark}`,
-                  `Local ${m.name} plumber for ${m.housing}`,
-                  `${m.name} ${m.postcode} blocked drains, gas & burst pipes`,
+                  `${suburb} → ${m.name} ${m.postcode}: plumber for ${m.problem}`,
+                  `${suburb} dispatch to ${m.name} — emergency plumbing near ${m.landmark}`,
+                  `Local ${m.name} plumber from our ${suburb} run — ${m.housing}`,
+                  `${suburb} & ${m.name} ${m.postcode} — blocked drains, gas & burst pipes`,
                 ];
                 return (
                   <Link
@@ -538,10 +538,10 @@ const SuburbPage = () => {
                   {otherNearby.map((s, i) => {
                     const m = SUBURB_META[s];
                     const anchorOptions = [
-                      `${s} plumber`,
-                      `Plumbing ${s} ${m?.postcode ?? ""}`.trim(),
-                      `${s} same-day plumbing`,
-                      `Licensed plumber in ${s}`,
+                      `${s} plumber from ${suburb}`,
+                      `Plumbing ${s} ${m?.postcode ?? ""} (via ${suburb})`.replace(/\s+/g, " ").trim(),
+                      `${s} same-day plumbing — ${suburb} team`,
+                      `Licensed plumber in ${s} (${suburb} dispatch)`,
                     ];
                     return (
                       <Link key={s} to={`/areas/${slugify(s)}`} className="px-3 py-1.5 bg-background rounded-full text-sm text-muted-foreground hover:text-accent transition-colors">
