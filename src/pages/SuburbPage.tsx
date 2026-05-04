@@ -48,7 +48,10 @@ const SuburbPage = () => {
     : ogFallback;
 
   const title = `Plumber ${suburb} ${meta.postcode} | 24/7 Local Plumbing | ${SITE.shortName}`;
-  const description = `Licensed plumber in ${suburb} ${meta.postcode}. Local same-day service for ${meta.problem}, blocked drains, burst pipes, gas and leak detection. Fixed-price quotes, ${SITE.phoneDisplay}.`;
+  // Unique description per suburb — first sentence pulls from the hand-written intro
+  // so each page has a meaningfully different meta description for SEO.
+  const introShort = meta.intro.length > 110 ? meta.intro.slice(0, 107).trimEnd() + "…" : meta.intro;
+  const description = `${introShort} Local same-day service for ${meta.problem} in ${suburb} ${meta.postcode}. Fixed-price quotes, ${SITE.phoneDisplay}.`;
   const keywords = [
     `plumber ${suburb}`,
     `plumber ${suburb} ${meta.postcode}`,
