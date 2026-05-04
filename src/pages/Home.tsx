@@ -5,6 +5,7 @@ import { Seo } from "@/components/Seo";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
 import { ProblemSelector } from "@/components/ProblemSelector";
+import { EstimateFunnel } from "@/components/EstimateFunnel";
 import { ReviewsStrip } from "@/components/Reviews";
 import { SITE, SERVICES } from "@/lib/site";
 import { faqSchema, localBusinessSchema } from "@/lib/seo";
@@ -113,58 +114,15 @@ const Home = () => (
             </div>
           </div>
 
-          {/* RIGHT — mini estimate tool (seamless handoff to /estimate) */}
+          {/* RIGHT — full estimator, embedded (no redirect) */}
           <div className="bg-card text-foreground rounded-2xl shadow-[var(--shadow-elevated)] border border-border overflow-hidden">
             <div className="bg-secondary px-6 py-4 border-b border-border">
               <p className="text-sm font-semibold text-accent">Want an idea of cost before you call?</p>
-              <p className="text-xs text-muted-foreground mt-1">Three quick questions. We'll pick up where you leave off.</p>
+              <p className="text-xs text-muted-foreground mt-1">Quick guided estimator. No obligation, no spam.</p>
             </div>
-            <form
-              className="p-6 space-y-4"
-              onSubmit={(e) => {
-                e.preventDefault();
-                const data = new FormData(e.currentTarget);
-                const params = new URLSearchParams();
-                data.forEach((v, k) => { if (v) params.set(k, String(v)); });
-                window.location.href = `/estimate?${params.toString()}`;
-              }}
-            >
-              <div>
-                <label htmlFor="service" className="block text-sm font-medium mb-1.5">What's the problem?</label>
-                <select id="service" name="service" required defaultValue="" className="w-full h-11 rounded-md border border-input bg-background px-3 text-sm">
-                  <option value="" disabled>Select a problem…</option>
-                  <option value="Blocked drain">Blocked drain or toilet</option>
-                  <option value="Burst pipe">Burst pipe</option>
-                  <option value="Leak detection">Hidden water leak</option>
-                  <option value="Leaking tap/toilet">Leaking tap or toilet</option>
-                  <option value="Gas repair">Gas repair / leak</option>
-                  <option value="Gas installation">Gas installation</option>
-                  <option value="CCTV inspection">CCTV camera inspection</option>
-                  <option value="Drain relining">Drain relining</option>
-                  <option value="Other">Something else</option>
-                </select>
-              </div>
-              <div>
-                <label htmlFor="urgency" className="block text-sm font-medium mb-1.5">How urgent?</label>
-                <select id="urgency" name="urgency" required defaultValue="" className="w-full h-11 rounded-md border border-input bg-background px-3 text-sm">
-                  <option value="" disabled>Select urgency…</option>
-                  <option value="emergency">Emergency — now</option>
-                  <option value="today">Today / same-day</option>
-                  <option value="week">This week</option>
-                  <option value="quote">Just a quote</option>
-                </select>
-              </div>
-              <div>
-                <label htmlFor="suburb" className="block text-sm font-medium mb-1.5">Suburb or postcode</label>
-                <input id="suburb" name="suburb" type="text" placeholder="e.g. Box Hill or 3128" required className="w-full h-11 rounded-md border border-input bg-background px-3 text-sm" />
-              </div>
-              <Button type="submit" size="lg" className="w-full bg-accent hover:bg-accent/90 h-12 text-base">
-                See Rough Pricing <ArrowRight className="ml-1 h-4 w-4" />
-              </Button>
-              <p className="text-xs text-muted-foreground text-center leading-relaxed">
-                Just a rough guide — we always confirm a fixed price in writing before any work starts.
-              </p>
-            </form>
+            <div className="p-6">
+              <EstimateFunnel variant="compact" source="home-hero" />
+            </div>
           </div>
         </div>
       </div>
