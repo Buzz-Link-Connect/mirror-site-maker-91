@@ -255,6 +255,9 @@ export const EstimateFunnel = ({ variant = "page", source = "estimate-funnel" }:
               ${est.low.toLocaleString()} – ${est.high.toLocaleString()}
             </p>
             <p className="text-sm text-muted-foreground mt-2">{est.label} · {property}{urgency === "emergency" ? " · after-hours callout included" : ""}</p>
+            <p className="text-xs text-muted-foreground/90 mt-4 pt-3 border-t border-accent/20 leading-relaxed">
+              <strong className="text-foreground">This is an estimate, not a final quote.</strong> Actual pricing depends on on-site conditions. A licensed plumber will inspect the job and confirm a <strong className="text-foreground">fixed price in writing before any work starts</strong> — you're never charged more than agreed.
+            </p>
           </div>
         )}
 
