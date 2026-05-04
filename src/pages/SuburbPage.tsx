@@ -505,22 +505,50 @@ const SuburbPage = () => {
             <p className="text-muted-foreground mb-6 max-w-3xl">
               {SITE.shortName} services every suburb across {meta.region} — same local team, same upfront pricing. If you're near {suburb}, we're already in your neighbourhood.
             </p>
-            <div className="flex flex-wrap gap-2">
-              {sameRegion.map((s) => (
-                <Link key={s} to={`/areas/${slugify(s)}`} className="px-4 py-2 bg-card border border-border rounded-full text-sm font-medium hover:border-accent hover:text-accent transition-colors">
-                  {s} {SUBURB_META[s]?.postcode}
-                </Link>
-              ))}
+            <div className="grid sm:grid-cols-2 gap-3">
+              {sameRegion.map((s, i) => {
+                const m = SUBURB_META[s];
+                if (!m) return null;
+                const anchors = [
+                  `Plumber ${m.name} ${m.postcode} — ${m.problem}`,
+                  `${m.name} emergency plumbing near ${m.landmark}`,
+                  `Local ${m.name} plumber for ${m.housing}`,
+                  `${m.name} ${m.postcode} blocked drains, gas & burst pipes`,
+                ];
+                return (
+                  <Link
+                    key={s}
+                    to={`/areas/${slugify(s)}`}
+                    className="group bg-card border border-border rounded-lg p-4 hover:border-accent hover:shadow-[var(--shadow-card)] transition-all"
+                  >
+                    <p className="font-semibold text-primary group-hover:text-accent transition-colors text-sm leading-snug">
+                      {anchors[i % anchors.length]}
+                    </p>
+                    <p className="text-xs text-muted-foreground mt-1">
+                      {m.region} · {m.postcode}
+                    </p>
+                  </Link>
+                );
+              })}
             </div>
             {otherNearby.length > 0 && (
               <>
-                <h3 className="mt-10 mb-3 text-base text-muted-foreground font-medium">Other nearby suburbs</h3>
+                <h3 className="mt-10 mb-3 text-base text-muted-foreground font-medium">Other nearby suburbs we service from {suburb}</h3>
                 <div className="flex flex-wrap gap-2">
-                  {otherNearby.map((s) => (
-                    <Link key={s} to={`/areas/${slugify(s)}`} className="px-3 py-1.5 bg-background rounded-full text-sm text-muted-foreground hover:text-accent transition-colors">
-                      {s}
-                    </Link>
-                  ))}
+                  {otherNearby.map((s, i) => {
+                    const m = SUBURB_META[s];
+                    const anchorOptions = [
+                      `${s} plumber`,
+                      `Plumbing ${s} ${m?.postcode ?? ""}`.trim(),
+                      `${s} same-day plumbing`,
+                      `Licensed plumber in ${s}`,
+                    ];
+                    return (
+                      <Link key={s} to={`/areas/${slugify(s)}`} className="px-3 py-1.5 bg-background rounded-full text-sm text-muted-foreground hover:text-accent transition-colors">
+                        {anchorOptions[i % anchorOptions.length]}
+                      </Link>
+                    );
+                  })}
                 </div>
               </>
             )}
