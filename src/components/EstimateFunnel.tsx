@@ -237,17 +237,37 @@ export const EstimateFunnel = ({ variant = "page", source = "estimate-funnel" }:
   };
 
   if (done) {
+    const est = calcEstimate(service, branchAnswers, property, urgency);
     return (
-      <div className="text-center py-6">
-        <div className="h-14 w-14 rounded-full bg-success/10 text-success mx-auto flex items-center justify-center mb-4">
-          <Check className="h-7 w-7" />
+      <div className="py-2">
+        <div className="text-center mb-5">
+          <div className="h-14 w-14 rounded-full bg-success/10 text-success mx-auto flex items-center justify-center mb-4">
+            <Check className="h-7 w-7" />
+          </div>
+          <h3 className="mb-2">Here's your estimate</h3>
+          <p className="text-muted-foreground text-sm">Based on your answers — confirmed in writing before any work starts.</p>
         </div>
-        <h3 className="mb-3">Got it — we're on the way</h3>
-        <p className="text-muted-foreground mb-6 text-sm">
-          A licensed plumber will be in touch shortly. For an emergency right now, please call.
-        </p>
-        <Button asChild size="lg" className="bg-accent hover:bg-accent/90">
-          <a href={`tel:${SITE.phone.replace(/\s/g, "")}`}><Phone className="mr-2 h-4 w-4" />Call {SITE.phoneDisplay}</a>
+
+        {est && (
+          <div className="rounded-2xl border-2 border-accent/30 bg-accent/5 p-6 text-center mb-5">
+            <p className="text-xs uppercase tracking-wide text-muted-foreground mb-1">Estimated price range</p>
+            <p className="text-3xl sm:text-4xl font-bold text-accent">
+              ${est.low.toLocaleString()} – ${est.high.toLocaleString()}
+            </p>
+            <p className="text-sm text-muted-foreground mt-2">{est.label} · {property}{urgency === "emergency" ? " · after-hours callout included" : ""}</p>
+          </div>
+        )}
+
+        <div className="rounded-xl bg-muted/40 p-4 text-sm text-muted-foreground mb-5 flex gap-3">
+          <ShieldCheck className="h-5 w-5 text-accent shrink-0 mt-0.5" />
+          <div>
+            <p className="font-medium text-foreground mb-1">No surprises guarantee</p>
+            We've sent a copy to {details.email}. A licensed plumber will call you shortly to confirm a fixed price before any work starts. You're under no obligation.
+          </div>
+        </div>
+
+        <Button asChild size="lg" className="w-full bg-accent hover:bg-accent/90">
+          <a href={`tel:${SITE.phone.replace(/\s/g, "")}`}><Phone className="mr-2 h-4 w-4" />Call {SITE.phoneDisplay} to lock it in</a>
         </Button>
       </div>
     );
