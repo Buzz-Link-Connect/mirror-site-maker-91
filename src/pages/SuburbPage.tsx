@@ -18,6 +18,7 @@ import { SITE, SUBURBS, SERVICES } from "@/lib/site";
 import { SUBURB_META } from "@/lib/suburbs";
 import { faqSchema, localBusinessSchema } from "@/lib/seo";
 import { buildSuburbSeo } from "@/lib/suburbSeo";
+import { SUBURB_GEO } from "@/lib/suburbGeo";
 
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
