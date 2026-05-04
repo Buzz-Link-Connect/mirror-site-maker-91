@@ -117,8 +117,8 @@ const Home = () => {
 
           {/* RIGHT — full estimator, embedded (no redirect) */}
           <div className="relative">
-            <div className="absolute -inset-1 bg-gradient-to-br from-accent/40 to-primary-glow/30 rounded-2xl blur-lg opacity-70" />
-            <div id="estimator" className="relative bg-card text-foreground rounded-2xl shadow-[var(--shadow-elevated)] border border-border overflow-hidden scroll-mt-24">
+            <div className={`absolute -inset-1 bg-gradient-to-br from-accent/40 to-primary-glow/30 rounded-2xl blur-lg opacity-70 transition-opacity ${pulse ? "opacity-100 animate-pulse" : ""}`} />
+            <div id="estimator" className={`relative bg-card text-foreground rounded-2xl shadow-[var(--shadow-elevated)] border overflow-hidden scroll-mt-24 transition-all duration-300 ${pulse ? "border-accent ring-4 ring-accent/40 animate-[pulse-highlight_1.5s_ease-out]" : "border-border"}`}>
               <div className="bg-gradient-to-r from-secondary to-card px-5 py-4 border-b border-border text-center">
                 <p className="text-[11px] font-semibold tracking-[0.15em] uppercase text-accent mb-1">60-sec instant estimate</p>
                 <h2 className="text-xl md:text-2xl font-bold text-foreground mb-1 leading-tight">Get your plumbing estimate</h2>
