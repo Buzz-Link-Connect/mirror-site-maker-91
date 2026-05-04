@@ -97,11 +97,21 @@
 }
 
 /* Lift LeadConnector chat widget above mobile sticky call bar */
+chat-widget {
+  display: block;
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  z-index: 30;
+}
 @media (max-width: 1023px) {
   chat-widget {
-    transform: translateY(-72px);
+    bottom: 72px;
   }
 }
+
 
 
 
