@@ -17,6 +17,7 @@ import { ReviewsWidget } from "@/components/ReviewsWidget";
 import { SITE, SUBURBS, SERVICES } from "@/lib/site";
 import { SUBURB_META } from "@/lib/suburbs";
 import { faqSchema, localBusinessSchema } from "@/lib/seo";
+import { buildSuburbSeo } from "@/lib/suburbSeo";
 
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
