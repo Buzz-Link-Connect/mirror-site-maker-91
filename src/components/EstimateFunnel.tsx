@@ -371,7 +371,11 @@ export const EstimateFunnel = ({ variant = "page", source = "estimate-funnel" }:
       toast.error("Couldn't submit. Please call us instead.");
       return;
     }
-    setDone(true);
+    setCalculating(true);
+    setTimeout(() => {
+      setCalculating(false);
+      setDone(true);
+    }, 1400);
   };
 
   if (done) {
