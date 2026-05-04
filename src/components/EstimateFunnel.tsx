@@ -354,7 +354,7 @@ export const EstimateFunnel = ({ variant = "page", source = "estimate-funnel" }:
         </div>
         <Button onClick={submit} disabled={loading} size="lg" className="w-full mt-5 bg-accent hover:bg-accent/90">
           {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-          Send my estimate request
+          Show my instant estimate
         </Button>
       </div>
     );
