@@ -341,6 +341,7 @@ export const EstimateFunnel = ({ variant = "page", source = "estimate-funnel" }:
   const [urgency, setUrgency] = useState(URGENCY.find((u) => u.value === prefUrgency)?.value || "");
   const [details, setDetails] = useState({ name: "", email: "", phone: "", suburb: prefSuburb, message: "" });
   const [loading, setLoading] = useState(false);
+  const [calculating, setCalculating] = useState(false);
   const [done, setDone] = useState(false);
 
   const branchQuestions = useMemo(() => (service ? BRANCHES[service] || [] : []), [service]);
@@ -370,15 +371,33 @@ export const EstimateFunnel = ({ variant = "page", source = "estimate-funnel" }:
       toast.error("Couldn't submit. Please call us instead.");
       return;
     }
-    setDone(true);
+    setCalculating(true);
+    setTimeout(() => {
+      setCalculating(false);
+      setDone(true);
+    }, 1400);
   };
+
+  if (calculating) {
+    return (
+      <div className="py-12 flex flex-col items-center justify-center text-center animate-fade-in">
+        <div className="relative h-20 w-20 mb-6">
+          <div className="absolute inset-0 rounded-full border-4 border-accent/20" />
+          <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-accent animate-spin" />
+          <div className="absolute inset-0 rounded-full bg-accent/10 animate-ping" />
+        </div>
+        <h3 className="mb-2">Calculating your estimate…</h3>
+        <p className="text-sm text-muted-foreground max-w-xs">Crunching the numbers based on your job details.</p>
+      </div>
+    );
+  }
 
   if (done) {
     const est = calcEstimate(service, branchAnswers, property, urgency);
     return (
-      <div className="py-2">
+      <div className="py-2 animate-fade-in">
         <div className="text-center mb-5">
-          <div className="h-14 w-14 rounded-full bg-success/10 text-success mx-auto flex items-center justify-center mb-4">
+          <div className="h-14 w-14 rounded-full bg-success/10 text-success mx-auto flex items-center justify-center mb-4 animate-scale-in">
             <Check className="h-7 w-7" />
           </div>
           <h3 className="mb-2">Here's your estimate</h3>
