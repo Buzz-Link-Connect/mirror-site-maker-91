@@ -108,12 +108,16 @@ const Home = () => (
           </div>
 
           {/* RIGHT — full estimator, embedded (no redirect) */}
-          <div id="estimator" className="bg-card text-foreground rounded-2xl shadow-[var(--shadow-elevated)] border border-border overflow-hidden scroll-mt-24">
-            <div className="bg-secondary px-5 py-3 border-b border-border">
-              <p className="text-sm font-semibold text-accent">Quick estimate — no obligation</p>
-            </div>
-            <div className="p-5">
-              <EstimateFunnel variant="compact" source="home-hero" />
+          <div className="relative">
+            <div className="absolute -inset-1 bg-gradient-to-br from-accent/40 to-primary-glow/30 rounded-2xl blur-lg opacity-70" />
+            <div id="estimator" className="relative bg-card text-foreground rounded-2xl shadow-[var(--shadow-elevated)] border border-border overflow-hidden scroll-mt-24">
+              <div className="bg-gradient-to-r from-secondary to-card px-5 py-4 border-b border-border flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-accent" />
+                <p className="text-sm font-semibold text-foreground">Quick estimate — no obligation</p>
+              </div>
+              <div className="p-5">
+                <EstimateFunnel variant="compact" source="home-hero" />
+              </div>
             </div>
           </div>
         </div>
