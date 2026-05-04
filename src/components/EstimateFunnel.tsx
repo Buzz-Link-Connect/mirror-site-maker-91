@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { z } from "zod";
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowLeft, Check, Loader2, Phone, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Check, Download, Loader2, Phone, ShieldCheck } from "lucide-react";
+import jsPDF from "jspdf";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -186,6 +187,142 @@ const calcEstimate = (
   return { low: round(low), high: round(high), label: service };
 };
 
+const downloadEstimatePdf = ({
+  est,
+  service,
+  property,
+  urgency,
+  answers,
+  details,
+}: {
+  est: { low: number; high: number; label: string } | null;
+  service: string;
+  property: string;
+  urgency: string;
+  answers: Record<string, string>;
+  details: { name: string; email: string; phone: string; suburb: string; message: string };
+}) => {
+  const doc = new jsPDF({ unit: "pt", format: "a4" });
+  const pageW = doc.internal.pageSize.getWidth();
+  const margin = 48;
+  let y = margin;
+
+  doc.setFillColor(15, 76, 117);
+  doc.rect(0, 0, pageW, 90, "F");
+  doc.setTextColor(255, 255, 255);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(20);
+  doc.text(SITE.name || "JO Plumbing Australia", margin, 45);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(11);
+  doc.text("Instant Plumbing Estimate", margin, 65);
+  doc.text(
+    new Date().toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" }),
+    pageW - margin,
+    65,
+    { align: "right" },
+  );
+
+  y = 130;
+  doc.setTextColor(20, 20, 20);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(14);
+  doc.text(`Hi ${details.name || "there"},`, margin, y);
+  y += 22;
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(11);
+  const intro = doc.splitTextToSize(
+    "Thanks for using our instant estimator. Below is your estimated price range based on the answers you provided.",
+    pageW - margin * 2,
+  );
+  doc.text(intro, margin, y);
+  y += intro.length * 14 + 18;
+
+  if (est) {
+    doc.setDrawColor(15, 76, 117);
+    doc.setFillColor(240, 248, 252);
+    doc.roundedRect(margin, y, pageW - margin * 2, 110, 8, 8, "FD");
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(10);
+    doc.setTextColor(90, 90, 90);
+    doc.text("ESTIMATED PRICE RANGE", margin + 18, y + 26);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(24);
+    doc.setTextColor(15, 76, 117);
+    doc.text(`$${est.low.toLocaleString()} - $${est.high.toLocaleString()} AUD`, margin + 18, y + 60);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(10);
+    doc.setTextColor(80, 80, 80);
+    doc.text(
+      `${est.label} | ${property}${urgency === "emergency" ? " | after-hours callout included" : ""}`,
+      margin + 18,
+      y + 84,
+    );
+    y += 130;
+  }
+
+  doc.setTextColor(20, 20, 20);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(12);
+  doc.text("Your details", margin, y);
+  y += 18;
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(11);
+  const rows: [string, string][] = [
+    ["Name", details.name],
+    ["Phone", details.phone],
+    ["Email", details.email],
+    ["Suburb", details.suburb],
+    ["Service", service],
+    ["Property", property],
+    ["Urgency", urgency],
+    ...Object.entries(answers).map(([k, v]) => [k.replace(/_/g, " "), v] as [string, string]),
+  ];
+  rows.forEach(([k, v]) => {
+    if (!v) return;
+    doc.setTextColor(110, 110, 110);
+    doc.text(`${k.charAt(0).toUpperCase() + k.slice(1)}:`, margin, y);
+    doc.setTextColor(20, 20, 20);
+    doc.text(String(v), margin + 110, y);
+    y += 16;
+  });
+
+  if (details.message) {
+    y += 6;
+    doc.setTextColor(110, 110, 110);
+    doc.text("Notes:", margin, y);
+    y += 14;
+    doc.setTextColor(20, 20, 20);
+    const notes = doc.splitTextToSize(details.message, pageW - margin * 2);
+    doc.text(notes, margin, y);
+    y += notes.length * 14;
+  }
+
+  y += 18;
+  doc.setFillColor(252, 247, 232);
+  doc.setDrawColor(230, 200, 110);
+  const disclaimer =
+    "This is an estimate, not a final quote. Actual pricing depends on on-site conditions. A licensed plumber will inspect the job and confirm a fixed price in writing before any work starts - you're never charged more than agreed.";
+  const disclaimerLines = doc.splitTextToSize(disclaimer, pageW - margin * 2 - 24);
+  const boxH = disclaimerLines.length * 14 + 28;
+  doc.roundedRect(margin, y, pageW - margin * 2, boxH, 6, 6, "FD");
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(10);
+  doc.setTextColor(120, 80, 0);
+  doc.text("Important", margin + 12, y + 18);
+  doc.setFont("helvetica", "normal");
+  doc.setTextColor(60, 50, 20);
+  doc.text(disclaimerLines, margin + 12, y + 34);
+  y += boxH + 24;
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(10);
+  doc.setTextColor(110, 110, 110);
+  doc.text(`Questions? Call ${SITE.phoneDisplay}`, margin, y);
+
+  doc.save(`JO-Plumbing-Estimate-${(details.name || "quote").replace(/\s+/g, "-")}.pdf`);
+};
+
 type Props = {
   variant?: "page" | "compact";
   source?: string;
@@ -269,9 +406,20 @@ export const EstimateFunnel = ({ variant = "page", source = "estimate-funnel" }:
           </div>
         </div>
 
-        <Button asChild size="lg" className="w-full bg-accent hover:bg-accent/90">
-          <a href={`tel:${SITE.phone.replace(/\s/g, "")}`}><Phone className="mr-2 h-4 w-4" />Call {SITE.phoneDisplay} to lock it in</a>
-        </Button>
+        <div className="grid sm:grid-cols-2 gap-3">
+          <Button asChild size="lg" className="w-full bg-accent hover:bg-accent/90">
+            <a href={`tel:${SITE.phone.replace(/\s/g, "")}`}><Phone className="mr-2 h-4 w-4" />Call {SITE.phoneDisplay}</a>
+          </Button>
+          <Button
+            type="button"
+            size="lg"
+            variant="outline"
+            className="w-full"
+            onClick={() => downloadEstimatePdf({ est, service, property, urgency, answers: branchAnswers, details })}
+          >
+            <Download className="mr-2 h-4 w-4" />Download PDF
+          </Button>
+        </div>
       </div>
     );
   }
