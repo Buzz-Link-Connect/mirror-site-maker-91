@@ -95,3 +95,14 @@
     @apply inline-block text-xs font-semibold uppercase tracking-widest text-accent mb-3;
   }
 }
+
+/* Push LeadConnector chat widget above mobile sticky call bar */
+@media (max-width: 1023px) {
+  lc-live-chat,
+  #lc-live-chat,
+  .lc-live-chat,
+  [class*="lc-widget"],
+  [id^="lc_chat"] {
+    bottom: 80px !important;
+  }
+}
