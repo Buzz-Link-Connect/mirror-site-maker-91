@@ -3,7 +3,7 @@ export const SITE = {
   shortName: "J.O. Plumbing",
   email: "info@joplumbing.com.au",
   phone: "+61489260640",
-  phoneDisplay: "0489 260 640",
+  phoneDisplay: "+61 489 260 640",
   url: "https://joplumbing.com.au",
   hours: "Mon–Sun 7:00am–8:00pm · 24/7 Emergency Response",
   region: "Melbourne's Eastern Suburbs",
