@@ -75,7 +75,7 @@ const Contact = () => {
                 <div className="h-11 w-11 rounded-lg bg-accent/10 text-accent flex items-center justify-center flex-shrink-0"><Phone className="h-5 w-5" /></div>
                 <div>
                   <p className="text-sm text-muted-foreground">Phone</p>
-                  <a href={`tel:${SITE.phone.replace(/\s/g,"")}`} className="text-lg font-semibold text-primary hover:text-accent">{SITE.phone}</a>
+                  <a href={`tel:${SITE.phone.replace(/\s/g,"")}`} className="text-lg font-semibold text-primary hover:text-accent">{SITE.phoneDisplay}</a>
                 </div>
               </li>
               <li className="flex gap-4">
@@ -142,7 +142,7 @@ const Contact = () => {
               {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Send className="mr-2 h-4 w-4" />}
               Send enquiry
             </Button>
-            <p className="text-xs text-muted-foreground text-center">For emergencies please call us directly on {SITE.phone}.</p>
+            <p className="text-xs text-muted-foreground text-center">For emergencies please call us directly on {SITE.phoneDisplay}.</p>
           </form>
         </div>
       </section>

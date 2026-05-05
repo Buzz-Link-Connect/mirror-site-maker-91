@@ -587,7 +587,7 @@ export const EstimateFunnel = ({ variant = "page", source = "estimate-funnel" }:
 
       {!isCompact && (
         <p className="text-center text-sm text-muted-foreground mt-6">
-          Prefer to talk? <Link to="/contact" className="text-accent hover:underline">Contact page</Link> or call <a className="text-accent hover:underline" href={`tel:${SITE.phone.replace(/\s/g, "")}`}>{SITE.phone}</a>.
+          Prefer to talk? <Link to="/contact" className="text-accent hover:underline">Contact page</Link> or call <a className="text-accent hover:underline" href={`tel:${SITE.phone.replace(/\s/g, "")}`}>{SITE.phoneDisplay}</a>.
         </p>
       )}
     </div>
