@@ -1,53 +1,18 @@
-import { useState } from "react";
-import { z } from "zod";
-import { Mail, Phone, Clock, MapPin, Send, Loader2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { toast } from "sonner";
+import { useEffect } from "react";
+import { Mail, Phone, Clock, MapPin } from "lucide-react";
 import { Seo } from "@/components/Seo";
-import { SITE, SERVICES } from "@/lib/site";
-import { supabase } from "@/integrations/supabase/client";
+import { SITE } from "@/lib/site";
 
-const schema = z.object({
-  name: z.string().trim().min(2, "Please enter your name").max(100),
-  email: z.string().trim().email("Enter a valid email").max(255),
-  phone: z.string().trim().max(30).optional().or(z.literal("")),
-  suburb: z.string().trim().max(100).optional().or(z.literal("")),
-  service: z.string().trim().max(100).optional().or(z.literal("")),
-  message: z.string().trim().min(10, "Please tell us a little more").max(2000),
-});
+const FORM_SCRIPT_SRC = "https://link.joplumbing.com.au/js/form_embed.js";
 
 const Contact = () => {
-  const [loading, setLoading] = useState(false);
-  const [form, setForm] = useState({ name: "", email: "", phone: "", suburb: "", service: "", message: "" });
-
-  const onSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const parsed = schema.safeParse(form);
-    if (!parsed.success) {
-      toast.error(parsed.error.issues[0].message);
-      return;
-    }
-    setLoading(true);
-    const { error } = await supabase.from("contact_enquiries").insert({
-      name: parsed.data.name,
-      email: parsed.data.email,
-      phone: parsed.data.phone || null,
-      suburb: parsed.data.suburb || null,
-      service: parsed.data.service || null,
-      message: parsed.data.message,
-      source: "website",
-    });
-    setLoading(false);
-    if (error) {
-      toast.error("Couldn't send your message. Please call us instead.");
-      return;
-    }
-    toast.success("Thanks! We'll be in touch shortly.");
-    setForm({ name: "", email: "", phone: "", suburb: "", service: "", message: "" });
-  };
+  useEffect(() => {
+    if (document.querySelector(`script[src="${FORM_SCRIPT_SRC}"]`)) return;
+    const s = document.createElement("script");
+    s.src = FORM_SCRIPT_SRC;
+    s.async = true;
+    document.body.appendChild(s);
+  }, []);
 
   return (
     <>
@@ -102,48 +67,25 @@ const Contact = () => {
             </ul>
           </div>
 
-          <form onSubmit={onSubmit} className="bg-card p-8 rounded-xl shadow-[var(--shadow-elevated)] border border-border space-y-4">
-            <h3 className="mb-2">Request a free quote</h3>
-            <div className="grid sm:grid-cols-2 gap-4">
-              <div>
-                <Label htmlFor="name">Name *</Label>
-                <Input id="name" required maxLength={100} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
-              </div>
-              <div>
-                <Label htmlFor="email">Email *</Label>
-                <Input id="email" type="email" required maxLength={255} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
-              </div>
-              <div>
-                <Label htmlFor="phone">Phone</Label>
-                <Input id="phone" maxLength={30} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
-              </div>
-              <div>
-                <Label htmlFor="suburb">Suburb</Label>
-                <Input id="suburb" maxLength={100} value={form.suburb} onChange={(e) => setForm({ ...form, suburb: e.target.value })} />
-              </div>
-            </div>
-            <div>
-              <Label htmlFor="service">Service needed</Label>
-              <select
-                id="service"
-                value={form.service}
-                onChange={(e) => setForm({ ...form, service: e.target.value })}
-                className="w-full h-10 rounded-md border border-input bg-background px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
-              >
-                <option value="">Select a service…</option>
-                {SERVICES.map((s) => <option key={s.slug} value={s.title}>{s.title}</option>)}
-              </select>
-            </div>
-            <div>
-              <Label htmlFor="message">Message *</Label>
-              <Textarea id="message" required maxLength={2000} rows={5} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="Briefly describe what you need help with…" />
-            </div>
-            <Button type="submit" disabled={loading} size="lg" className="w-full bg-accent hover:bg-accent/90">
-              {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Send className="mr-2 h-4 w-4" />}
-              Send enquiry
-            </Button>
-            <p className="text-xs text-muted-foreground text-center">For emergencies please call us directly on {SITE.phoneDisplay}.</p>
-          </form>
+          <div className="bg-card p-2 sm:p-4 rounded-xl shadow-[var(--shadow-elevated)] border border-border">
+            <iframe
+              src="https://link.joplumbing.com.au/widget/form/Qe2S6TCQyLxpx4CMeLRc"
+              style={{ width: "100%", height: "932px", border: "none", borderRadius: "4px", display: "block" }}
+              id="inline-Qe2S6TCQyLxpx4CMeLRc"
+              data-layout="{'id':'INLINE'}"
+              data-trigger-type="alwaysShow"
+              data-trigger-value=""
+              data-activation-type="alwaysActivated"
+              data-activation-value=""
+              data-deactivation-type="neverDeactivate"
+              data-deactivation-value=""
+              data-form-name="B-008-CUF. Contact Us Form (on the website)"
+              data-height="932"
+              data-layout-iframe-id="inline-Qe2S6TCQyLxpx4CMeLRc"
+              data-form-id="Qe2S6TCQyLxpx4CMeLRc"
+              title="B-008-CUF. Contact Us Form (on the website)"
+            />
+          </div>
         </div>
       </section>
     </>
