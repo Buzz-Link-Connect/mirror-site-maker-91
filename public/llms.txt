@@ -1,0 +1,32 @@
+# J.O. Plumbing
+
+> Licensed Sydney plumbers providing emergency plumbing, blocked drains, gas fitting, leak detection, and hot water services across Sydney suburbs.
+
+J.O. Plumbing is a Sydney-based plumbing business offering fast, reliable residential and commercial plumbing. We handle blocked drains, CCTV drain inspections, drain relining, burst pipes, leak detection, gas repairs and installations, leaking taps and toilets, and 24/7 emergency callouts.
+
+## Pages
+
+- [Home](/): Overview of J.O. Plumbing services across Sydney.
+- [About](/about): About the business, licensing, and service approach.
+- [Services](/services): Full list of plumbing services offered.
+- [Pricing](/pricing): Pricing guide and how quotes work.
+- [Service Areas](/areas): Sydney suburbs we service.
+- [Reviews](/reviews): Customer reviews and testimonials.
+- [Blog](/blog): Plumbing tips, guides, and articles.
+- [Get an Estimate](/estimate): Request a free job estimate.
+- [Contact](/contact): Contact details and enquiry form.
+
+## Services
+
+- [Blocked Drains](/services/blocked-drains): Drain clearing and unblocking.
+- [CCTV Drain Inspections](/services/cctv-drain-inspections): Camera inspections to diagnose drain issues.
+- [Drain Relining](/services/drain-relining): No-dig pipe relining repairs.
+- [Burst Pipes](/services/burst-pipes): Emergency burst pipe repairs.
+- [Leak Detection](/services/leak-detection): Non-invasive leak location.
+- [Gas Repairs](/services/gas-repairs): Licensed gas leak and fitting repairs.
+- [Gas Installations](/services/gas-installations): New gas appliance and line installations.
+- [Leaking Taps & Toilets](/services/leaking-taps-toilets): Tap, toilet, and fixture repairs.
+
+## Optional
+
+- [Blog](/blog): Long-form articles and seasonal plumbing advice.
