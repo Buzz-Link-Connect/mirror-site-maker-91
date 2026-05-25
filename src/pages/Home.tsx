@@ -104,7 +104,7 @@ const Home = () => {
 
     {/* HERO */}
     <section className="relative overflow-hidden flex items-center min-h-[640px]">
-      <img src={hero} alt="J.O. Plumbing Australia team standing in front of branded work van in Melbourne" width={1920} height={1440} className="absolute inset-0 w-full h-full object-cover object-[60%_30%] md:object-[55%_35%]" />
+      <img src={hero} alt="J.O. Plumbing Australia team standing in front of branded work van in Melbourne" width={1920} height={1440} fetchPriority="high" decoding="async" className="absolute inset-0 w-full h-full object-cover object-[60%_30%] md:object-[55%_35%]" />
       {/* Layered overlays for depth + readability */}
       <div className="absolute inset-0 bg-[image:var(--gradient-overlay)]" />
       <div className="absolute inset-0 bg-gradient-to-r from-primary/85 via-primary/55 to-transparent" />
