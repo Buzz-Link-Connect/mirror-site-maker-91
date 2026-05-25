@@ -45,8 +45,8 @@ export const Footer = () => (
         </ul>
       </div>
     </div>
-    <div className="border-t border-primary-foreground/10">
-      <div className="container-prose py-6 flex flex-col sm:flex-row justify-between items-center text-xs text-primary-foreground/60">
+    <div className="border-t border-primary-foreground/20">
+      <div className="container-prose py-6 flex flex-col sm:flex-row justify-between items-center text-xs text-primary-foreground/90">
         <p>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
         <p>Licensed plumbers · Fully insured · VIC</p>
       </div>

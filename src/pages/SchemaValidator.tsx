@@ -145,7 +145,7 @@ const SchemaValidator = () => {
 
       <section className="bg-[image:var(--gradient-hero)] text-primary-foreground">
         <div className="container-prose py-12">
-          <p className="eyebrow text-primary-foreground/70">Internal tool</p>
+          <p className="eyebrow text-primary-foreground/85">Internal tool</p>
           <h1 className="text-primary-foreground mb-3">Structured data validator</h1>
           <p className="text-primary-foreground/85 max-w-2xl">
             Mirrors Google's Rich Results Test rules for the schema we ship — Review,

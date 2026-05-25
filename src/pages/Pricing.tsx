@@ -170,7 +170,7 @@ const Pricing = () => (
         <p className="text-lg text-primary-foreground/85 max-w-2xl mb-2">
           Most plumbers won't publish their prices. We will. Below you'll see real call-out fees, real ranges for common jobs, why prices vary, and the red flags to watch for in cheap quotes.
         </p>
-        <p className="text-primary-foreground/70 max-w-2xl">
+        <p className="text-primary-foreground/85 max-w-2xl">
           You get a fixed written quote before any work starts. Always.
         </p>
       </div>

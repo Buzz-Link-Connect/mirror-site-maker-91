@@ -29,7 +29,7 @@ export const ReviewsWidget = () => {
               <Star key={i} className="h-5 w-5 fill-current" />
             ))}
           </div>
-          <p className="eyebrow text-primary-foreground/70">Verified reviews</p>
+          <p className="eyebrow text-primary-foreground/85">Verified reviews</p>
           <h2 className="text-primary-foreground mb-3">What Melbourne homeowners say</h2>
           <p className="text-primary-foreground/75">
             Live Google &amp; Facebook reviews — updated automatically as our customers post them.

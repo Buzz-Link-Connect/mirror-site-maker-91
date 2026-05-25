@@ -163,7 +163,7 @@ export const ServicePage = ({ slug, title, metaTitle, metaDescription, hero, int
           {/* Sticky sidebar */}
           <aside className="lg:sticky lg:top-24 lg:self-start space-y-4">
             <div className="bg-[image:var(--gradient-hero)] text-primary-foreground p-6 rounded-xl shadow-[var(--shadow-elevated)]">
-              <p className="text-xs uppercase tracking-wider text-primary-foreground/70 font-semibold mb-2">Talk to a real plumber</p>
+              <p className="text-xs uppercase tracking-wider text-primary-foreground/85 font-semibold mb-2">Talk to a real plumber</p>
               <p className="text-2xl font-bold text-primary-foreground mb-1">{SITE.phoneDisplay}</p>
               <p className="text-sm text-primary-foreground/80 mb-4">{SITE.hours}</p>
               <Button asChild size="lg" className="w-full bg-accent hover:bg-accent/90 shadow-[var(--shadow-cta)]">
