@@ -13,6 +13,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Seo } from "@/components/Seo";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
+import { SuburbAiBlock } from "@/components/SuburbAiBlock";
 import { ReviewsWidget } from "@/components/ReviewsWidget";
 import { SITE, SUBURBS, SERVICES } from "@/lib/site";
 import { SUBURB_META } from "@/lib/suburbs";
@@ -601,6 +602,9 @@ const SuburbPage = () => {
           </div>
         </section>
       )}
+
+      {/* AI-search optimised content: Q&A H2s, pricing table, related reading */}
+      <SuburbAiBlock suburb={suburb} meta={meta} />
 
       {/* FAQ */}
       <section className="section">
