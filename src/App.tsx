@@ -16,6 +16,7 @@ import BlogPost from "./pages/BlogPost";
 import BlogAdmin from "./pages/BlogAdmin";
 import Estimate from "./pages/Estimate";
 import SuburbPage from "./pages/SuburbPage";
+import EmergencyMelbourne from "./pages/EmergencyMelbourne";
 import SchemaValidator from "./pages/SchemaValidator";
 import NotFound from "./pages/NotFound";
 import {
@@ -42,6 +43,7 @@ const router = createBrowserRouter([
       { path: "/services/leaking-taps-toilets", element: <LeakingTapsToilets /> },
       { path: "/areas", element: <Areas /> },
       { path: "/areas/:slug", element: <SuburbPage /> },
+      { path: "/emergency-plumber-melbourne", element: <EmergencyMelbourne /> },
       { path: "/pricing", element: <Pricing /> },
       { path: "/reviews", element: <Reviews /> },
       { path: "/blog", element: <Blog /> },
