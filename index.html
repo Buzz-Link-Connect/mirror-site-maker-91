@@ -67,30 +67,67 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Plumber",
-      "name": "JO Plumbing Australia",
+      "@type": ["LocalBusiness","Plumber"],
+      "@id": "https://joplumbing.com.au/#business",
+      "name": "J.O. Plumbing",
+      "alternateName": "JO Plumbing Australia",
+      "description": "Licensed Melbourne plumber serving 42 eastern suburbs. Same-day blocked drains, 24/7 emergency burst pipes, gas, hot water, leak detection. Fixed pricing.",
       "image": "https://joplumbing.com.au/og.jpg",
+      "logo": "https://joplumbing.com.au/og.jpg",
       "url": "https://joplumbing.com.au",
-      "telephone": "+61 489 260 640",
+      "telephone": "+61489260640",
       "email": "info@joplumbing.com.au",
       "priceRange": "$$",
+      "currenciesAccepted": "AUD",
+      "paymentAccepted": "Cash, Credit Card, EFT",
       "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Melbourne",
+        "streetAddress": "38 Mock St",
+        "addressLocality": "Forest Hill",
         "addressRegion": "VIC",
+        "postalCode": "3131",
         "addressCountry": "AU"
       },
-      "areaServed": "South East Melbourne",
+      "areaServed": [
+        {"@type":"AdministrativeArea","name":"Melbourne's Eastern Suburbs"},
+        {"@type":"City","name":"Forest Hill"},{"@type":"City","name":"Box Hill"},{"@type":"City","name":"Blackburn"},{"@type":"City","name":"Mitcham"},{"@type":"City","name":"Ringwood"},{"@type":"City","name":"Vermont"},
+        {"@type":"City","name":"Nunawading"},{"@type":"City","name":"Burwood"},{"@type":"City","name":"Burwood East"},{"@type":"City","name":"Glen Waverley"},{"@type":"City","name":"Mount Waverley"},{"@type":"City","name":"Wheelers Hill"},
+        {"@type":"City","name":"Camberwell"},{"@type":"City","name":"Hawthorn"},{"@type":"City","name":"Kew"},{"@type":"City","name":"Balwyn"},{"@type":"City","name":"Surrey Hills"},{"@type":"City","name":"Canterbury"},
+        {"@type":"City","name":"Doncaster"},{"@type":"City","name":"Templestowe"},{"@type":"City","name":"Bulleen"},{"@type":"City","name":"Donvale"},{"@type":"City","name":"Park Orchards"},{"@type":"City","name":"Warrandyte"},
+        {"@type":"City","name":"Croydon"},{"@type":"City","name":"Bayswater"},{"@type":"City","name":"Boronia"},{"@type":"City","name":"Wantirna"},{"@type":"City","name":"Knoxfield"},{"@type":"City","name":"Rowville"},
+        {"@type":"City","name":"Ferntree Gully"},{"@type":"City","name":"Scoresby"},{"@type":"City","name":"Mulgrave"},{"@type":"City","name":"Notting Hill"},{"@type":"City","name":"Clayton"},{"@type":"City","name":"Oakleigh"},
+        {"@type":"City","name":"Chadstone"},{"@type":"City","name":"Ashburton"},{"@type":"City","name":"Ashwood"},{"@type":"City","name":"Carnegie"},{"@type":"City","name":"Murrumbeena"},{"@type":"City","name":"Hughesdale"}
+      ],
+      "knowsAbout": ["plumber near me","emergency plumber","24 hour plumber","blocked drains","burst pipes","gas plumbing","hot water systems","leak detection","drain relining","CCTV drain inspection"],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Plumbing Services",
+        "itemListElement": [
+          {"@type":"Offer","itemOffered":{"@type":"Service","name":"Blocked Drains"}},
+          {"@type":"Offer","itemOffered":{"@type":"Service","name":"Burst Pipes"}},
+          {"@type":"Offer","itemOffered":{"@type":"Service","name":"24 Hour Emergency Plumbing"}},
+          {"@type":"Offer","itemOffered":{"@type":"Service","name":"Gas Repairs & Installations"}},
+          {"@type":"Offer","itemOffered":{"@type":"Service","name":"Hot Water Systems"}},
+          {"@type":"Offer","itemOffered":{"@type":"Service","name":"Leak Detection"}},
+          {"@type":"Offer","itemOffered":{"@type":"Service","name":"Drain Relining"}},
+          {"@type":"Offer","itemOffered":{"@type":"Service","name":"CCTV Drain Inspections"}}
+        ]
+      },
       "aggregateRating": {
         "@type": "AggregateRating",
         "ratingValue": "4.9",
         "reviewCount": "120"
       },
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-        "opens": "00:00",
-        "closes": "23:59"
+      "openingHoursSpecification": [
+        {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"07:00","closes":"20:00"},
+        {"@type":"OpeningHoursSpecification","description":"24/7 Emergency Response","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"}
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+61489260640",
+        "contactType": "emergency",
+        "areaServed": "AU",
+        "availableLanguage": ["English"]
       }
     }
     </script>
