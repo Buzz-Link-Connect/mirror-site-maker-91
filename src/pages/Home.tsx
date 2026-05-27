@@ -96,9 +96,18 @@ const Home = () => {
   return (
   <>
     <Seo
-      title="Plumber Melbourne Eastern Suburbs | Honest Pricing | J.O. Plumbing"
-      description="Straight-talking Melbourne plumbers. Fixed prices in writing before we start, same-day service, 24/7 emergencies. Blocked drains, burst pipes, gas, hot water across the eastern suburbs."
+      title="Plumber Near Me — Melbourne's Eastern Suburbs | J.O. Plumbing"
+      description="Looking for a plumber near you? J.O. Plumbing covers 42 suburbs across Melbourne's east. Fixed prices in writing, same-day service, 24/7 emergencies — often there within the hour."
       path="/"
+      keywords={[
+        "plumber near me",
+        "plumbers near me",
+        "emergency plumber near me",
+        "local plumber near me",
+        "24 hour plumber near me",
+        "plumber melbourne",
+        "plumber melbourne eastern suburbs",
+      ]}
       jsonLd={{ "@context": "https://schema.org", "@graph": [localBusinessSchema, faqSchema(FAQS), teamSchema(`${SITE.url}/team.jpg`)] }}
     />
 
@@ -116,15 +125,15 @@ const Home = () => {
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 px-3 py-1 text-xs font-medium tracking-wide text-primary-foreground mb-5">
               <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
-              Melbourne's Eastern Suburbs · 24/7
+              Plumber near you · Melbourne's Eastern Suburbs · 24/7
             </span>
             <h1 className="text-primary-foreground mb-5 leading-[1.05] tracking-tight">
-              Honest plumbing.<br />
+              Plumber near you.<br />
               <span className="bg-gradient-to-r from-accent to-primary-glow bg-clip-text text-transparent">Fixed prices.</span><br />
               No surprises.
             </h1>
             <p className="text-base md:text-lg text-primary-foreground/85 mb-8 max-w-md">
-              Written quote before we start. Same-day service across Melbourne's east.
+              Local Melbourne plumbers covering 42 eastern suburbs. Written quote before we start, same-day service, often there within the hour.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3">

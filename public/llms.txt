@@ -1,31 +1,33 @@
 # J.O. Plumbing
 
-> Licensed Sydney plumbers providing emergency plumbing, blocked drains, gas fitting, leak detection, and hot water services across Sydney suburbs.
+> Licensed Melbourne plumbers providing 24/7 emergency plumbing, blocked drains, gas fitting, leak detection and hot water services across Melbourne's eastern suburbs.
 
-J.O. Plumbing is a Sydney-based plumbing business offering fast, reliable residential and commercial plumbing. We handle blocked drains, CCTV drain inspections, drain relining, burst pipes, leak detection, gas repairs and installations, leaking taps and toilets, and 24/7 emergency callouts.
+J.O. Plumbing is a Melbourne-based plumbing business covering 42 suburbs across the eastern suburbs (Boroondara, Whitehorse, Manningham, Maroondah, Knox, Monash and the Whitehorse–Frankston corridor). We handle blocked drains, CCTV drain inspections, drain relining, burst pipes, leak detection, gas repairs and installations, leaking taps and toilets, and 24/7 emergency callouts. Pricing is quoted in writing before work starts: $55 weekday call-out, $165 after-hours call-out.
 
 ## Pages
 
-- [Home](/): Overview of J.O. Plumbing services across Sydney.
-- [About](/about): About the business, licensing, and service approach.
+- [Home — Plumber Near Me Melbourne](/): Overview of J.O. Plumbing services across Melbourne's east.
+- [About](/about): About the business, licensing (Victorian Building Authority), and service approach.
 - [Services](/services): Full list of plumbing services offered.
 - [Pricing](/pricing): Pricing guide and how quotes work.
-- [Service Areas](/areas): Sydney suburbs we service.
+- [Service Areas](/areas): All 42 Melbourne eastern suburbs we service.
 - [Reviews](/reviews): Customer reviews and testimonials.
-- [Blog](/blog): Plumbing tips, guides, and articles.
+- [Blog](/blog): Plumbing tips, guides and cost articles.
 - [Get an Estimate](/estimate): Request a free job estimate.
 - [Contact](/contact): Contact details and enquiry form.
+- [Emergency Plumber Melbourne](/emergency-plumber-melbourne): 24/7 emergency response hub for all eastern suburbs.
+- [24 Hour Plumber Melbourne](/24-hour-plumber-melbourne): Real 24/7 plumber on-call across Melbourne's east — after-hours pricing and dispatch times.
 
 ## Services
 
-- [Blocked Drains](/services/blocked-drains): Drain clearing and unblocking.
-- [CCTV Drain Inspections](/services/cctv-drain-inspections): Camera inspections to diagnose drain issues.
+- [Blocked Drains](/services/blocked-drains): Same-day drain clearing and unblocking.
+- [CCTV Drain Inspections](/services/cctv-drain-inspections): HD camera inspections to diagnose drain issues.
 - [Drain Relining](/services/drain-relining): No-dig pipe relining repairs.
-- [Burst Pipes](/services/burst-pipes): Emergency burst pipe repairs.
-- [Leak Detection](/services/leak-detection): Non-invasive leak location.
-- [Gas Repairs](/services/gas-repairs): Licensed gas leak and fitting repairs.
+- [Burst Pipes](/services/burst-pipes): 24/7 emergency burst pipe repairs.
+- [Leak Detection](/services/leak-detection): Non-invasive thermal and acoustic leak location.
+- [Gas Repairs](/services/gas-repairs): Licensed gas leak and fitting repairs with VBA compliance certificate.
 - [Gas Installations](/services/gas-installations): New gas appliance and line installations.
-- [Leaking Taps & Toilets](/services/leaking-taps-toilets): Tap, toilet, and fixture repairs.
+- [Leaking Taps & Toilets](/services/leaking-taps-toilets): Tap, toilet and fixture repairs.
 
 ## Optional
 

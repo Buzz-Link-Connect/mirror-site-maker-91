@@ -31,6 +31,8 @@ const staticPages = [
   { path: "/blog",      priority: 0.7, changefreq: "weekly"  },
   { path: "/estimate",  priority: 0.9, changefreq: "monthly" },
   { path: "/contact",   priority: 0.9, changefreq: "monthly" },
+  { path: "/emergency-plumber-melbourne",  priority: 0.9, changefreq: "weekly" },
+  { path: "/24-hour-plumber-melbourne",    priority: 0.9, changefreq: "weekly" },
 ];
 
 // --- Services ---------------------------------------------------------------
