@@ -17,6 +17,7 @@ import BlogAdmin from "./pages/BlogAdmin";
 import Estimate from "./pages/Estimate";
 import SuburbPage from "./pages/SuburbPage";
 import EmergencyMelbourne from "./pages/EmergencyMelbourne";
+import TwentyFourHourMelbourne from "./pages/TwentyFourHourMelbourne";
 import SchemaValidator from "./pages/SchemaValidator";
 import NotFound from "./pages/NotFound";
 import {
