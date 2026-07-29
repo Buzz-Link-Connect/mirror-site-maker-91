@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Check, Phone, ChevronRight, ShieldCheck, Clock, Star, BadgeCheck, PlayCircle, FileText, MessageSquare, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Seo } from "@/components/Seo";

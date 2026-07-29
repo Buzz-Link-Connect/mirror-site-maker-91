@@ -1,6 +1,6 @@
 import { Phone } from "lucide-react";
 import { SITE } from "@/lib/site";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 
 export const StickyCallBar = () => (
   <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-primary text-primary-foreground border-t border-primary-foreground/10 shadow-[0_-4px_16px_rgba(0,0,0,0.15)]">

@@ -1,6 +1,6 @@
 import { Phone, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { SITE } from "@/lib/site";
 
 export const CtaBand = ({ title = "Need a plumber now?", subtitle = "Same-day service across Greater Sydney. Speak to a licensed plumber 24/7." }: { title?: string; subtitle?: string }) => (

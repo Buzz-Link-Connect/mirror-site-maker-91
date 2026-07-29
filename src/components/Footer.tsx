@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Mail, MapPin, Clock, Phone } from "lucide-react";
 import { SITE, SERVICES, SUBURBS } from "@/lib/site";
 import { slugify } from "@/pages/SuburbPage";

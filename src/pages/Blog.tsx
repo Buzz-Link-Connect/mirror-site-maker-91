@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import {
   ArrowRight, BookOpen, Calendar, Filter as FilterIcon, HelpCircle,
   Phone, Search, Sparkles, Wrench, X, DollarSign,
