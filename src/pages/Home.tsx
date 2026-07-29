@@ -236,7 +236,7 @@ const Home = () => {
               <button
                 type="button"
                 onClick={() => setLightboxIndex(i)}
-                className="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="block w-full text-left focus:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
                 aria-label={`View larger: ${g.caption}`}
               >
                 <img
