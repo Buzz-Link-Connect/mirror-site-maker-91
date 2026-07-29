@@ -73,29 +73,34 @@ const RED_FLAGS = [
 const CALLOUT_FAQS = [
   {
     q: "What's the call-out fee for weekday jobs (Mon–Fri)?",
-    a: "$55 flat between 7am and 5pm, Monday to Friday. That covers a licensed plumber to your door, on-site diagnosis and a written fixed-price quote before any work starts. If you go ahead with the job, the $55 is credited toward the total — so you're not paying for it twice.",
+    a: "$55 flat between 7am and 5pm, Monday to Friday. That covers a licensed plumber to your door, a Site Inspection and a written fixed-price quote before any work starts. If you go ahead with the job, the $55 is credited toward the total — so you're not paying for it twice.",
   },
   {
-    q: "What about after-hours and weekends?",
-    a: "$165 flat for evenings, weekends and public holidays. One rate, no sliding scales, no 'late-night surcharge' that gets added once we arrive. The hourly rate and parts cost the same as a weekday job — only the call-out portion changes.",
+    q: "What's the weekend call-out fee?",
+    a: "$185 flat for Saturday and Sunday between 7am and 5pm. Same Site Inspection, same written fixed-price quote, same hourly rate and parts pricing as a weekday job — only the call-out portion changes.",
+  },
+  {
+    q: "What about after-hours and public holidays?",
+    a: "$265 flat between 5pm and 7am any night, and all day on public holidays. One rate, no sliding scales, no 'late-night surcharge' added once we arrive.",
   },
   {
     q: "Is the emergency call-out a different price?",
-    a: "No. Genuine 24/7 emergencies — burst pipes, gas leaks, sewer overflows, flooding — are dispatched at the same $165 after-hours call-out. We don't run a separate 'emergency tier' designed to gouge you because something failed at 2am. Priority response, fair price.",
+    a: "No. Genuine 24/7 emergencies — burst pipes, gas leaks, sewer overflows, flooding — are dispatched at whichever of the three call-out rates applies at the time. We don't run a separate 'emergency tier' designed to gouge you because something failed at 2am.",
   },
   {
     q: "Is the call-out credited toward the job?",
-    a: "Yes — both the $55 weekday and the $165 after-hours fee are deducted from the final invoice if you proceed with the repair. If you decide not to go ahead, the call-out covers our travel, time on site and the written quote we leave with you.",
+    a: "Yes — the $55 weekday, $185 weekend and $265 after-hours fees are all deducted from the final invoice if you proceed with the repair. If you decide not to go ahead, the call-out covers our travel, time on site and the written quote we leave with you.",
   },
   {
     q: "Do you charge extra to come out further into the eastern suburbs?",
-    a: "No. The $55 / $165 fees apply across our full service area — Forest Hill, Box Hill, Glen Waverley, Ringwood, Croydon, Rowville, all the way out through Knox, Maroondah and the Yarra Ranges. No travel surcharges by suburb.",
+    a: "No. The $55 / $185 / $265 fees apply across our full service area — Forest Hill, Box Hill, Glen Waverley, Ringwood, Croydon, Rowville, all the way out through Knox, Maroondah and the Yarra Ranges. No travel surcharges by suburb.",
   },
   {
     q: "How do I know which rate applies before I book?",
-    a: "We'll tell you on the phone before we dispatch. Anything booked Mon–Fri 7am–5pm is the $55 rate. Anything outside those hours — including Saturday and Sunday — is the $165 rate. No grey areas, no fees added once we're on site.",
+    a: "We'll tell you on the phone before we dispatch. Mon–Fri 7am–5pm is $55. Saturday and Sunday 7am–5pm is $185. Anything from 5pm to 7am, or a public holiday, is $265. No grey areas, no fees added once we're on site.",
   },
 ];
+
 
 const FAQS = [
   {
