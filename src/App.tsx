@@ -18,6 +18,7 @@ import Estimate from "./pages/Estimate";
 import SuburbPage from "./pages/SuburbPage";
 import EmergencyMelbourne from "./pages/EmergencyMelbourne";
 import TwentyFourHourMelbourne from "./pages/TwentyFourHourMelbourne";
+import PropertyManagers from "./pages/PropertyManagers";
 import SchemaValidator from "./pages/SchemaValidator";
 import NotFound from "./pages/NotFound";
 import {
@@ -46,6 +47,7 @@ const router = createBrowserRouter([
       { path: "/areas/:slug", element: <SuburbPage /> },
       { path: "/emergency-plumber-melbourne", element: <EmergencyMelbourne /> },
       { path: "/24-hour-plumber-melbourne", element: <TwentyFourHourMelbourne /> },
+      { path: "/property-managers", element: <PropertyManagers /> },
       { path: "/pricing", element: <Pricing /> },
       { path: "/reviews", element: <Reviews /> },
       { path: "/blog", element: <Blog /> },

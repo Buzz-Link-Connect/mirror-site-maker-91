@@ -39,6 +39,7 @@ export const Footer = () => (
           <li className="flex items-start gap-2"><MapPin className="h-4 w-4 mt-0.5 text-accent" />{SITE.region}</li>
         </ul>
         <ul className="mt-4 space-y-1 text-sm text-primary-foreground/80">
+          <li><Link to="/property-managers" className="hover:text-accent">Property managers & OC</Link></li>
           <li><Link to="/pricing" className="hover:text-accent">Pricing guide</Link></li>
           <li><Link to="/reviews" className="hover:text-accent">Reviews</Link></li>
           <li><Link to="/blog" className="hover:text-accent">Blog</Link></li>
