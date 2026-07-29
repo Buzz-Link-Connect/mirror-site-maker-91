@@ -59,7 +59,7 @@ const FAQS = [
   },
   {
     q: "Do you charge a call-out fee?",
-    a: "Yes — $55 weekdays, $165 after-hours, weekends and public holidays. It covers fuel, the van, and our plumber's time getting to you. If you go ahead with the job, that fee comes off the invoice. If you decide not to proceed after seeing the quote, you only pay the call-out and we leave. No pressure, no hard sell.",
+    a: "Yes — $55 weekdays (Mon–Fri 7am–5pm), $185 weekends (Sat & Sun 7am–5pm), and $265 after-hours and public holidays. It covers fuel, the van, and our plumber's time getting to you. If you go ahead with the job, that fee comes off the invoice. If you decide not to proceed after seeing the quote, you only pay the call-out and we leave. No pressure, no hard sell.",
   },
   {
     q: "Are you licensed and insured?",

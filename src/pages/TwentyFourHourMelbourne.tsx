@@ -12,7 +12,7 @@ const FAQS = [
   },
   {
     q: "How much does a 24 hour plumber cost in Melbourne?",
-    a: "After-hours call-out is $165 (weekday daytime is $55). On-site labour after hours is typically $220–$380/hr. Most after-hours jobs land between $280 and $650 all up — burst pipe make-safe, blocked drain clear, leaking toilet isolation. Public holidays usually add another 25–50%. Quoted in writing before we start work.",
+    a: "After-hours call-out is $265, weekends (Sat & Sun 7am–5pm) are $185, weekday daytime is $55. On-site labour after hours is typically $220–$380/hr. Most after-hours jobs land between $280 and $650 all up — burst pipe make-safe, blocked drain clear, leaking toilet isolation. Public holidays usually add another 25–50%. Quoted in writing before we start work.",
   },
   {
     q: "How fast can a 24 hour plumber actually get to my suburb?",
@@ -167,7 +167,8 @@ const TwentyFourHourMelbourne = () => {
                 </tr>
               </thead>
               <tbody className="divide-y">
-                <tr><td className="p-4">After-hours call-out fee</td><td className="p-4 font-medium">$165</td></tr>
+                <tr><td className="p-4">Weekend call-out fee (Sat & Sun 7am–5pm)</td><td className="p-4 font-medium">$185</td></tr>
+                <tr><td className="p-4">After-hours call-out fee</td><td className="p-4 font-medium">$265</td></tr>
                 <tr><td className="p-4">Burst pipe — make safe + isolate</td><td className="p-4 font-medium">$280–$450</td></tr>
                 <tr><td className="p-4">Blocked drain clear (after hours)</td><td className="p-4 font-medium">$380–$650</td></tr>
                 <tr><td className="p-4">Hot water unit isolation + temporary fix</td><td className="p-4 font-medium">$220–$420</td></tr>
