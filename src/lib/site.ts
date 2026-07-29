@@ -13,10 +13,10 @@ export const SITE = {
   founder: "John Oldfield",
   callOutWeekday: 55,
   callOutWeekend: 185,
-  callOutAfterHours: 265,
+  callOutAfterHours: 275,
   callOutWeekdayDisplay: "$55",
   callOutWeekendDisplay: "$185",
-  callOutAfterHoursDisplay: "$265",
+  callOutAfterHoursDisplay: "$275",
 };
 
 // Services in the order J.O. Plumbing prioritises them.

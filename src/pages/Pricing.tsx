@@ -14,7 +14,7 @@ const TIERS = [
     name: "Standard call-out",
     price: "$55",
     when: "Mon–Fri, 7am–5pm",
-    blurb: "Site Inspection, written quote, and fix-on-the-spot where possible. Call-out is credited toward the job if you go ahead.",
+    blurb: "Site Inspection, written quote, and fix-on-the-spot where possible. This $55 call-out is credited toward the job if you go ahead.",
     items: ["Licensed plumber on site", "Upfront fixed quote before work starts", "Workmanship guarantee", "No surprise fees"],
     featured: true,
   },
@@ -23,14 +23,14 @@ const TIERS = [
     price: "$185",
     when: "Saturday & Sunday, 7am–5pm",
     blurb: "Same Site Inspection and fixed written quote — booked for a Saturday or Sunday daytime slot.",
-    items: ["Saturday & Sunday 7am–5pm", "Same hourly rate as a weekday job", "Fixed-price quote on arrival", "Credited toward the job"],
+    items: ["Saturday & Sunday 7am–5pm", "Same hourly rate as a weekday job", "Fixed-price quote on arrival", "Site Inspection included"],
   },
   {
     name: "After-hours & emergency",
-    price: "$265",
-    when: "5pm–7am any night & public holidays",
+    price: "$275",
+    when: "After 5pm weekdays & weekends",
     blurb: "Genuine 24/7 emergency response. One flat after-hours rate — no surprise surcharges at 2am.",
-    items: ["24/7 emergency dispatch", "Fast response across Melbourne's eastern suburbs", "Fixed-price quote on arrival", "All major repairs covered"],
+    items: ["After 5pm weekdays & weekends", "Fast response across Melbourne's eastern suburbs", "Fixed-price quote on arrival", "All major repairs covered"],
   },
 ];
 
@@ -41,7 +41,7 @@ const TIERS = [
 // confirmed in a fixed written quote on site, before any work starts.
 const COMMON = [
   { job: "Tap washer replacement", price: "$130 – $250", note: "Single tap, accessible · VIC market average" },
-  { job: "Toilet cistern repair", price: "$180 – $370", note: "Inlet/outlet valve, flush mech · VIC market average" },
+  { job: "Toilet cistern repair", price: "$180 – $370", note: "For standard toilet — concealed/wall-hung cisterns cost more · Inlet/outlet valve, flush mech · VIC market average" },
   { job: "Blocked drain (standard)", price: "$250 – $420", note: "Single fixture, electric eel or hand-snake · VIC market average" },
   { job: "Drain jetting + CCTV", price: "$370 – $945", note: "Mainline blockage with HD camera survey · VIC market average" },
   { job: "Hot water service repair", price: "$180 – $550", note: "Element, thermostat or valve · VIC market average" },
@@ -81,7 +81,7 @@ const CALLOUT_FAQS = [
   },
   {
     q: "What about after-hours and public holidays?",
-    a: "$265 flat between 5pm and 7am any night, and all day on public holidays. One rate, no sliding scales, no 'late-night surcharge' added once we arrive.",
+    a: "$275 flat after 5pm on weekdays and for weekend after-hours call-outs, including public holidays. One rate, no sliding scales, no 'late-night surcharge' added once we arrive.",
   },
   {
     q: "Is the emergency call-out a different price?",
@@ -89,15 +89,15 @@ const CALLOUT_FAQS = [
   },
   {
     q: "Is the call-out credited toward the job?",
-    a: "Yes — the $55 weekday, $185 weekend and $265 after-hours fees are all deducted from the final invoice if you proceed with the repair. If you decide not to go ahead, the call-out covers our travel, time on site and the written quote we leave with you.",
+    a: "Only the $55 weekday call-out is deducted from the final invoice if you proceed with the repair. The $185 weekend and $275 after-hours fees are not deducted — they cover the premium of getting a licensed plumber to you outside standard hours. If you decide not to go ahead, the call-out covers our travel, time on site and the written quote we leave with you.",
   },
   {
     q: "Do you charge extra to come out further into the eastern suburbs?",
-    a: "No. The $55 / $185 / $265 fees apply across our full service area — Forest Hill, Box Hill, Glen Waverley, Ringwood, Croydon, Rowville, all the way out through Knox, Maroondah and the Yarra Ranges. No travel surcharges by suburb.",
+    a: "No. The $55 / $185 / $275 fees apply across our full service area — Forest Hill, Box Hill, Glen Waverley, Ringwood, Croydon, Rowville, all the way out through Knox, Maroondah and the Yarra Ranges. No travel surcharges by suburb.",
   },
   {
     q: "How do I know which rate applies before I book?",
-    a: "We'll tell you on the phone before we dispatch. Mon–Fri 7am–5pm is $55. Saturday and Sunday 7am–5pm is $185. Anything from 5pm to 7am, or a public holiday, is $265. No grey areas, no fees added once we're on site.",
+    a: "We'll tell you on the phone before we dispatch. Mon–Fri 7am–5pm is $55. Saturday and Sunday 7am–5pm is $185. Anything after 5pm on a weekday, weekend after-hours or a public holiday is $275. No grey areas, no fees added once we're on site.",
   },
 ];
 
@@ -105,11 +105,11 @@ const CALLOUT_FAQS = [
 const FAQS = [
   {
     q: "Why won't you give me an exact price over the phone?",
-    a: "Because we'd be guessing — and a guess that's too low means we either lose money or hit you with extras later. Both are bad for you. We give you a tight range over the phone, then a fixed written price the moment we've seen the job. The Site Inspection is part of the call-out fee, and the call-out is credited if you go ahead.",
+    a: "Because we'd be guessing — and a guess that's too low means we either lose money or hit you with extras later. Both are bad for you. We give you a tight range over the phone, then a fixed written price the moment we've seen the job. The Site Inspection is part of the call-out fee, and the $55 weekday call-out is credited if you go ahead.",
   },
   {
     q: "Is your call-out fee refunded if I don't go ahead?",
-    a: "The call-out covers our travel, time on site and the written quote — that work has real value, so it isn't refunded. But if you DO go ahead with the repair, the full call-out fee is credited toward the job. Most customers do.",
+    a: "The call-out covers our travel, time on site and the written quote — that work has real value, so it isn't refunded. But if you DO go ahead with the repair, the $55 weekday call-out is credited toward the job. Most customers do.",
   },
   {
     q: "Why are your hot water replacements $1,900–$4,800?",
@@ -117,7 +117,7 @@ const FAQS = [
   },
   {
     q: "Do you charge more on weekends?",
-    a: "Yes — but only the call-out portion ($185 Saturday & Sunday 7am–5pm, $265 after-hours and public holidays, vs $55 Mon–Fri). The hourly rate and parts cost the same. Some plumbers double their hourly on weekends. We don't.",
+    a: "Yes — but only the call-out portion ($185 Saturday & Sunday 7am–5pm, $275 after-hours and public holidays, vs $55 Mon–Fri). The hourly rate and parts cost the same. Some plumbers double their hourly on weekends. We don't.",
   },
   {
     q: "Can I get it cheaper from someone else?",
@@ -155,7 +155,7 @@ const ESTIMATE_FAQS = [
   },
   {
     q: "How is the final quote confirmed on site?",
-    a: "It's a 4-step process every time: (1) we arrive, isolate water/gas if needed, and inspect the actual job — not just the symptom. (2) We take photos of anything relevant (corrosion, access, existing parts) and show them to you. (3) We write a fixed-price quote on our tablet covering labour, parts brand options, compliance, and any access work — itemised so you can see exactly what you're paying for. (4) You sign (or decline) before we touch a single tool. If you decline, you only owe the call-out fee ($55 weekday / $185 weekend / $265 after-hours).",
+    a: "It's a 4-step process every time: (1) we arrive, isolate water/gas if needed, and inspect the actual job — not just the symptom. (2) We take photos of anything relevant (corrosion, access, existing parts) and show them to you. (3) We write a fixed-price quote on our tablet covering labour, parts brand options, compliance, and any access work — itemised so you can see exactly what you're paying for. (4) You sign (or decline) before we touch a single tool. If you decline, you only owe the call-out fee ($55 weekday / $185 weekend / $275 after-hours).",
   },
   {
     q: "What if the job turns out to be smaller than the estimate?",
@@ -195,7 +195,7 @@ const Pricing = () => (
         <div className="text-center max-w-2xl mx-auto mb-10">
           <p className="eyebrow">Step 1 — the call-out</p>
           <h2 className="mb-3">Our call-out fees</h2>
-          <p className="text-muted-foreground">This is what gets a licensed plumber to your door, on time, with a fully-stocked van. It's credited toward the job if you go ahead.</p>
+          <p className="text-muted-foreground">This is what gets a licensed plumber to your door, on time, with a fully-stocked van. The $55 weekday call-out is credited toward the job if you go ahead.</p>
         </div>
         <div className="grid md:grid-cols-3 gap-6">
           {TIERS.map((t) => (
@@ -222,7 +222,7 @@ const Pricing = () => (
       <div className="container-prose max-w-3xl">
         <div className="text-center mb-10">
           <p className="eyebrow">Call-out fee FAQ</p>
-          <h2 className="mb-3">$55 weekdays · $185 weekends · $265 after-hours</h2>
+          <h2 className="mb-3">$55 weekdays · $185 weekends · $275 after-hours</h2>
           <p className="text-muted-foreground">
             Three simple rates, depending on when you need us — and no separate 'emergency' markup. Here's exactly how it works, with no fine print.
           </p>
@@ -395,7 +395,7 @@ const Pricing = () => (
         <div className="grid md:grid-cols-3 gap-6">
           {[
             { t: "Fixed written quotes", d: "Signed before any tools come out. The number we quote is the number on the invoice — full stop." },
-            { t: "Call-out credited", d: "If you go ahead, the call-out fee is deducted from the job total. You're not paying twice." },
+            { t: "Call-out credited", d: "If you go ahead, the $55 weekday call-out fee is deducted from the job total. You're not paying twice." },
             { t: "No surprise extras", d: "If we find something behind the wall, we stop, show you photos, and re-quote. You decide before we continue." },
           ].map((b) => (
             <div key={b.t} className="p-6 bg-card border border-border rounded-xl">

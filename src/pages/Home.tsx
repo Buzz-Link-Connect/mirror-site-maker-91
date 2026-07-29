@@ -59,7 +59,7 @@ const FAQS = [
   },
   {
     q: "Do you charge a call-out fee?",
-    a: "Yes — $55 weekdays (Mon–Fri 7am–5pm), $185 weekends (Sat & Sun 7am–5pm), and $265 after-hours and public holidays. It covers fuel, the van, and our plumber's time getting to you. If you go ahead with the job, that fee comes off the invoice. If you decide not to proceed after seeing the quote, you only pay the call-out and we leave. No pressure, no hard sell.",
+    a: "Yes — $55 weekdays (Mon–Fri 7am–5pm), $185 weekends (Sat & Sun 7am–5pm), and $275 after-hours and public holidays. It covers fuel, the van, and our plumber's time getting to you. Only the $55 weekday call-out comes off the invoice if you go ahead with the job. If you decide not to proceed after seeing the quote, you only pay the call-out and we leave. No pressure, no hard sell.",
   },
   {
     q: "Are you licensed and insured?",
@@ -330,7 +330,7 @@ const Home = () => {
             <li>✓ Written fixed price <strong>before</strong> any work begins</li>
             <li>✓ You approve the quote — nothing starts until you do</li>
             <li>✓ No hidden fees, no "emergency surcharge" tricks, no surprise line items</li>
-            <li>✓ Call-out fee credited back to the invoice when you go ahead</li>
+            <li>✓ $55 weekday call-out credited back to the invoice when you go ahead</li>
           </ul>
         </div>
 
@@ -365,7 +365,7 @@ const Home = () => {
           <div className="bg-card border border-border rounded-xl divide-y divide-border">
             {[
               ["Tap washer / mixer repair", "$130 – $250"],
-              ["Toilet cistern repair", "$180 – $370"],
+              ["Toilet cistern repair (standard toilet)", "$180 – $370"],
               ["Blocked drain (standard, accessible)", "$250 – $420"],
               ["Blocked drain with camera + jet", "$450 – $850"],
               ["Hot water service repair", "$180 – $550"],
@@ -546,7 +546,7 @@ const Home = () => {
             <ul className="space-y-3 mb-8">
               {[
                 "No hidden 'emergency surcharge' tricks",
-                "Call-out credited to the job when you proceed",
+                "$55 weekday call-out credited to the job when you proceed",
                 "Payment plans available on larger jobs",
                 "If a repair isn't worth it, we'll tell you",
               ].map((b) => (
@@ -566,7 +566,7 @@ const Home = () => {
             <ul className="divide-y divide-border">
               {[
                 ["Tap washer replacement", "$130 – $250"],
-                ["Toilet cistern repair", "$180 – $370"],
+                ["Toilet cistern repair (standard toilet)", "$180 – $370"],
                 ["Blocked drain (standard)", "$250 – $420"],
                 ["Hot water service repair", "$180 – $550"],
                 ["Dishwasher install", "$220 – $380"],
