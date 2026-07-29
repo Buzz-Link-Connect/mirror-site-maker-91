@@ -14,18 +14,26 @@ const TIERS = [
     name: "Standard call-out",
     price: "$55",
     when: "Mon–Fri, 7am–5pm",
-    blurb: "Diagnosis, written quote, and fix-on-the-spot where possible. Call-out is credited toward the job if you go ahead.",
+    blurb: "Site Inspection, written quote, and fix-on-the-spot where possible. Call-out is credited toward the job if you go ahead.",
     items: ["Licensed plumber on site", "Upfront fixed quote before work starts", "Workmanship guarantee", "No surprise fees"],
     featured: true,
   },
   {
-    name: "After-hours & Weekends",
-    price: "$165",
-    when: "Evenings, weekends & public holidays",
+    name: "Weekend call-out",
+    price: "$185",
+    when: "Saturday & Sunday, 7am–5pm",
+    blurb: "Same Site Inspection and fixed written quote — booked for a Saturday or Sunday daytime slot.",
+    items: ["Saturday & Sunday 7am–5pm", "Same hourly rate as a weekday job", "Fixed-price quote on arrival", "Credited toward the job"],
+  },
+  {
+    name: "After-hours & emergency",
+    price: "$265",
+    when: "5pm–7am any night & public holidays",
     blurb: "Genuine 24/7 emergency response. One flat after-hours rate — no surprise surcharges at 2am.",
-    items: ["Available evenings, weekends & 24/7 emergency", "Fast response across Melbourne's eastern suburbs", "Fixed-price quote on arrival", "All major repairs covered"],
+    items: ["24/7 emergency dispatch", "Fast response across Melbourne's eastern suburbs", "Fixed-price quote on arrival", "All major repairs covered"],
   },
 ];
+
 
 // All figures below are estimate ranges based on the Victorian / Melbourne metro
 // plumbing market average (verified Apr 2026 — sources: independent Australian
