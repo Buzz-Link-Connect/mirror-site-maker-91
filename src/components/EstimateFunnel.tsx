@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { z } from "zod";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "@/lib/router-compat";
 import { ArrowLeft, Check, Download, Loader2, Phone, ShieldCheck } from "lucide-react";
 import jsPDF from "jspdf";
 import { Button } from "@/components/ui/button";

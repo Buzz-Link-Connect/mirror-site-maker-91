@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Outlet, ScrollRestoration, useLocation } from "react-router-dom";
+import { Outlet, useLocation } from "@/lib/router-compat";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { StickyCallBar } from "./StickyCallBar";
@@ -73,7 +73,6 @@ export const Layout = () => {
       <Footer />
       <StickyCallBar />
       <CallbackButton />
-      <ScrollRestoration />
     </div>
   );
 };

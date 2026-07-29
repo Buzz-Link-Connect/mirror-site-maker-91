@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, Link, Navigate } from "react-router-dom";
+import { useParams, Link, Navigate } from "@/lib/router-compat";
 import { Calendar, ChevronRight } from "lucide-react";
 import { Seo } from "@/components/Seo";
 import { CtaBand } from "@/components/CtaBand";

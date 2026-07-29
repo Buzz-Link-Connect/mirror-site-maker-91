@@ -1,0 +1,19 @@
+{
+  "functions": [
+    {
+      "name": "generate-blog-post",
+      "outcome": "left",
+      "reason": "Invoked by a pg_cron schedule (Mon/Wed/Fri 8am AEST); cron wiring lives in the Supabase database and must keep targeting this function URL."
+    },
+    {
+      "name": "og-suburb",
+      "outcome": "left",
+      "reason": "Serves dynamic OG images at a stable public URL referenced by suburb-page meta tags; moving it would break already-shared/social-cached URLs."
+    },
+    {
+      "name": "submit-lead",
+      "outcome": "left",
+      "reason": "Holds the BuzzLink CRM API secret and was recently tuned/verified end-to-end with field mapping; client calls via supabase.functions.invoke keep working unchanged."
+    }
+  ]
+}

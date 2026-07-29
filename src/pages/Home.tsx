@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { useEffect, useRef, useState } from "react";
 import { Phone, MessageSquare, Shield, Clock, Star, Wrench, Check, Download, ArrowRight, ArrowDown, Calendar, AlertTriangle, HandHeart } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -236,7 +236,7 @@ const Home = () => {
               <button
                 type="button"
                 onClick={() => setLightboxIndex(i)}
-                className="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="block w-full text-left focus:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
                 aria-label={`View larger: ${g.caption}`}
               >
                 <img

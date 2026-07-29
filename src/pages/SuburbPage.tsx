@@ -1,4 +1,4 @@
-import { useParams, Link, Navigate } from "react-router-dom";
+import { useParams, Link, Navigate } from "@/lib/router-compat";
 import { useState } from "react";
 import {
   Check, Phone, ChevronRight, MapPin, Star, Mail, Send,
