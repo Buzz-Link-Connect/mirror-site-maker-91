@@ -1,0 +1,23 @@
+{
+  "customizations": [
+    { "token": "--primary/--primary-foreground/--primary-glow (brand navy)", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "--accent/--accent-foreground (trades blue)", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "--success/--success-foreground", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "--emergency/--emergency-foreground", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "--background/--foreground/--card/--popover/--secondary/--muted/--destructive/--border/--input/--ring HSL palette", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "--gradient-hero", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "--gradient-overlay", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "--gradient-accent", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "--shadow-card", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "--shadow-elevated", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "--shadow-cta", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "--transition-smooth", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "--sidebar-* palette", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "keyframes nudge-x/nudge-y/pulse-highlight/fade-in/scale-in + accordion", "source": "tailwind.config.ts", "reappliedIn": "src/styles.css" },
+    { "token": "animate-nudge-x/nudge-y/fade-in/scale-in/accordion-* utilities", "source": "tailwind.config.ts", "reappliedIn": "src/styles.css" },
+    { "token": "shadow-card/shadow-elevated/shadow-cta utilities", "source": "tailwind.config.ts", "reappliedIn": "src/styles.css" },
+    { "token": "base typography layer (Inter, h1-h4 scale, scroll-behavior)", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": ".container-prose/.section/.eyebrow component utilities", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "LeadConnector chat-widget mobile hide rule", "source": "src/index.css", "reappliedIn": "src/styles.css" }
+  ]
+}
