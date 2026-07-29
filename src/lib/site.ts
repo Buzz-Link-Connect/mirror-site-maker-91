@@ -12,9 +12,11 @@ export const SITE = {
   address: "38 Mock St, Forest Hill VIC 3131",
   founder: "John Oldfield",
   callOutWeekday: 55,
-  callOutAfterHours: 165,
+  callOutWeekend: 185,
+  callOutAfterHours: 265,
   callOutWeekdayDisplay: "$55",
-  callOutAfterHoursDisplay: "$165",
+  callOutWeekendDisplay: "$185",
+  callOutAfterHoursDisplay: "$265",
 };
 
 // Services in the order J.O. Plumbing prioritises them.
