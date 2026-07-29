@@ -130,7 +130,7 @@ const BlogPost = () => {
           <div className="container-prose py-4 text-sm text-muted-foreground flex items-center gap-1">
             <Link to="/" className="hover:text-accent">Home</Link>
             <ChevronRight className="h-3 w-3" />
-            <Link to="/blog" className="hover:text-accent">Blog</Link>
+            <Link to="/learning-centre" className="hover:text-accent">Learning Centre</Link>
             <ChevronRight className="h-3 w-3" />
             <span className="text-primary font-medium truncate">{dbPost.title}</span>
           </div>
@@ -155,7 +155,7 @@ const BlogPost = () => {
 
   // Fallback: static post
   const post = POSTS.find((p) => p.slug === slug);
-  if (!post) return <Navigate to="/blog" replace />;
+  if (!post) return <Navigate to="/learning-centre" replace />;
   const paragraphs = STATIC_CONTENT[post.slug] ?? [post.excerpt];
 
   return (
@@ -177,7 +177,7 @@ const BlogPost = () => {
         <div className="container-prose py-4 text-sm text-muted-foreground flex items-center gap-1">
           <Link to="/" className="hover:text-accent">Home</Link>
           <ChevronRight className="h-3 w-3" />
-          <Link to="/blog" className="hover:text-accent">Blog</Link>
+          <Link to="/learning-centre" className="hover:text-accent">Learning Centre</Link>
           <ChevronRight className="h-3 w-3" />
           <span className="text-primary font-medium truncate">{post.title}</span>
         </div>
