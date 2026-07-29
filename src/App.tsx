@@ -18,6 +18,7 @@ import Estimate from "./pages/Estimate";
 import SuburbPage from "./pages/SuburbPage";
 import EmergencyMelbourne from "./pages/EmergencyMelbourne";
 import TwentyFourHourMelbourne from "./pages/TwentyFourHourMelbourne";
+import PropertyManagers from "./pages/PropertyManagers";
 import SchemaValidator from "./pages/SchemaValidator";
 import NotFound from "./pages/NotFound";
 import {
