@@ -52,7 +52,7 @@ const Areas = () => {
     <>
       <Seo
         title="Service Areas | Plumbers Across South-East Melbourne | JO Plumbing"
-        description="J.O. Plumbing services suburbs right across Melbourne's eastern suburbs — Forest Hill, Box Hill, Blackburn, Ringwood, Glen Waverley, Camberwell, Doncaster, Croydon and beyond."
+        description="Licensed plumbers across Melbourne's east — Forest Hill, Box Hill, Blackburn, Ringwood, Glen Waverley, Camberwell, Doncaster, Croydon and beyond."
         path="/areas"
         jsonLd={{
           "@context": "https://schema.org",

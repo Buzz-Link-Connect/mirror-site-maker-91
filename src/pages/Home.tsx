@@ -97,7 +97,7 @@ const Home = () => {
   <>
     <Seo
       title="Plumber Near Me — Melbourne's Eastern Suburbs | J.O. Plumbing"
-      description="Looking for a plumber near you? J.O. Plumbing covers 42 suburbs across Melbourne's east. Fixed prices in writing, same-day service, 24/7 emergencies — often there within the hour."
+      description="Looking for a plumber near you? We cover 42 suburbs across Melbourne's east. Fixed prices in writing, same-day service and 24/7 emergency call-outs."
       path="/"
       keywords={[
         "plumber near me",

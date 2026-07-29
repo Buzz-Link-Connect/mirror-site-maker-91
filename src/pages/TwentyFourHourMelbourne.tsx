@@ -77,7 +77,7 @@ const TwentyFourHourMelbourne = () => {
     <>
       <Seo
         title="24 Hour Plumber Melbourne — Real 24/7 Plumber Near You | J.O. Plumbing"
-        description="Need a 24 hour plumber in Melbourne tonight? J.O. Plumbing answers every call, every hour, across 42 eastern suburbs. Burst pipes, blocked drains, gas — quoted in writing before we start."
+        description="Need a 24 hour plumber in Melbourne tonight? We answer every call, every hour, across 42 eastern suburbs — burst pipes, blocked drains and gas, quoted in writing."
         path="/24-hour-plumber-melbourne"
         keywords={[
           "24 hour plumber melbourne",

@@ -19,7 +19,7 @@ const Services = () => (
   <>
     <Seo
       title="Plumbing Services Melbourne | J.O. Plumbing"
-      description="Full range of plumbing services across Melbourne: blocked drains, CCTV inspections, drain relining, burst pipes, leak detection, gas repairs and installations, leaking taps and toilets."
+      description="Plumbing services across Melbourne: blocked drains, CCTV inspections, drain relining, burst pipes, leak detection, gas work, leaking taps and toilets."
       path="/services"
     />
     <section className="bg-[image:var(--gradient-hero)] text-primary-foreground">

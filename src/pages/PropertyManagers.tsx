@@ -92,7 +92,7 @@ const PropertyManagers = () => {
     <>
       <Seo
         title="Plumber for Property Managers & Owners Corporations Melbourne"
-        description="Same-day attendance, photo reports and 30-day accounts for Melbourne property managers and OC managers. Trusted by Woodards, Ray White, Harcourts, Jellis Craig and more."
+        description="Same-day attendance, photo reports and 30-day accounts for Melbourne property and OC managers. Trusted by Woodards, Ray White, Harcourts and Jellis Craig."
         path="/property-managers"
         keywords={[
           "plumber for property managers melbourne",
