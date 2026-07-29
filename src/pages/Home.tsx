@@ -97,7 +97,7 @@ const Home = () => {
   <>
     <Seo
       title="Plumber Near Me — Melbourne's Eastern Suburbs | J.O. Plumbing"
-      description="Looking for a plumber near you? J.O. Plumbing covers 42 suburbs across Melbourne's east. Fixed prices in writing, same-day service, 24/7 emergencies — often there within the hour."
+      description="Looking for a plumber near you? We cover 42 suburbs across Melbourne's east. Fixed prices in writing, same-day service and 24/7 emergency call-outs."
       path="/"
       keywords={[
         "plumber near me",
@@ -608,7 +608,7 @@ const Home = () => {
             <p className="eyebrow">Learning centre</p>
             <h2>Honest answers, not sales pitches</h2>
           </div>
-          <Link to="/blog" className="text-accent font-semibold inline-flex items-center gap-1 hover:underline">All articles <ArrowRight className="h-4 w-4" /></Link>
+          <Link to="/learning-centre" className="text-accent font-semibold inline-flex items-center gap-1 hover:underline">All articles <ArrowRight className="h-4 w-4" /></Link>
         </div>
         <div className="grid md:grid-cols-3 gap-6">
           {POSTS.slice(0, 3).map((p) => (

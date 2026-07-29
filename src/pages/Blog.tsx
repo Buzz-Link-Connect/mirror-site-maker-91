@@ -171,7 +171,7 @@ const Blog = () => {
     "@type": "CollectionPage",
     name: `Learning Centre | ${SITE.name}`,
     description: "Plumbing guides, pricing and straight answers from licensed Melbourne plumbers.",
-    url: `${SITE.url}/blog`,
+    url: `${SITE.url}/learning-centre`,
     hasPart: items.slice(0, 40).map((it) => ({
       "@type": it.type === "FAQ" ? "Question" : "Article",
       headline: it.title,
@@ -259,7 +259,7 @@ const Blog = () => {
       <Seo
         title="Learning Centre | Plumbing Guides, Costs & FAQs | J.O. Plumbing"
         description="Everything Melbourne homeowners, renters and property managers need before booking a plumber — costs, emergency steps, drain guides and straight answers."
-        path="/blog"
+        path="/learning-centre"
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 

@@ -93,7 +93,7 @@ const EmergencyMelbourne = () => {
     <>
       <Seo
         title="Emergency Plumber Melbourne | 24/7 Response Across the East | J.O. Plumbing"
-        description="24/7 emergency plumber covering Melbourne's eastern suburbs — burst pipes, blocked drains, gas leaks. Find your suburb, see honest after-hours pricing, get help fast."
+        description="24/7 emergency plumber for Melbourne's eastern suburbs — burst pipes, blocked drains, gas leaks. Find your suburb and see honest after-hours pricing."
         path="/emergency-plumber-melbourne"
         keywords={[
           "emergency plumber melbourne",

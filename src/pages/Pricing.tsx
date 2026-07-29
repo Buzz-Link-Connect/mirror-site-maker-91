@@ -171,7 +171,7 @@ const Pricing = () => (
   <>
     <Seo
       title="Plumbing Pricing Melbourne | Real Prices, No Surprises | JO Plumbing"
-      description="Honest plumbing prices for Melbourne. See real call-out fees, common job ranges, why prices vary, and red flags to avoid. Fixed written quotes before any work starts."
+      description="Honest Melbourne plumbing prices: real call-out fees, common job ranges and why prices vary. Fixed written quotes before any work starts."
       path="/pricing"
     />
 
