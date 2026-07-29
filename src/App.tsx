@@ -21,6 +21,7 @@ import TwentyFourHourMelbourne from "./pages/TwentyFourHourMelbourne";
 import PropertyManagers from "./pages/PropertyManagers";
 import SchemaValidator from "./pages/SchemaValidator";
 import NotFound from "./pages/NotFound";
+import RedirectTo from "@/components/RedirectTo";
 import {
   BlockedDrains, CCTVDrainInspections, DrainRelining, BurstPipes,
   LeakDetection, GasRepairs, GasInstallations, LeakingTapsToilets,
@@ -50,7 +51,9 @@ const router = createBrowserRouter([
       { path: "/property-managers", element: <PropertyManagers /> },
       { path: "/pricing", element: <Pricing /> },
       { path: "/reviews", element: <Reviews /> },
-      { path: "/blog", element: <Blog /> },
+      { path: "/learning-centre", element: <Blog /> },
+      { path: "/blog", element: <RedirectTo to="/learning-centre" /> },
+      { path: "/resources", element: <RedirectTo to="/learning-centre" /> },
       { path: "/blog/:slug", element: <BlogPost /> },
       { path: "/blog-admin", element: <BlogAdmin /> },
       { path: "/estimate", element: <Estimate /> },

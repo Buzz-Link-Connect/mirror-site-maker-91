@@ -28,7 +28,7 @@ const staticPages = [
   { path: "/areas",     priority: 0.7, changefreq: "monthly" },
   { path: "/pricing",   priority: 0.8, changefreq: "monthly" },
   { path: "/reviews",   priority: 0.7, changefreq: "weekly"  },
-  { path: "/blog",      priority: 0.7, changefreq: "weekly"  },
+  { path: "/learning-centre", priority: 0.8, changefreq: "weekly"  },
   { path: "/estimate",  priority: 0.9, changefreq: "monthly" },
   { path: "/contact",   priority: 0.9, changefreq: "monthly" },
   { path: "/emergency-plumber-melbourne",  priority: 0.9, changefreq: "weekly" },

@@ -171,7 +171,7 @@ const Blog = () => {
     "@type": "CollectionPage",
     name: `Learning Centre | ${SITE.name}`,
     description: "Plumbing guides, pricing and straight answers from licensed Melbourne plumbers.",
-    url: `${SITE.url}/blog`,
+    url: `${SITE.url}/learning-centre`,
     hasPart: items.slice(0, 40).map((it) => ({
       "@type": it.type === "FAQ" ? "Question" : "Article",
       headline: it.title,

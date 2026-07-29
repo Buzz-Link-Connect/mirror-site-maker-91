@@ -14,7 +14,7 @@ const servicesItems: Item[] = [
 ];
 
 const learningItems: Item[] = [
-  { to: "/blog", label: "Learning Centre — plumbing guides" },
+  { to: "/learning-centre", label: "Learning Centre — plumbing guides" },
   { to: "/pricing", label: "Pricing guide" },
   { to: "/reviews", label: "Reviews" },
   { to: "/emergency-plumber-melbourne", label: "Emergency plumbing help" },
