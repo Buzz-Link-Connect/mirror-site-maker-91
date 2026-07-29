@@ -14,18 +14,26 @@ const TIERS = [
     name: "Standard call-out",
     price: "$55",
     when: "Mon–Fri, 7am–5pm",
-    blurb: "Diagnosis, written quote, and fix-on-the-spot where possible. Call-out is credited toward the job if you go ahead.",
+    blurb: "Site Inspection, written quote, and fix-on-the-spot where possible. Call-out is credited toward the job if you go ahead.",
     items: ["Licensed plumber on site", "Upfront fixed quote before work starts", "Workmanship guarantee", "No surprise fees"],
     featured: true,
   },
   {
-    name: "After-hours & Weekends",
-    price: "$165",
-    when: "Evenings, weekends & public holidays",
+    name: "Weekend call-out",
+    price: "$185",
+    when: "Saturday & Sunday, 7am–5pm",
+    blurb: "Same Site Inspection and fixed written quote — booked for a Saturday or Sunday daytime slot.",
+    items: ["Saturday & Sunday 7am–5pm", "Same hourly rate as a weekday job", "Fixed-price quote on arrival", "Credited toward the job"],
+  },
+  {
+    name: "After-hours & emergency",
+    price: "$265",
+    when: "5pm–7am any night & public holidays",
     blurb: "Genuine 24/7 emergency response. One flat after-hours rate — no surprise surcharges at 2am.",
-    items: ["Available evenings, weekends & 24/7 emergency", "Fast response across Melbourne's eastern suburbs", "Fixed-price quote on arrival", "All major repairs covered"],
+    items: ["24/7 emergency dispatch", "Fast response across Melbourne's eastern suburbs", "Fixed-price quote on arrival", "All major repairs covered"],
   },
 ];
+
 
 // All figures below are estimate ranges based on the Victorian / Melbourne metro
 // plumbing market average (verified Apr 2026 — sources: independent Australian
@@ -65,34 +73,39 @@ const RED_FLAGS = [
 const CALLOUT_FAQS = [
   {
     q: "What's the call-out fee for weekday jobs (Mon–Fri)?",
-    a: "$55 flat between 7am and 5pm, Monday to Friday. That covers a licensed plumber to your door, on-site diagnosis and a written fixed-price quote before any work starts. If you go ahead with the job, the $55 is credited toward the total — so you're not paying for it twice.",
+    a: "$55 flat between 7am and 5pm, Monday to Friday. That covers a licensed plumber to your door, a Site Inspection and a written fixed-price quote before any work starts. If you go ahead with the job, the $55 is credited toward the total — so you're not paying for it twice.",
   },
   {
-    q: "What about after-hours and weekends?",
-    a: "$165 flat for evenings, weekends and public holidays. One rate, no sliding scales, no 'late-night surcharge' that gets added once we arrive. The hourly rate and parts cost the same as a weekday job — only the call-out portion changes.",
+    q: "What's the weekend call-out fee?",
+    a: "$185 flat for Saturday and Sunday between 7am and 5pm. Same Site Inspection, same written fixed-price quote, same hourly rate and parts pricing as a weekday job — only the call-out portion changes.",
+  },
+  {
+    q: "What about after-hours and public holidays?",
+    a: "$265 flat between 5pm and 7am any night, and all day on public holidays. One rate, no sliding scales, no 'late-night surcharge' added once we arrive.",
   },
   {
     q: "Is the emergency call-out a different price?",
-    a: "No. Genuine 24/7 emergencies — burst pipes, gas leaks, sewer overflows, flooding — are dispatched at the same $165 after-hours call-out. We don't run a separate 'emergency tier' designed to gouge you because something failed at 2am. Priority response, fair price.",
+    a: "No. Genuine 24/7 emergencies — burst pipes, gas leaks, sewer overflows, flooding — are dispatched at whichever of the three call-out rates applies at the time. We don't run a separate 'emergency tier' designed to gouge you because something failed at 2am.",
   },
   {
     q: "Is the call-out credited toward the job?",
-    a: "Yes — both the $55 weekday and the $165 after-hours fee are deducted from the final invoice if you proceed with the repair. If you decide not to go ahead, the call-out covers our travel, time on site and the written quote we leave with you.",
+    a: "Yes — the $55 weekday, $185 weekend and $265 after-hours fees are all deducted from the final invoice if you proceed with the repair. If you decide not to go ahead, the call-out covers our travel, time on site and the written quote we leave with you.",
   },
   {
     q: "Do you charge extra to come out further into the eastern suburbs?",
-    a: "No. The $55 / $165 fees apply across our full service area — Forest Hill, Box Hill, Glen Waverley, Ringwood, Croydon, Rowville, all the way out through Knox, Maroondah and the Yarra Ranges. No travel surcharges by suburb.",
+    a: "No. The $55 / $185 / $265 fees apply across our full service area — Forest Hill, Box Hill, Glen Waverley, Ringwood, Croydon, Rowville, all the way out through Knox, Maroondah and the Yarra Ranges. No travel surcharges by suburb.",
   },
   {
     q: "How do I know which rate applies before I book?",
-    a: "We'll tell you on the phone before we dispatch. Anything booked Mon–Fri 7am–5pm is the $55 rate. Anything outside those hours — including Saturday and Sunday — is the $165 rate. No grey areas, no fees added once we're on site.",
+    a: "We'll tell you on the phone before we dispatch. Mon–Fri 7am–5pm is $55. Saturday and Sunday 7am–5pm is $185. Anything from 5pm to 7am, or a public holiday, is $265. No grey areas, no fees added once we're on site.",
   },
 ];
+
 
 const FAQS = [
   {
     q: "Why won't you give me an exact price over the phone?",
-    a: "Because we'd be guessing — and a guess that's too low means we either lose money or hit you with extras later. Both are bad for you. We give you a tight range over the phone, then a fixed written price the moment we've seen the job. Diagnosis is part of the call-out fee, and the call-out is credited if you go ahead.",
+    a: "Because we'd be guessing — and a guess that's too low means we either lose money or hit you with extras later. Both are bad for you. We give you a tight range over the phone, then a fixed written price the moment we've seen the job. The Site Inspection is part of the call-out fee, and the call-out is credited if you go ahead.",
   },
   {
     q: "Is your call-out fee refunded if I don't go ahead?",
@@ -104,7 +117,7 @@ const FAQS = [
   },
   {
     q: "Do you charge more on weekends?",
-    a: "Yes — but only the call-out portion ($165 after-hours/weekends vs $55 Mon–Fri). The hourly rate and parts cost the same. Some plumbers double their hourly on weekends. We don't.",
+    a: "Yes — but only the call-out portion ($185 Saturday & Sunday 7am–5pm, $265 after-hours and public holidays, vs $55 Mon–Fri). The hourly rate and parts cost the same. Some plumbers double their hourly on weekends. We don't.",
   },
   {
     q: "Can I get it cheaper from someone else?",
@@ -142,7 +155,7 @@ const ESTIMATE_FAQS = [
   },
   {
     q: "How is the final quote confirmed on site?",
-    a: "It's a 4-step process every time: (1) we arrive, isolate water/gas if needed, and inspect the actual job — not just the symptom. (2) We take photos of anything relevant (corrosion, access, existing parts) and show them to you. (3) We write a fixed-price quote on our tablet covering labour, parts brand options, compliance, and any access work — itemised so you can see exactly what you're paying for. (4) You sign (or decline) before we touch a single tool. If you decline, you only owe the call-out fee ($55 weekday / $165 after-hours).",
+    a: "It's a 4-step process every time: (1) we arrive, isolate water/gas if needed, and inspect the actual job — not just the symptom. (2) We take photos of anything relevant (corrosion, access, existing parts) and show them to you. (3) We write a fixed-price quote on our tablet covering labour, parts brand options, compliance, and any access work — itemised so you can see exactly what you're paying for. (4) You sign (or decline) before we touch a single tool. If you decline, you only owe the call-out fee ($55 weekday / $185 weekend / $265 after-hours).",
   },
   {
     q: "What if the job turns out to be smaller than the estimate?",
@@ -209,9 +222,9 @@ const Pricing = () => (
       <div className="container-prose max-w-3xl">
         <div className="text-center mb-10">
           <p className="eyebrow">Call-out fee FAQ</p>
-          <h2 className="mb-3">$55 weekdays · $165 after-hours &amp; weekends</h2>
+          <h2 className="mb-3">$55 weekdays · $185 weekends · $265 after-hours</h2>
           <p className="text-muted-foreground">
-            Two simple rates — and the same flat <strong>$165</strong> applies to genuine 24/7 emergencies. Here's exactly how it works, with no fine print.
+            Three simple rates, depending on when you need us — and no separate 'emergency' markup. Here's exactly how it works, with no fine print.
           </p>
         </div>
         <Faq items={CALLOUT_FAQS} />

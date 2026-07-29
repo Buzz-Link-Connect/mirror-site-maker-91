@@ -38,13 +38,13 @@ export const BlockedDrains = () => (
     body={[
       { heading: "What does a blocked drain actually cost in Melbourne?", text: "Standard kitchen, basin or toilet blockages typically run $250–$420 with a machine. If we need a high-pressure water jetter and CCTV verification (usually for sewer or recurring blockages), expect $370–$945. Anything quoted under $99 is almost always a bait price — read the fine print before you book." },
       { heading: "Quick clear vs. fixing the cause", text: "An eel or jetter clears the symptom. But if tree roots, a belly in the line, or a cracked clay pipe is the real cause, you'll be calling a plumber again before Christmas. We CCTV every drain after clearing it — if there's a structural issue, you'll see it on screen and get options (relining vs. excavation) instead of a sales pitch." },
-      { heading: "How to choose a blocked-drain plumber", text: "Three things to ask: do you publish your call-out fee, do you provide CCTV footage I can keep, and do you charge inflated emergency rates? If the answer to any of those is vague, keep dialling. Our call-out is $55 weekday / $165 after-hours, flat — and the footage is yours." },
+      { heading: "How to choose a blocked-drain plumber", text: "Three things to ask: do you publish your call-out fee, do you provide CCTV footage I can keep, and do you charge inflated emergency rates? If the answer to any of those is vague, keep dialling. Our call-out is $55 weekday / $185 weekend / $265 after-hours, flat — and the footage is yours." },
     ]}
     faqs={[
       { q: "How much does it cost to clear a blocked drain in Melbourne (2026)?", a: "Most standard blockages are $250–$420. Tougher jobs needing jetting and CCTV are $370–$945. These match the Victorian market average — your final price is confirmed in writing before any work starts." },
       { q: "How do I know if my drain is actually blocked or just slow?", a: "Multiple fixtures draining slowly at once, gurgling toilets, or a sewer smell outside near a gully trap usually mean a main-line blockage. A single slow basin is normally a localised hair or grease build-up." },
       { q: "Will clearing the drain fix it permanently?", a: "Only if the cause was something temporary like grease or wipes. If CCTV shows root intrusion or pipe damage, the blockage will return — we'll show you the footage and explain whether relining or excavation is the better long-term fix." },
-      { q: "Do you charge extra for after-hours blocked drains?", a: "Our after-hours call-out is a flat $165 (vs $55 weekday). Hourly rate and parts are the same — we don't gouge because it's Sunday night." },
+      { q: "Do you charge extra for after-hours blocked drains?", a: "Our weekend call-out is a flat $185 (Sat & Sun 7am–5pm) and after-hours is $265 (vs $55 weekday). Hourly rate and parts are the same — we don't gouge because it's Sunday night." },
     ]}
   />
 );
@@ -116,19 +116,19 @@ export const BurstPipes = () => (
     metaDescription="Burst pipe in Melbourne? Step-by-step what to do right now, fair after-hours pricing, and how we repair properly — not patch — so it doesn't fail again."
     intro="If you're reading this with water spraying somewhere it shouldn't be: turn off your water mains first (usually a tap near your front fence or meter). Then come back. Below is exactly what to do in the next 10 minutes, what fair emergency pricing looks like in Melbourne, and how to spot a plumber who's about to take advantage of your panic."
     bullets={[
-      "Flat $165 after-hours call-out — no 'emergency surcharge' on parts or hourly rate",
+      "Flat $265 after-hours call-out — no 'emergency surcharge' on parts or hourly rate",
       "Same-hour response across Melbourne's eastern suburbs for genuine emergencies",
       "Permanent repair, not a temporary clamp — with insurance-ready written report",
       "Step-by-step phone guidance while we're on our way to you",
     ]}
     body={[
       { heading: "What to do in the next 10 minutes", text: "1. Shut off your water at the mains — usually a quarter-turn tap at the front of the property near the meter. 2. If water has reached a powerpoint, switchboard or downlight, switch off power at the meter. 3. Open the lowest tap in the house to drain pressure out of the pipes. 4. Move valuables and lift rugs. 5. Take photos of the damage for insurance — before mopping up. Then call us." },
-      { heading: "How to spot emergency-pricing rip-offs", text: "Common red flags: refusing to quote a call-out fee on the phone, charging double-time on parts (parts are parts — they don't cost more at 2am), and 'while we're here' add-ons that double the bill. Our after-hours call-out is $165, the hourly rate matches our standard daytime rate, and we quote in writing before we cut a pipe." },
+      { heading: "How to spot emergency-pricing rip-offs", text: "Common red flags: refusing to quote a call-out fee on the phone, charging double-time on parts (parts are parts — they don't cost more at 2am), and 'while we're here' add-ons that double the bill. Our weekend call-out is $185 and after-hours is $265, the hourly rate matches our standard daytime rate, and we quote in writing before we cut a pipe." },
       { heading: "Insurance claims: what your insurer needs", text: "Most home policies cover sudden burst-pipe damage but not the pipe itself. Your insurer will want: photos of the burst, a plumber's written cause-of-failure report, and itemised invoices for both repair and any damaged building elements. We provide all of this as standard." },
     ]}
     faqs={[
       { q: "How fast can you get to a burst pipe in Melbourne?", a: "For genuine emergencies in our eastern-suburbs service area, typically within the hour — day, night, weekend or public holiday." },
-      { q: "Do you charge inflated emergency rates?", a: "No. After-hours call-out is a flat $165 (vs $55 weekday). Hourly rate and parts are the same as a Tuesday afternoon job." },
+      { q: "Do you charge inflated emergency rates?", a: "No. Weekend call-out is a flat $185 and after-hours is $265 (vs $55 weekday). Hourly rate and parts are the same as a Tuesday afternoon job." },
       { q: "Will my home insurance cover the damage?", a: "Sudden burst-pipe damage is normally covered. Damage from a slow ongoing leak usually isn't. Our written report distinguishes between the two — important for your claim." },
       { q: "Can I just clamp the pipe myself until tomorrow?", a: "A pipe-repair clamp from Bunnings buys you time but not a permanent fix — and any further damage caused by a DIY repair failing can void your insurance claim." },
     ]}
