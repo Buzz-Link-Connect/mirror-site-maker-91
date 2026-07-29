@@ -74,19 +74,16 @@ export const Seo = ({
     setMeta("twitter:image", image);
 
     setLink("canonical", url);
+  }, [title, description, path, ogTitle, ogDescription, ogImage, ogType, ogSiteName, ogLocale, canonical, keywords, robots]);
 
-    let script = document.getElementById("page-jsonld") as HTMLScriptElement | null;
-    if (jsonLd) {
-      if (!script) {
-        script = document.createElement("script");
-        script.type = "application/ld+json";
-        script.id = "page-jsonld";
-        document.head.appendChild(script);
-      }
-      script.text = JSON.stringify(jsonLd);
-    } else if (script) {
-      script.remove();
-    }
-  }, [title, description, path, jsonLd, ogTitle, ogDescription, ogImage, canonical, keywords]);
-  return null;
+  // JSON-LD is rendered into the markup (not injected via effect) so it is
+  // present in the server-rendered HTML for crawlers that don't run JS.
+  if (!jsonLd) return null;
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+    />
+  );
 };
+
