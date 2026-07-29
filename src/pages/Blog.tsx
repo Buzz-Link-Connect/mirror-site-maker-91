@@ -180,9 +180,9 @@ const Blog = () => {
     })),
   };
 
-  const FacetGroup = <T extends string>({
+  const FacetGroup = ({
     label, options, active, onChange,
-  }: { label: string; options: (T | "All")[]; active: T | "All"; onChange: (v: T | "All") => void }) => (
+  }: { label: string; options: string[]; active: string; onChange: (v: string) => void }) => (
     <div>
       <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">{label}</p>
       <div className="flex flex-wrap gap-2 lg:flex-col lg:gap-1">
@@ -203,9 +203,10 @@ const Blog = () => {
 
   const FiltersInner = () => (
     <div className="space-y-6">
-      <FacetGroup label="Topic" options={["All", ...LC_TOPICS] as (LCTopic | "All")[]} active={topic} onChange={setTopic} />
-      <FacetGroup label="Content type" options={["All", ...LC_TYPES] as (LCType | "All")[]} active={type} onChange={setType} />
-      <FacetGroup label="Audience" options={["All", ...LC_AUDIENCES] as (LCAudience | "All")[]} active={audience} onChange={setAudience} />
+      <FacetGroup label="Topic" options={["All", ...LC_TOPICS]} active={topic} onChange={(v) => setTopic(v as LCTopic | "All")} />
+      <FacetGroup label="Content type" options={["All", ...LC_TYPES]} active={type} onChange={(v) => setType(v as LCType | "All")} />
+      <FacetGroup label="Audience" options={["All", ...LC_AUDIENCES]} active={audience} onChange={(v) => setAudience(v as LCAudience | "All")} />
+
       {anyFilterActive && (
         <Button variant="outline" size="sm" className="w-full" onClick={resetAll}>
           <X className="mr-1 h-4 w-4" /> Clear all filters
