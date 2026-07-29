@@ -259,7 +259,7 @@ const Blog = () => {
       <Seo
         title="Learning Centre | Plumbing Guides, Costs & FAQs | J.O. Plumbing"
         description="Everything Melbourne homeowners, renters and property managers need before booking a plumber — costs, emergency steps, drain guides and straight answers."
-        path="/blog"
+        path="/learning-centre"
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
