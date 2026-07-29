@@ -151,6 +151,45 @@ export function Navigate({ to, replace, state }: { to: string; replace?: boolean
 
 export const Outlet = TSOutlet;
 
-// ---------- NavLink (minimal) ----------
+// ---------- NavLink ----------
 
-export const NavLink = Link;
+export type NavLinkRenderState = { isActive: boolean; isPending: boolean };
+
+export type NavLinkProps = Omit<LinkProps, "className" | "style"> & {
+  end?: boolean;
+  caseSensitive?: boolean;
+  className?: string | ((state: NavLinkRenderState) => string | undefined);
+  style?: React.CSSProperties | ((state: NavLinkRenderState) => React.CSSProperties | undefined);
+  children?: ReactNode | ((state: NavLinkRenderState) => ReactNode);
+};
+
+export const NavLink = forwardRef<HTMLAnchorElement, NavLinkProps>(function NavLink(
+  { to, end, caseSensitive, className, style, children, ...rest },
+  ref,
+) {
+  const loc = tsLocation();
+  const { pathname } = parseTo(to);
+  const normalize = (p: string) => (p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p);
+  let target = normalize(pathname === "." ? loc.pathname : pathname);
+  let current = normalize(loc.pathname);
+  if (!caseSensitive) {
+    target = target.toLowerCase();
+    current = current.toLowerCase();
+  }
+  const isActive = end ? current === target : current === target || current.startsWith(`${target}/`);
+  const state: NavLinkRenderState = { isActive, isPending: false };
+  const resolvedClassName = typeof className === "function" ? className(state) : className;
+  const resolvedStyle = typeof style === "function" ? style(state) : style;
+  return (
+    <Link
+      ref={ref}
+      to={to}
+      className={resolvedClassName}
+      style={resolvedStyle}
+      aria-current={isActive ? "page" : undefined}
+      {...(rest as Record<string, unknown>)}
+    >
+      {typeof children === "function" ? children(state) : children}
+    </Link>
+  );
+});
