@@ -105,7 +105,7 @@ const CALLOUT_FAQS = [
 const FAQS = [
   {
     q: "Why won't you give me an exact price over the phone?",
-    a: "Because we'd be guessing — and a guess that's too low means we either lose money or hit you with extras later. Both are bad for you. We give you a tight range over the phone, then a fixed written price the moment we've seen the job. Diagnosis is part of the call-out fee, and the call-out is credited if you go ahead.",
+    a: "Because we'd be guessing — and a guess that's too low means we either lose money or hit you with extras later. Both are bad for you. We give you a tight range over the phone, then a fixed written price the moment we've seen the job. The Site Inspection is part of the call-out fee, and the call-out is credited if you go ahead.",
   },
   {
     q: "Is your call-out fee refunded if I don't go ahead?",
@@ -117,7 +117,7 @@ const FAQS = [
   },
   {
     q: "Do you charge more on weekends?",
-    a: "Yes — but only the call-out portion ($165 after-hours/weekends vs $55 Mon–Fri). The hourly rate and parts cost the same. Some plumbers double their hourly on weekends. We don't.",
+    a: "Yes — but only the call-out portion ($185 Saturday & Sunday 7am–5pm, $265 after-hours and public holidays, vs $55 Mon–Fri). The hourly rate and parts cost the same. Some plumbers double their hourly on weekends. We don't.",
   },
   {
     q: "Can I get it cheaper from someone else?",
@@ -155,7 +155,7 @@ const ESTIMATE_FAQS = [
   },
   {
     q: "How is the final quote confirmed on site?",
-    a: "It's a 4-step process every time: (1) we arrive, isolate water/gas if needed, and inspect the actual job — not just the symptom. (2) We take photos of anything relevant (corrosion, access, existing parts) and show them to you. (3) We write a fixed-price quote on our tablet covering labour, parts brand options, compliance, and any access work — itemised so you can see exactly what you're paying for. (4) You sign (or decline) before we touch a single tool. If you decline, you only owe the call-out fee ($55 weekday / $165 after-hours).",
+    a: "It's a 4-step process every time: (1) we arrive, isolate water/gas if needed, and inspect the actual job — not just the symptom. (2) We take photos of anything relevant (corrosion, access, existing parts) and show them to you. (3) We write a fixed-price quote on our tablet covering labour, parts brand options, compliance, and any access work — itemised so you can see exactly what you're paying for. (4) You sign (or decline) before we touch a single tool. If you decline, you only owe the call-out fee ($55 weekday / $185 weekend / $265 after-hours).",
   },
   {
     q: "What if the job turns out to be smaller than the estimate?",
@@ -222,9 +222,9 @@ const Pricing = () => (
       <div className="container-prose max-w-3xl">
         <div className="text-center mb-10">
           <p className="eyebrow">Call-out fee FAQ</p>
-          <h2 className="mb-3">$55 weekdays · $165 after-hours &amp; weekends</h2>
+          <h2 className="mb-3">$55 weekdays · $185 weekends · $265 after-hours</h2>
           <p className="text-muted-foreground">
-            Two simple rates — and the same flat <strong>$165</strong> applies to genuine 24/7 emergencies. Here's exactly how it works, with no fine print.
+            Three simple rates, depending on when you need us — and no separate 'emergency' markup. Here's exactly how it works, with no fine print.
           </p>
         </div>
         <Faq items={CALLOUT_FAQS} />
