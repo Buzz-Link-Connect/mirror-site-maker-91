@@ -189,7 +189,7 @@ export const NavLink = forwardRef<HTMLAnchorElement, NavLinkProps>(function NavL
       aria-current={isActive ? "page" : undefined}
       {...(rest as Record<string, unknown>)}
     >
-      {typeof children === "function" ? children(state) : children}
+      {typeof children === "function" ? (children as (s: NavLinkRenderState) => ReactNode)(state) : children}
     </Link>
   );
 });
