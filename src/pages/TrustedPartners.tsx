@@ -29,8 +29,9 @@ export const PARTNERS: {
     blurb:
       "Australian AI sales and lead-response platform for trades businesses — website chat, 24/7 call answering and automated follow-up that turns enquiries into booked jobs.",
     url: "https://buzzlink.com.au/",
-    phone: "1300 555 044",
+    phone: "0481 614 999",
     email: "support@buzzlinkconnect.au",
+
     logoUrl: buzzlinkLogo.url,
     logoOnDark: true,
   },
