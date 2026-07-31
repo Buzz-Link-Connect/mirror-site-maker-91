@@ -168,6 +168,14 @@ const TrustedPartners = () => {
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {list.map((p) => (
                     <div key={p.name} className="rounded-lg border bg-card p-5">
+                      {p.logoUrl && (
+                        <img
+                          src={p.logoUrl}
+                          alt={`${p.name} logo`}
+                          className="h-12 w-auto object-contain mb-4"
+                          loading="lazy"
+                        />
+                      )}
                       <p className="font-semibold mb-1">
                         {p.url ? (
                           <a
