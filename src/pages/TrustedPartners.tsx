@@ -3,6 +3,7 @@ import { Seo } from "@/components/Seo";
 import { CtaBand } from "@/components/CtaBand";
 import { Handshake, Phone, Mail, ShieldCheck, Building2, Wrench, CheckCircle } from "lucide-react";
 import { SITE } from "@/lib/site";
+import uvLogo from "@/assets/uv-window-coatings-logo.png.asset.json";
 
 /**
  * Edit this list to add or remove partners.
@@ -15,6 +16,7 @@ export const PARTNERS: {
   url?: string;
   phone?: string;
   email?: string;
+  logoUrl?: string;
 }[] = [
   {
     name: "UV Window Coatings",
@@ -23,6 +25,7 @@ export const PARTNERS: {
     url: "https://www.uvwindowcoatings.com.au/",
     phone: "1300 137 036",
     email: "mail@uvwindowcoatings.com.au",
+    logoUrl: uvLogo.url,
   },
   {
     name: "Flare Real Estate",
@@ -66,7 +69,7 @@ export const PARTNERS: {
   },
 ];
 
-const CATEGORIES = ["Property management", "Owners corporations", "Trade & supply"] as const;
+const CATEGORIES = ["Trade & supply", "Owners corporations", "Property management"] as const;
 
 const WHY = [
   {
@@ -122,7 +125,7 @@ const TrustedPartners = () => {
       />
 
       {/* Hero */}
-      <section className="bg-[image:var(--gradient-hero)] text-primary-foreground">
+      <section className="bg-[image:var(--gradient-hero)] text-primary-foreground min-h-[calc(100vh-80px)] flex items-center">
         <div className="container-prose py-20 md:py-28">
           <p className="eyebrow text-accent flex items-center gap-2">
             <Handshake className="h-4 w-4" /> Our partner network
@@ -165,6 +168,14 @@ const TrustedPartners = () => {
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {list.map((p) => (
                     <div key={p.name} className="rounded-lg border bg-card p-5">
+                      {p.logoUrl && (
+                        <img
+                          src={p.logoUrl}
+                          alt={`${p.name} logo`}
+                          className="h-12 w-auto object-contain mb-4"
+                          loading="lazy"
+                        />
+                      )}
                       <p className="font-semibold mb-1">
                         {p.url ? (
                           <a
