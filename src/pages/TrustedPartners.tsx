@@ -7,6 +7,7 @@ import uvLogo from "@/assets/uv-window-coatings-full-logo.png.asset.json";
 import driveCreativeLogo from "@/assets/drive-creative-logo.webp.asset.json";
 import newlinePaintingLogo from "@/assets/newline-painting-logo.png.asset.json";
 import jtwLogo from "@/assets/jtw-building-logo.webp.asset.json";
+import buzzlinkLogo from "@/assets/buzzlink-logo.png.asset.json";
 
 /**
  * Edit this list to add or remove partners.
@@ -20,7 +21,19 @@ export const PARTNERS: {
   phone?: string;
   email?: string;
   logoUrl?: string;
+  logoOnDark?: boolean;
 }[] = [
+  {
+    name: "Buzzlink Connect",
+    category: "Trade & supply",
+    blurb:
+      "Australian AI sales and lead-response platform for trades businesses — website chat, 24/7 call answering and automated follow-up that turns enquiries into booked jobs.",
+    url: "https://buzzlink.com.au/",
+    phone: "1300 555 044",
+    email: "support@buzzlinkconnect.au",
+    logoUrl: buzzlinkLogo.url,
+    logoOnDark: true,
+  },
   {
     name: "UV Window Coatings",
     category: "Trade & supply",
