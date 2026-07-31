@@ -51,6 +51,16 @@ export const PARTNERS: {
     logoUrl: newlinePaintingLogo.url,
   },
   {
+    name: "JTW Building Group",
+    category: "Trade & supply",
+    blurb:
+      "South East Melbourne custom home builders and luxury renovation specialists — knockdown rebuilds, extensions and major renovations across the eastern, south eastern and bayside suburbs.",
+    url: "https://www.jtwbuildinggroup.com.au/",
+    phone: "+61 424 023 677",
+    email: "admin@jtwbuildinggroup.com.au",
+    logoUrl: jtwLogo.url,
+  },
+  {
     name: "Flare Real Estate",
     category: "Property management",
     blurb: "Maintenance panel plumber for rental portfolios across Melbourne's east.",
