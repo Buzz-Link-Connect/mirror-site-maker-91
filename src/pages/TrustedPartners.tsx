@@ -16,6 +16,7 @@ export const PARTNERS: {
   url?: string;
   phone?: string;
   email?: string;
+  logoUrl?: string;
 }[] = [
   {
     name: "UV Window Coatings",
@@ -24,6 +25,7 @@ export const PARTNERS: {
     url: "https://www.uvwindowcoatings.com.au/",
     phone: "1300 137 036",
     email: "mail@uvwindowcoatings.com.au",
+    logoUrl: uvLogo.url,
   },
   {
     name: "Flare Real Estate",
