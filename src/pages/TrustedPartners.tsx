@@ -8,6 +8,8 @@ import driveCreativeLogo from "@/assets/drive-creative-logo.webp.asset.json";
 import newlinePaintingLogo from "@/assets/newline-painting-logo.png.asset.json";
 import jtwLogo from "@/assets/jtw-building-logo.webp.asset.json";
 import buzzlinkLogo from "@/assets/buzzlink-logo.png.asset.json";
+import fullyPromotedLogo from "@/assets/fully-promoted-logo.webp.asset.json";
+
 
 /**
  * Edit this list to add or remove partners.
@@ -74,6 +76,16 @@ export const PARTNERS: {
     email: "admin@jtwbuildinggroup.com.au",
     logoUrl: jtwLogo.url,
   },
+  {
+    name: "Fully Promoted Mount Waverley",
+    category: "Trade & supply",
+    blurb:
+      "Mount Waverley promotional products, branded apparel and corporate uniform specialists — custom embroidery, screen printing and merchandise for trades and local businesses.",
+    url: "https://fullypromoted.com.au/stores/mount-waverley",
+    phone: "(03) 8566 8480",
+    logoUrl: fullyPromotedLogo.url,
+  },
+
   {
     name: "Flare Real Estate",
     category: "Property management",
