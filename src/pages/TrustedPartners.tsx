@@ -1,7 +1,7 @@
 import { Link } from "@/lib/router-compat";
 import { Seo } from "@/components/Seo";
 import { CtaBand } from "@/components/CtaBand";
-import { Handshake, Phone, ShieldCheck, Building2, Wrench, CheckCircle } from "lucide-react";
+import { Handshake, Phone, Mail, ShieldCheck, Building2, Wrench, CheckCircle } from "lucide-react";
 import { SITE } from "@/lib/site";
 
 /**
@@ -13,7 +13,17 @@ export const PARTNERS: {
   category: string;
   blurb: string;
   url?: string;
+  phone?: string;
+  email?: string;
 }[] = [
+  {
+    name: "UV Window Coatings",
+    category: "Trade & supply",
+    blurb: "Premium window film, tinting and protective coatings for residential and commercial properties across Melbourne.",
+    url: "https://www.uvwindowcoatings.com.au/",
+    phone: "1300 137 036",
+    email: "mail@uvwindowcoatings.com.au",
+  },
   {
     name: "Flare Real Estate",
     category: "Property management",
@@ -169,7 +179,27 @@ const TrustedPartners = () => {
                           p.name
                         )}
                       </p>
-                      <p className="text-sm text-muted-foreground">{p.blurb}</p>
+                      <p className="text-sm text-muted-foreground mb-3">{p.blurb}</p>
+                      {(p.phone || p.email) && (
+                        <div className="space-y-1.5">
+                          {p.phone && (
+                            <a
+                              href={`tel:${p.phone.replace(/\s/g, "")}`}
+                              className="flex items-center gap-1.5 text-sm text-accent hover:underline"
+                            >
+                              <Phone className="h-3.5 w-3.5" /> {p.phone}
+                            </a>
+                          )}
+                          {p.email && (
+                            <a
+                              href={`mailto:${p.email}`}
+                              className="flex items-center gap-1.5 text-sm text-accent hover:underline"
+                            >
+                              <Mail className="h-3.5 w-3.5" /> {p.email}
+                            </a>
+                          )}
+                        </div>
+                      )}
                     </div>
                   ))}
                 </div>
