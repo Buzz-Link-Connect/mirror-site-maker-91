@@ -179,7 +179,27 @@ const TrustedPartners = () => {
                           p.name
                         )}
                       </p>
-                      <p className="text-sm text-muted-foreground">{p.blurb}</p>
+                      <p className="text-sm text-muted-foreground mb-3">{p.blurb}</p>
+                      {(p.phone || p.email) && (
+                        <div className="space-y-1.5">
+                          {p.phone && (
+                            <a
+                              href={`tel:${p.phone.replace(/\s/g, "")}`}
+                              className="flex items-center gap-1.5 text-sm text-accent hover:underline"
+                            >
+                              <Phone className="h-3.5 w-3.5" /> {p.phone}
+                            </a>
+                          )}
+                          {p.email && (
+                            <a
+                              href={`mailto:${p.email}`}
+                              className="flex items-center gap-1.5 text-sm text-accent hover:underline"
+                            >
+                              <Mail className="h-3.5 w-3.5" /> {p.email}
+                            </a>
+                          )}
+                        </div>
+                      )}
                     </div>
                   ))}
                 </div>
