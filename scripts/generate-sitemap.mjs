@@ -34,6 +34,7 @@ const staticPages = [
   { path: "/emergency-plumber-melbourne",  priority: 0.9, changefreq: "weekly" },
   { path: "/24-hour-plumber-melbourne",    priority: 0.9, changefreq: "weekly" },
   { path: "/property-managers",            priority: 0.8, changefreq: "monthly" },
+  { path: "/trusted-partners",             priority: 0.6, changefreq: "monthly" },
 ];
 
 // --- Services ---------------------------------------------------------------

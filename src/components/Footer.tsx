@@ -41,6 +41,7 @@ export const Footer = () => (
         <ul className="mt-4 space-y-1 text-sm text-primary-foreground/80">
           <li><Link to="/about" className="hover:text-accent">About us</Link></li>
           <li><Link to="/property-managers" className="hover:text-accent">Property managers & OC</Link></li>
+          <li><Link to="/trusted-partners" className="hover:text-accent">Trusted partners</Link></li>
           <li><Link to="/pricing" className="hover:text-accent">Pricing guide</Link></li>
           <li><Link to="/reviews" className="hover:text-accent">Reviews</Link></li>
           <li><Link to="/learning-centre" className="hover:text-accent">Learning Centre</Link></li>
