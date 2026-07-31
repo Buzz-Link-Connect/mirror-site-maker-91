@@ -125,7 +125,7 @@ const TrustedPartners = () => {
       />
 
       {/* Hero */}
-      <section className="bg-[image:var(--gradient-hero)] text-primary-foreground">
+      <section className="bg-[image:var(--gradient-hero)] text-primary-foreground min-h-[calc(100vh-80px)] flex items-center">
         <div className="container-prose py-20 md:py-28">
           <p className="eyebrow text-accent flex items-center gap-2">
             <Handshake className="h-4 w-4" /> Our partner network
