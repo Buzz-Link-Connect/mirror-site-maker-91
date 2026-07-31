@@ -83,6 +83,7 @@ export const PARTNERS: {
       "Mount Waverley promotional products, branded apparel and corporate uniform specialists — custom embroidery, screen printing and merchandise for trades and local businesses.",
     url: "https://fullypromoted.com.au/stores/mount-waverley",
     phone: "(03) 8566 8480",
+    email: "mtwaverley@fullypromoted.com.au",
     logoUrl: fullyPromotedLogo.url,
   },
 
