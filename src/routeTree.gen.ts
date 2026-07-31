@@ -21,6 +21,7 @@ import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PropertyManagersRouteImport } from './routes/property-managers'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as ReviewsRouteImport } from './routes/reviews'
+import { Route as TrustedPartnersRouteImport } from './routes/trusted-partners'
 import { Route as AreasIndexRouteImport } from './routes/areas/index'
 import { Route as AreasSlugRouteImport } from './routes/areas/$slug'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
@@ -95,6 +96,11 @@ const ResourcesRoute = ResourcesRouteImport.update({
 const ReviewsRoute = ReviewsRouteImport.update({
   id: '/reviews',
   path: '/reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrustedPartnersRoute = TrustedPartnersRouteImport.update({
+  id: '/trusted-partners',
+  path: '/trusted-partners',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AreasIndexRoute = AreasIndexRouteImport.update({
@@ -184,6 +190,7 @@ export interface FileRoutesByFullPath {
   '/property-managers': typeof PropertyManagersRoute
   '/resources': typeof ResourcesRoute
   '/reviews': typeof ReviewsRoute
+  '/trusted-partners': typeof TrustedPartnersRoute
   '/areas/$slug': typeof AreasSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/internal/schema-validator': typeof InternalSchemaValidatorRoute
@@ -212,6 +219,7 @@ export interface FileRoutesByTo {
   '/property-managers': typeof PropertyManagersRoute
   '/resources': typeof ResourcesRoute
   '/reviews': typeof ReviewsRoute
+  '/trusted-partners': typeof TrustedPartnersRoute
   '/areas/$slug': typeof AreasSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/internal/schema-validator': typeof InternalSchemaValidatorRoute
@@ -241,6 +249,7 @@ export interface FileRoutesById {
   '/property-managers': typeof PropertyManagersRoute
   '/resources': typeof ResourcesRoute
   '/reviews': typeof ReviewsRoute
+  '/trusted-partners': typeof TrustedPartnersRoute
   '/areas/$slug': typeof AreasSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/internal/schema-validator': typeof InternalSchemaValidatorRoute
@@ -271,6 +280,7 @@ export interface FileRouteTypes {
     | '/property-managers'
     | '/resources'
     | '/reviews'
+    | '/trusted-partners'
     | '/areas/$slug'
     | '/blog/$slug'
     | '/internal/schema-validator'
@@ -299,6 +309,7 @@ export interface FileRouteTypes {
     | '/property-managers'
     | '/resources'
     | '/reviews'
+    | '/trusted-partners'
     | '/areas/$slug'
     | '/blog/$slug'
     | '/internal/schema-validator'
@@ -327,6 +338,7 @@ export interface FileRouteTypes {
     | '/property-managers'
     | '/resources'
     | '/reviews'
+    | '/trusted-partners'
     | '/areas/$slug'
     | '/blog/$slug'
     | '/internal/schema-validator'
@@ -356,6 +368,7 @@ export interface RootRouteChildren {
   PropertyManagersRoute: typeof PropertyManagersRoute
   ResourcesRoute: typeof ResourcesRoute
   ReviewsRoute: typeof ReviewsRoute
+  TrustedPartnersRoute: typeof TrustedPartnersRoute
   AreasSlugRoute: typeof AreasSlugRoute
   BlogSlugRoute: typeof BlogSlugRoute
   InternalSchemaValidatorRoute: typeof InternalSchemaValidatorRoute
@@ -456,6 +469,13 @@ declare module '@tanstack/react-router' {
       path: '/reviews'
       fullPath: '/reviews'
       preLoaderRoute: typeof ReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trusted-partners': {
+      id: '/trusted-partners'
+      path: '/trusted-partners'
+      fullPath: '/trusted-partners'
+      preLoaderRoute: typeof TrustedPartnersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/areas/': {
@@ -572,6 +592,7 @@ const rootRouteChildren: RootRouteChildren = {
   PropertyManagersRoute: PropertyManagersRoute,
   ResourcesRoute: ResourcesRoute,
   ReviewsRoute: ReviewsRoute,
+  TrustedPartnersRoute: TrustedPartnersRoute,
   AreasSlugRoute: AreasSlugRoute,
   BlogSlugRoute: BlogSlugRoute,
   InternalSchemaValidatorRoute: InternalSchemaValidatorRoute,
@@ -590,3 +611,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

@@ -30,6 +30,7 @@ const groups: Group[] = [
 const nav: Item[] = [
   { to: "/areas", label: "Service Areas" },
   { to: "/property-managers", label: "Property Managers" },
+  { to: "/trusted-partners", label: "Trusted Partners" },
   { to: "/contact", label: "Contact" },
 ];
 
