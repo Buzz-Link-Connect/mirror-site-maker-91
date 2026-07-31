@@ -29,6 +29,16 @@ export const PARTNERS: {
     logoUrl: uvLogo.url,
   },
   {
+    name: "Drive Creative",
+    category: "Trade & supply",
+    blurb:
+      "Melbourne vehicle wrap specialists — fleet branding, commercial vehicle wraps and custom graphics designed, printed and installed in-house.",
+    url: "https://drivecreative.com.au/",
+    phone: "03 9580 9595",
+    email: "info@drivecreative.com.au",
+    logoUrl: driveCreativeLogo.url,
+  },
+  {
     name: "Flare Real Estate",
     category: "Property management",
     blurb: "Maintenance panel plumber for rental portfolios across Melbourne's east.",
