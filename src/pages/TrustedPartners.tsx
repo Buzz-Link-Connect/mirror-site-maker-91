@@ -215,12 +215,20 @@ const TrustedPartners = () => {
                   {list.map((p) => (
                     <div key={p.name} className="rounded-lg border bg-card p-5">
                       {p.logoUrl && (
-                        <img
-                          src={p.logoUrl}
-                          alt={`${p.name} logo`}
-                          className="h-auto w-full max-w-[200px] object-contain mb-4"
-                          loading="lazy"
-                        />
+                        <div
+                          className={
+                            p.logoOnDark
+                              ? "mb-4 inline-flex rounded-md bg-primary px-3 py-2 max-w-[220px]"
+                              : "mb-4"
+                          }
+                        >
+                          <img
+                            src={p.logoUrl}
+                            alt={`${p.name} logo`}
+                            className="h-auto w-full max-w-[200px] object-contain"
+                            loading="lazy"
+                          />
+                        </div>
                       )}
                       <p className="font-semibold mb-1">
                         {p.url ? (
