@@ -40,6 +40,16 @@ export const PARTNERS: {
     logoUrl: driveCreativeLogo.url,
   },
   {
+    name: "Newline Painting",
+    category: "Trade & supply",
+    blurb:
+      "Award-winning Melbourne painters handling interior and exterior residential and commercial painting, with a focus on premium finishes and clean site work.",
+    url: "https://www.newlinepainting.com.au/",
+    phone: "1300 044 206",
+    email: "support@newlinepainting.com.au",
+    logoUrl: newlinePaintingLogo.url,
+  },
+  {
     name: "Flare Real Estate",
     category: "Property management",
     blurb: "Maintenance panel plumber for rental portfolios across Melbourne's east.",
