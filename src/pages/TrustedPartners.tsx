@@ -13,7 +13,17 @@ export const PARTNERS: {
   category: string;
   blurb: string;
   url?: string;
+  phone?: string;
+  email?: string;
 }[] = [
+  {
+    name: "UV Window Coatings",
+    category: "Trade & supply",
+    blurb: "Premium window film, tinting and protective coatings for residential and commercial properties across Melbourne.",
+    url: "https://www.uvwindowcoatings.com.au/",
+    phone: "1300 137 036",
+    email: "mail@uvwindowcoatings.com.au",
+  },
   {
     name: "Flare Real Estate",
     category: "Property management",
