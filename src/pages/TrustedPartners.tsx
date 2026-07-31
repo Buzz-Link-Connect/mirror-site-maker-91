@@ -77,6 +77,16 @@ export const PARTNERS: {
     logoUrl: jtwLogo.url,
   },
   {
+    name: "Fully Promoted Mount Waverley",
+    category: "Trade & supply",
+    blurb:
+      "Mount Waverley promotional products, branded apparel and corporate uniform specialists — custom embroidery, screen printing and merchandise for trades and local businesses.",
+    url: "https://fullypromoted.com.au/stores/mount-waverley",
+    phone: "(03) 8566 8480",
+    logoUrl: fullyPromotedLogo.url,
+  },
+
+  {
     name: "Flare Real Estate",
     category: "Property management",
     blurb: "Maintenance panel plumber for rental portfolios across Melbourne's east.",
