@@ -1,7 +1,7 @@
 import { Link } from "@/lib/router-compat";
 import { Seo } from "@/components/Seo";
 import { CtaBand } from "@/components/CtaBand";
-import { Handshake, Phone, Mail, ShieldCheck, Building2, Wrench, CheckCircle } from "lucide-react";
+import { Handshake, Phone, Mail, Globe, ShieldCheck, Building2, Wrench, CheckCircle } from "lucide-react";
 import { SITE } from "@/lib/site";
 import uvLogo from "@/assets/uv-window-coatings-full-logo.png.asset.json";
 import driveCreativeLogo from "@/assets/drive-creative-logo.webp.asset.json";
@@ -213,8 +213,19 @@ const TrustedPartners = () => {
                         )}
                       </p>
                       <p className="text-sm text-muted-foreground mb-3">{p.blurb}</p>
-                      {(p.phone || p.email) && (
+                      {(p.phone || p.email || p.url) && (
                         <div className="space-y-1.5">
+                          {p.url && (
+                            <a
+                              href={p.url}
+                              target="_blank"
+                              rel="noopener noreferrer nofollow"
+                              className="flex items-center gap-1.5 text-sm text-accent hover:underline"
+                            >
+                              <Globe className="h-3.5 w-3.5" />{" "}
+                              {p.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                            </a>
+                          )}
                           {p.phone && (
                             <a
                               href={`tel:${p.phone.replace(/\s/g, "")}`}
