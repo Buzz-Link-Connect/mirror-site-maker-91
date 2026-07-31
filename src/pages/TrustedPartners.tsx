@@ -4,7 +4,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { Handshake, Phone, Mail, ShieldCheck, Building2, Wrench, CheckCircle } from "lucide-react";
 import { SITE } from "@/lib/site";
 import uvLogo from "@/assets/uv-window-coatings-full-logo.png.asset.json";
-import driveCreativeLogo from "@/assets/drive-creative-logo.png.asset.json";
+import driveCreativeLogo from "@/assets/drive-creative-logo.webp.asset.json";
 
 /**
  * Edit this list to add or remove partners.
