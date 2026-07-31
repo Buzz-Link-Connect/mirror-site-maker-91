@@ -172,7 +172,7 @@ const TrustedPartners = () => {
                         <img
                           src={p.logoUrl}
                           alt={`${p.name} logo`}
-                          className="h-12 w-auto object-contain mb-4"
+                          className="h-auto w-full max-w-[200px] object-contain mb-4"
                           loading="lazy"
                         />
                       )}
