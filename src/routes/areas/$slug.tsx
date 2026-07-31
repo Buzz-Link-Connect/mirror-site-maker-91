@@ -16,7 +16,7 @@ export const Route = createFileRoute("/areas/$slug")({
 
     if (!suburb || !meta) {
       return pageHead({
-        title: "Service Areas | Plumbers Across South-East Melbourne | JO Plumbing",
+        title: "Service Areas | Plumbers Across Melbourne's Eastern Suburbs | JO Plumbing",
         description:
           "Licensed plumbers across Melbourne's eastern suburbs — find your suburb for local response times, pricing and services.",
         path: "/areas",
