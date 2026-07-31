@@ -5,6 +5,7 @@ import { Handshake, Phone, Mail, ShieldCheck, Building2, Wrench, CheckCircle } f
 import { SITE } from "@/lib/site";
 import uvLogo from "@/assets/uv-window-coatings-full-logo.png.asset.json";
 import driveCreativeLogo from "@/assets/drive-creative-logo.webp.asset.json";
+import newlinePaintingLogo from "@/assets/newline-painting-logo.png.asset.json";
 
 /**
  * Edit this list to add or remove partners.
