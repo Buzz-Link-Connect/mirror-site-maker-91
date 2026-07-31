@@ -69,7 +69,7 @@ export const PARTNERS: {
   },
 ];
 
-const CATEGORIES = ["Property management", "Owners corporations", "Trade & supply"] as const;
+const CATEGORIES = ["Trade & supply", "Owners corporations", "Property management"] as const;
 
 const WHY = [
   {
