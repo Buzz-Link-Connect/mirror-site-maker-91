@@ -1,7 +1,7 @@
 import { Link } from "@/lib/router-compat";
 import { Seo } from "@/components/Seo";
 import { CtaBand } from "@/components/CtaBand";
-import { Handshake, Phone, Mail, ShieldCheck, Building2, Wrench, CheckCircle } from "lucide-react";
+import { Handshake, Phone, Mail, Globe, ShieldCheck, Building2, Wrench, CheckCircle } from "lucide-react";
 import { SITE } from "@/lib/site";
 import uvLogo from "@/assets/uv-window-coatings-full-logo.png.asset.json";
 import driveCreativeLogo from "@/assets/drive-creative-logo.webp.asset.json";
