@@ -5,6 +5,7 @@ import { Handshake, Phone, Mail, ShieldCheck, Building2, Wrench, CheckCircle } f
 import { SITE } from "@/lib/site";
 import uvLogo from "@/assets/uv-window-coatings-full-logo.png.asset.json";
 import driveCreativeLogo from "@/assets/drive-creative-logo.webp.asset.json";
+import newlinePaintingLogo from "@/assets/newline-painting-logo.png.asset.json";
 
 /**
  * Edit this list to add or remove partners.
@@ -37,6 +38,16 @@ export const PARTNERS: {
     phone: "03 9580 9595",
     email: "info@drivecreative.com.au",
     logoUrl: driveCreativeLogo.url,
+  },
+  {
+    name: "Newline Painting",
+    category: "Trade & supply",
+    blurb:
+      "Award-winning Melbourne painters handling interior and exterior residential and commercial painting, with a focus on premium finishes and clean site work.",
+    url: "https://www.newlinepainting.com.au/",
+    phone: "1300 044 206",
+    email: "support@newlinepainting.com.au",
+    logoUrl: newlinePaintingLogo.url,
   },
   {
     name: "Flare Real Estate",
