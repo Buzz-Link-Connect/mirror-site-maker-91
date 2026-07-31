@@ -8,6 +8,8 @@ import driveCreativeLogo from "@/assets/drive-creative-logo.webp.asset.json";
 import newlinePaintingLogo from "@/assets/newline-painting-logo.png.asset.json";
 import jtwLogo from "@/assets/jtw-building-logo.webp.asset.json";
 import buzzlinkLogo from "@/assets/buzzlink-logo.png.asset.json";
+import fullyPromotedLogo from "@/assets/fully-promoted-logo.webp.asset.json";
+
 
 /**
  * Edit this list to add or remove partners.
