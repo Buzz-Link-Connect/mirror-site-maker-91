@@ -4,6 +4,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { Handshake, Phone, Mail, ShieldCheck, Building2, Wrench, CheckCircle } from "lucide-react";
 import { SITE } from "@/lib/site";
 import uvLogo from "@/assets/uv-window-coatings-full-logo.png.asset.json";
+import driveCreativeLogo from "@/assets/drive-creative-logo.png.asset.json";
 
 /**
  * Edit this list to add or remove partners.
@@ -26,6 +27,16 @@ export const PARTNERS: {
     phone: "1300 137 036",
     email: "mail@uvwindowcoatings.com.au",
     logoUrl: uvLogo.url,
+  },
+  {
+    name: "Drive Creative",
+    category: "Trade & supply",
+    blurb:
+      "Melbourne vehicle wrap specialists — fleet branding, commercial vehicle wraps and custom graphics designed, printed and installed in-house.",
+    url: "https://drivecreative.com.au/",
+    phone: "03 9580 9595",
+    email: "info@drivecreative.com.au",
+    logoUrl: driveCreativeLogo.url,
   },
   {
     name: "Flare Real Estate",
