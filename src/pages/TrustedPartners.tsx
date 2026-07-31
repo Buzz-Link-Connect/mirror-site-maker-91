@@ -3,7 +3,7 @@ import { Seo } from "@/components/Seo";
 import { CtaBand } from "@/components/CtaBand";
 import { Handshake, Phone, Mail, ShieldCheck, Building2, Wrench, CheckCircle } from "lucide-react";
 import { SITE } from "@/lib/site";
-import uvLogo from "@/assets/uv-window-coatings-logo.png.asset.json";
+import uvLogo from "@/assets/uv-window-coatings-full-logo.png.asset.json";
 
 /**
  * Edit this list to add or remove partners.
@@ -172,7 +172,7 @@ const TrustedPartners = () => {
                         <img
                           src={p.logoUrl}
                           alt={`${p.name} logo`}
-                          className="h-12 w-auto object-contain mb-4"
+                          className="h-auto w-full max-w-[200px] object-contain mb-4"
                           loading="lazy"
                         />
                       )}
