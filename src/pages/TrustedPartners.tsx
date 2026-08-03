@@ -94,6 +94,7 @@ export const PARTNERS: {
       "Full-service Mount Waverley sign centre — building and fascia signs, vehicle graphics, window frosting, banners and 3D router-cut signage designed, printed and installed for South East Melbourne businesses.",
     url: "https://www.signarama.com.au/store/mount-waverley",
     phone: "1300 810 350",
+    email: "noel.mtwav@signarama.com.au",
     logoUrl: signaramaLogo.url,
   },
 
