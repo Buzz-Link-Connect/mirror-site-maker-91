@@ -188,11 +188,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         type: "text/javascript",
         src: SA_DYNAMIC_SRC,
       },
-      {
-        src: "https://beta.leadconnectorhq.com/loader.js",
-        "data-resources-url": "https://beta.leadconnectorhq.com/chat-widget/loader.js",
-        "data-widget-id": "67c12de9a81d1c8af5d77276",
-      },
+      { children: CHAT_WIDGET_SNIPPET },
     ],
   }),
   component: RootComponent,
