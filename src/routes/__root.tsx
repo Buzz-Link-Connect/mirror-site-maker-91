@@ -33,6 +33,11 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-6MN8ZKY6C3', { send_page_view: false });`;
 
+const CHAT_WIDGET_SNIPPET = `window.company_id = '6a7052cb1a2a748318768304';
+var nlaiWidget = document.createElement('script');
+nlaiWidget.src = 'https://api.nextlevelai.site/widget/widget.js';
+document.getElementsByTagName('HEAD')[0].appendChild(nlaiWidget);`;
+
 const OTTO_SNIPPET = `(function (s, e, a, r, c, h, l, o, g, y) {
   s["SearchAtlasOttoObject"] = c;
   (s[c] =
