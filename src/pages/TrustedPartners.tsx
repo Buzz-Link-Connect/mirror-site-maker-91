@@ -9,6 +9,7 @@ import newlinePaintingLogo from "@/assets/newline-painting-logo.png.asset.json";
 import jtwLogo from "@/assets/jtw-building-logo.webp.asset.json";
 import buzzlinkLogo from "@/assets/buzzlink-logo.png.asset.json";
 import fullyPromotedLogo from "@/assets/fully-promoted-logo.webp.asset.json";
+import signaramaLogo from "@/assets/signarama-logo.png.asset.json";
 
 
 /**
@@ -85,6 +86,15 @@ export const PARTNERS: {
     phone: "(03) 8566 8480",
     email: "mtwaverley@fullypromoted.com.au",
     logoUrl: fullyPromotedLogo.url,
+  },
+  {
+    name: "Signarama Mount Waverley",
+    category: "Trade & supply",
+    blurb:
+      "Full-service Mount Waverley sign centre — building and fascia signs, vehicle graphics, window frosting, banners and 3D router-cut signage designed, printed and installed for South East Melbourne businesses.",
+    url: "https://www.signarama.com.au/store/mount-waverley",
+    phone: "1300 810 350",
+    logoUrl: signaramaLogo.url,
   },
 
   {
