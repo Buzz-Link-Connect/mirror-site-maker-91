@@ -9,6 +9,7 @@ import newlinePaintingLogo from "@/assets/newline-painting-logo.png.asset.json";
 import jtwLogo from "@/assets/jtw-building-logo.webp.asset.json";
 import buzzlinkLogo from "@/assets/buzzlink-logo.png.asset.json";
 import fullyPromotedLogo from "@/assets/fully-promoted-logo.webp.asset.json";
+import signaramaLogo from "@/assets/signarama-logo.png.asset.json";
 
 
 /**
