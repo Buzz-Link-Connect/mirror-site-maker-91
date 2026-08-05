@@ -285,7 +285,8 @@ const TrustedPartners = () => {
                           )}
                           {p.phone && (
                             <a
-                              href={`tel:${p.phone.replace(/\s/g, "")}`}
+                              href={`tel:${p.phone.replace(/[\s()]/g, "")}`}
+                              data-external-tel
                               className="flex items-center gap-1.5 text-sm text-accent hover:underline"
                             >
                               <Phone className="h-3.5 w-3.5" /> {p.phone}

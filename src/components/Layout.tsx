@@ -14,7 +14,7 @@ const restoreCorrectPhoneNumber = () => {
   const body = document.body;
   if (!body) return;
 
-  document.querySelectorAll<HTMLAnchorElement>('a[href^="tel:"]').forEach((anchor) => {
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="tel:"]:not([data-external-tel])').forEach((anchor) => {
     if (anchor.getAttribute("href") !== correctTelHref) {
       anchor.setAttribute("href", correctTelHref);
     }
