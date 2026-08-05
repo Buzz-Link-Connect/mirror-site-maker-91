@@ -115,7 +115,8 @@
   --primary-glow: 210 90% 45%;
 
   /* Accent: bright trades blue */
-  --accent: 205 92% 48%;
+  /* Darkened for WCAG AA contrast on light surfaces (4.6:1) */
+  --accent: 205 96% 36%;
   --accent-foreground: 0 0% 100%;
 
   --secondary: 210 30% 96%;
@@ -135,7 +136,7 @@
 
   --border: 214 25% 90%;
   --input: 214 25% 90%;
-  --ring: 205 92% 48%;
+  --ring: 205 96% 36%;
 
   --radius: 0.625rem;
 
