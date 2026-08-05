@@ -12,9 +12,15 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Layout } from "@/components/Layout";
+import { DeferredScripts } from "@/components/DeferredScripts";
 import NotFound from "@/pages/NotFound";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import appCss from "@/styles.css?url";
+
+const FONTS_HREF =
+  "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap";
+
+const FONT_SWAP_SNIPPET = `(function(){var l=document.getElementById('google-fonts');if(!l)return;var swap=function(){l.rel='stylesheet'};if(l.sheet){swap()}else{l.addEventListener('load',swap);setTimeout(swap,0)}})();`;
 
 const SITE_TITLE = "Plumber Near Me — Melbourne's Eastern Suburbs | J.O. Plumbing";
 const SITE_DESCRIPTION =
@@ -22,44 +28,10 @@ const SITE_DESCRIPTION =
 const OG_IMAGE =
   "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/c254b57e-0e31-4f7e-bd7e-6b6509849c2d";
 
-const GTM_SNIPPET = `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-WXJ8XWQ6');`;
 
-const GA4_SNIPPET = `window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-6MN8ZKY6C3', { send_page_view: false });`;
 
-const CHAT_WIDGET_SNIPPET = `window.company_id = '6a7052cb1a2a748318768304';
-var nlaiWidget = document.createElement('script');
-nlaiWidget.src = 'https://api.nextlevelai.site/widget/widget.js';
-document.getElementsByTagName('HEAD')[0].appendChild(nlaiWidget);`;
 
-const OTTO_SNIPPET = `(function (s, e, a, r, c, h, l, o, g, y) {
-  s["SearchAtlasOttoObject"] = c;
-  (s[c] =
-    s[c] ||
-    function () {
-      (s[c].q = s[c].q || []).push(arguments);
-    }),
-    (s[c].l = 1 * new Date());
-  (h = e.createElement(a)), (l = e.getElementsByTagName(a)[0]);
-  h.async = 1;
-  h.src = r;
-  l.parentNode.insertBefore(h, l);
-})(
-  window,
-  document,
-  "script",
-  "https://sa.searchatlas.com/api/v2/otto-url-handler/REPLACE_WITH_OTTO_UUID/?nowprocket",
-  "sa_otto"
-);`;
 
-const SA_DYNAMIC_SRC =
-  "data:text/javascript;base64,dmFyIHNjcmlwdCA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoInNjcmlwdCIpO3NjcmlwdC5zZXRBdHRyaWJ1dGUoIm5vd3Byb2NrZXQiLCAiIik7c2NyaXB0LnNldEF0dHJpYnV0ZSgibml0cm8tZXhjbHVkZSIsICIiKTtzY3JpcHQuc3JjID0gImh0dHBzOi8vYWlzZW8uYnV6emxpbmsuY29tLmF1L3NjcmlwdHMvZHluYW1pY19vcHRpbWl6YXRpb24uanMiO3NjcmlwdC5kYXRhc2V0LnV1aWQgPSAiMDZmN2Y5NzUtN2JlOS00ZjllLWI3OTItZmNjNjZkMWZmMTYxIjtzY3JpcHQuaWQgPSAic2EtZHluYW1pYy1vcHRpbWl6YXRpb24tbG9hZGVyIjtkb2N1bWVudC5oZWFkLmFwcGVuZENoaWxkKHNjcmlwdCk7";
 
 const LOCAL_BUSINESS_JSONLD = `{
   "@context": "https://schema.org",
@@ -176,24 +148,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "manifest", href: "/site.webmanifest" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      // Loaded as a preload + swapped to a stylesheet on load so it never blocks first paint.
       {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+        rel: "preload",
+        as: "style",
+        id: "google-fonts",
+        href: FONTS_HREF,
       },
     ],
     scripts: [
-      { children: GTM_SNIPPET },
-      { src: "https://www.googletagmanager.com/gtag/js?id=G-6MN8ZKY6C3", async: true },
-      { children: GA4_SNIPPET },
       { type: "application/ld+json", children: LOCAL_BUSINESS_JSONLD },
-      { children: OTTO_SNIPPET },
-      {
-        id: "sa-dynamic-optimization",
-        "data-uuid": "06f7f975-7be9-4f9e-b792-fcc66d1ff161",
-        type: "text/javascript",
-        src: SA_DYNAMIC_SRC,
-      },
-      { children: CHAT_WIDGET_SNIPPET },
+      { children: FONT_SWAP_SNIPPET },
     ],
   }),
   component: RootComponent,
@@ -210,6 +175,7 @@ function RootComponent() {
           <Toaster />
           <Sonner />
           <Layout />
+          <DeferredScripts />
         </TooltipProvider>
       </QueryClientProvider>
     </RootDocument>
