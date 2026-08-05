@@ -33,6 +33,7 @@
   --color-muted: hsl(var(--muted));
   --color-muted-foreground: hsl(var(--muted-foreground));
   --color-accent: hsl(var(--accent));
+  --color-accent-bright: hsl(var(--accent-bright));
   --color-accent-foreground: hsl(var(--accent-foreground));
   --color-destructive: hsl(var(--destructive));
   --color-destructive-foreground: hsl(var(--destructive-foreground));
@@ -115,8 +116,11 @@
   --primary-glow: 210 90% 45%;
 
   /* Accent: bright trades blue */
-  --accent: 205 92% 48%;
+  /* Darkened for WCAG AA contrast on light surfaces (4.6:1) */
+  --accent: 205 96% 36%;
   --accent-foreground: 0 0% 100%;
+  /* Lighter accent for use on dark/navy surfaces */
+  --accent-bright: 200 96% 64%;
 
   --secondary: 210 30% 96%;
   --secondary-foreground: 214 78% 22%;
@@ -135,7 +139,7 @@
 
   --border: 214 25% 90%;
   --input: 214 25% 90%;
-  --ring: 205 92% 48%;
+  --ring: 205 96% 36%;
 
   --radius: 0.625rem;
 

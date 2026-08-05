@@ -12,8 +12,11 @@ import { ReviewsStrip } from "@/components/Reviews";
 import { SITE, SERVICES } from "@/lib/site";
 import { faqSchema, localBusinessSchema, teamSchema } from "@/lib/seo";
 import { POSTS } from "./Blog";
-import hero from "@/assets/hero-plumber.jpg";
-import teamPhoto from "@/assets/team-jo-plumbing.jpg";
+import hero from "@/assets/hero-plumber-1920.webp";
+import hero800 from "@/assets/hero-plumber-800.webp";
+import hero1280 from "@/assets/hero-plumber-1280.webp";
+import teamPhoto from "@/assets/team-jo-plumbing-1400.webp";
+import teamPhoto800 from "@/assets/team-jo-plumbing-800.webp";
 import gJob1 from "@/assets/gallery/job-1.jpg";
 import gJob2 from "@/assets/gallery/job-2.jpg";
 import gJob3 from "@/assets/gallery/job-3.jpg";
@@ -113,7 +116,7 @@ const Home = () => {
 
     {/* HERO */}
     <section className="relative overflow-hidden flex items-center min-h-[640px]">
-      <img src={hero} alt="J.O. Plumbing Australia team standing in front of branded work van in Melbourne" width={1920} height={1440} fetchPriority="high" decoding="async" className="absolute inset-0 w-full h-full object-cover object-[60%_30%] md:object-[55%_35%]" />
+      <img src={hero} srcSet={`${hero800} 800w, ${hero1280} 1280w, ${hero} 1920w`} sizes="100vw" alt="J.O. Plumbing Australia team standing in front of branded work van in Melbourne" width={1920} height={1440} fetchPriority="high" decoding="async" className="absolute inset-0 w-full h-full object-cover object-[60%_30%] md:object-[55%_35%]" />
       {/* Layered overlays for depth + readability */}
       <div className="absolute inset-0 bg-[image:var(--gradient-overlay)]" />
       <div className="absolute inset-0 bg-gradient-to-r from-primary/85 via-primary/55 to-transparent" />
@@ -129,7 +132,7 @@ const Home = () => {
             </span>
             <h1 className="text-primary-foreground mb-5 leading-[1.05] tracking-tight">
               Plumber near you.<br />
-              <span className="bg-gradient-to-r from-accent to-primary-glow bg-clip-text text-transparent">Fixed prices.</span><br />
+              <span className="bg-gradient-to-r from-accent-bright to-sky-200 bg-clip-text text-transparent">Fixed prices.</span><br />
               No surprises.
             </h1>
             <p className="text-base md:text-lg text-primary-foreground/85 mb-8 max-w-md">
@@ -187,6 +190,8 @@ const Home = () => {
             <div className="absolute -inset-2 bg-gradient-to-br from-accent/30 to-primary/20 rounded-2xl blur-xl opacity-60" />
             <img
               src={teamPhoto}
+              srcSet={`${teamPhoto800} 800w, ${teamPhoto} 1400w`}
+              sizes="(min-width: 1024px) 50vw, 100vw"
               alt="The J.O. Plumbing Australia team standing in front of their branded work van in Melbourne's eastern suburbs"
               width={1480}
               height={1110}

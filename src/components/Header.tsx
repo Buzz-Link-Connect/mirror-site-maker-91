@@ -3,7 +3,7 @@ import { Phone, Menu, X, ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { SITE, SERVICES } from "@/lib/site";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo.webp";
 
 type Item = { to: string; label: string };
 type Group = { label: string; items: Item[] };
