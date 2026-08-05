@@ -132,7 +132,7 @@ const Home = () => {
             </span>
             <h1 className="text-primary-foreground mb-5 leading-[1.05] tracking-tight">
               Plumber near you.<br />
-              <span className="bg-gradient-to-r from-accent to-primary-glow bg-clip-text text-transparent">Fixed prices.</span><br />
+              <span className="bg-gradient-to-r from-accent-bright to-sky-200 bg-clip-text text-transparent">Fixed prices.</span><br />
               No surprises.
             </h1>
             <p className="text-base md:text-lg text-primary-foreground/85 mb-8 max-w-md">
