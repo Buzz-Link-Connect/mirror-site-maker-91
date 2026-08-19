@@ -7,6 +7,7 @@ import { Faq } from "@/components/Faq";
 import { ReviewsWidget } from "@/components/ReviewsWidget";
 import { SITE, SERVICES } from "@/lib/site";
 import { faqSchema, serviceSchema, localBusinessSchema } from "@/lib/seo";
+import { cn } from "@/lib/utils";
 
 interface ServicePageProps {
   slug: string;
