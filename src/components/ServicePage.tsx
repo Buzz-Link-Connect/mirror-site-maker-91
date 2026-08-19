@@ -7,6 +7,7 @@ import { Faq } from "@/components/Faq";
 import { ReviewsWidget } from "@/components/ReviewsWidget";
 import { SITE, SERVICES } from "@/lib/site";
 import { faqSchema, serviceSchema, localBusinessSchema } from "@/lib/seo";
+import { cn } from "@/lib/utils";
 
 interface ServicePageProps {
   slug: string;
@@ -18,6 +19,7 @@ interface ServicePageProps {
   bullets: string[];
   body: { heading: string; text: string }[];
   image: string;
+  video?: string;
   faqs?: { q: string; a: string }[];
 }
 
@@ -34,7 +36,7 @@ interface ServicePageProps {
  *   7. FAQs (schema.org/FAQPage)
  *   8. Related services + final CtaBand
  */
-export const ServicePage = ({ slug, title, metaTitle, metaDescription, hero, intro, bullets, body, image, faqs = [] }: ServicePageProps) => {
+export const ServicePage = ({ slug, title, metaTitle, metaDescription, hero, intro, bullets, body, image, video, faqs = [] }: ServicePageProps) => {
   const related = SERVICES.filter((s) => s.slug !== slug).slice(0, 3);
   const tel = `tel:${SITE.phone.replace(/\s/g, "")}`;
 
@@ -91,17 +93,33 @@ export const ServicePage = ({ slug, title, metaTitle, metaDescription, hero, int
             </ul>
           </div>
 
-          <div className="relative">
-            <img
-              src={image}
-              alt={`${title} service in Melbourne by ${SITE.name}`}
-              loading="eager"
-              width={1024}
-              height={768}
-              className="rounded-2xl shadow-[var(--shadow-elevated)] w-full h-auto object-cover aspect-[4/3]"
-            />
+          <div className={cn("relative", video && "space-y-4")}>
+            {video ? (
+              <div className="relative rounded-2xl overflow-hidden shadow-[var(--shadow-elevated)] border border-primary-foreground/10 bg-black/20 aspect-video">
+                <iframe
+                  src={`https://www.youtube.com/embed/${video}`}
+                  title={`${title} process video`}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                  className="absolute inset-0 w-full h-full"
+                />
+              </div>
+            ) : (
+              <img
+                src={image}
+                alt={`${title} service in Melbourne by ${SITE.name}`}
+                loading="eager"
+                width={1024}
+                height={768}
+                className="rounded-2xl shadow-[var(--shadow-elevated)] w-full h-auto object-cover aspect-[4/3]"
+              />
+            )}
             {/* Floating review card */}
-            <div className="hidden md:flex absolute -bottom-6 -left-6 bg-card text-foreground rounded-xl shadow-[var(--shadow-elevated)] p-4 gap-3 items-center max-w-[260px] border border-border">
+            <div className={cn(
+              "hidden md:flex bg-card text-foreground rounded-xl shadow-[var(--shadow-elevated)] p-4 gap-3 items-center max-w-[260px] border border-border",
+              video ? "" : "absolute -bottom-6 -left-6"
+            )}>
               <div className="flex -space-x-2">
                 <div className="h-9 w-9 rounded-full bg-accent/20 border-2 border-card flex items-center justify-center text-xs font-bold text-accent">JM</div>
                 <div className="h-9 w-9 rounded-full bg-primary/20 border-2 border-card flex items-center justify-center text-xs font-bold text-primary">SK</div>
