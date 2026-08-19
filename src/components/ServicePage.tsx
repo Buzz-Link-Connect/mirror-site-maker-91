@@ -19,6 +19,7 @@ interface ServicePageProps {
   bullets: string[];
   body: { heading: string; text: string }[];
   image: string;
+  video?: string;
   faqs?: { q: string; a: string }[];
 }
 
