@@ -83,6 +83,7 @@ export const DrainRelining = () => (
     title="Drain Relining"
     hero="No-dig pipe repair"
     image={relining}
+    video="VnK0vaUAgZg"
     metaTitle="Drain Relining Melbourne | No-Dig Pipe Repair | JO Plumbing"
     metaDescription="No-dig drain relining vs. excavation in Melbourne — honest comparison, real costs, 50-year warranty. Find out whether relining is the right fix for your pipe."
     intro="Drain relining is one of the biggest decisions a homeowner can be asked to make under pressure — usually right after a CCTV camera has shown roots growing through their sewer. Before you sign anything, here's the honest comparison between relining and traditional excavation, what each costs in Melbourne in 2026, and the situations where relining is genuinely the wrong choice."
