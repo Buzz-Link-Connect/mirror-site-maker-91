@@ -36,7 +36,7 @@ interface ServicePageProps {
  *   7. FAQs (schema.org/FAQPage)
  *   8. Related services + final CtaBand
  */
-export const ServicePage = ({ slug, title, metaTitle, metaDescription, hero, intro, bullets, body, image, faqs = [] }: ServicePageProps) => {
+export const ServicePage = ({ slug, title, metaTitle, metaDescription, hero, intro, bullets, body, image, video, faqs = [] }: ServicePageProps) => {
   const related = SERVICES.filter((s) => s.slug !== slug).slice(0, 3);
   const tel = `tel:${SITE.phone.replace(/\s/g, "")}`;
 
