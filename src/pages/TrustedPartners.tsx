@@ -260,7 +260,7 @@ const TrustedPartners = () => {
                           <a
                             href={p.url}
                             target="_blank"
-                            rel="noopener noreferrer nofollow"
+                            rel="noopener noreferrer"
                             className="hover:text-accent"
                           >
                             {p.name}
@@ -276,7 +276,7 @@ const TrustedPartners = () => {
                             <a
                               href={p.url}
                               target="_blank"
-                              rel="noopener noreferrer nofollow"
+                              rel="noopener noreferrer"
                               className="flex items-center gap-1.5 text-sm text-accent hover:underline"
                             >
                               <Globe className="h-3.5 w-3.5" />{" "}
