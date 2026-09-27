@@ -47,7 +47,7 @@ export const BlockedDrains = () => (
       { q: "How do I know if my drain is actually blocked or just slow?", a: "Multiple fixtures draining slowly at once, gurgling toilets, or a sewer smell outside near a gully trap usually mean a main-line blockage. A single slow basin is normally a localised hair or grease build-up." },
       { q: "Will clearing the drain fix it permanently?", a: "Only if the cause was something temporary like grease or wipes. If CCTV shows root intrusion or pipe damage, the blockage will return — we'll show you the footage and explain whether relining or excavation is the better long-term fix." },
       { q: "Do you charge extra for after-hours blocked drains?", a: "Our weekend call-out is a flat $185 (Sat & Sun 7am–5pm) and after-hours is $275 (vs $55 weekday). Hourly rate and parts are the same — we don't gouge because it's Sunday night." },
-      { q: "How much does it cost to unblock a drain in Melbourne?", a: "A standard blockage in a sink, basin or toilet is usually $250–$420. A blocked drain that needs a camera and high-pressure jetter is typically $450–$850. You get a fixed written quote before any work starts." },
+      { q: "How much does it cost to unblock a drain in Melbourne?", a: "A standard blockage in a sink, basin or toilet is usually $250–$420. A blocked drain that needs a camera and high-pressure jetter is typically $370–$945. You get a fixed written quote before any work starts." },
       { q: "Can you clear a blocked toilet the same day?", a: "Yes. We offer same-day blocked drain clearing across Melbourne's eastern suburbs, and a blocked toilet is one of the most common jobs we do. For after-hours emergencies we respond 24/7." },
       { q: "What causes blocked sewer drains?", a: "Tree roots getting into older clay pipes are the number one cause, followed by wet wipes, cooking fat and hair. If roots or pipe damage are the cause, the blockage will come back until the pipe itself is fixed." },
       { q: "Do I need a CCTV inspection?", a: "Not for every blockage. It's worth it if a drain keeps blocking, if you suspect tree roots or a cracked pipe, or if you're buying an older home. We CCTV-check drains after clearing so you can see the pipe is actually clean." },
@@ -64,7 +64,7 @@ export const BlockedDrains = () => (
       { heading: "What a blocked drain costs in Melbourne", content: (<>
         <ul>
           <li>Standard blocked drain (sink, basin or toilet): $250–$420</li>
-          <li>Blocked drain with camera and jetter: $450–$850</li>
+          <li>Blocked drain with camera and jetter: $370–$945</li>
           <li>Call-out: $55 weekday, $185 weekend, $275 after-hours</li>
         </ul>
         <p>Your price is fixed and confirmed in writing before any work starts. For a full breakdown, read our guide to <Link to="/blog/blocked-drain-cost-melbourne">blocked drain costs in Melbourne</Link>.</p>
