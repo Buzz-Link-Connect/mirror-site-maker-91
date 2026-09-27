@@ -1,12 +1,18 @@
-import { useEffect, useState } from "react";
-import { useParams, Link, Navigate } from "@/lib/router-compat";
+import { getRouteApi } from "@tanstack/react-router";
+import { Link } from "@/lib/router-compat";
 import { Calendar, ChevronRight } from "lucide-react";
 import { Seo } from "@/components/Seo";
 import { CtaBand } from "@/components/CtaBand";
-import { POSTS } from "./Blog";
-import { supabase } from "@/integrations/supabase/client";
+import type { POSTS } from "./Blog";
 
-const STATIC_CONTENT: Record<string, string[]> = {
+export const STATIC_SEO: Record<string, { title: string; description: string }> = {
+  "blocked-drains-melbourne": { title: "Blocked Drains Melbourne: 4 Common Causes | J.O. Plumbing", description: "Tree roots, wipes, fat and hair cause most blocked drains in Melbourne's east. Learn the warning signs and when to call a plumber." },
+  "hot-water-system-buying-guide": { title: "Hot Water System Buying Guide Melbourne | J.O. Plumbing", description: "Gas, electric, heat pump or solar? Compare install costs, running costs and VEU rebates for Melbourne homes in 2026." },
+  "burst-pipe-emergency-checklist": { title: "Burst Pipe Emergency Checklist: 4 Steps | J.O. Plumbing", description: "Burst pipe? Turn off the mains, cut the power, drain the taps and protect your belongings. Then call our 24/7 Melbourne plumbers." },
+  "leak-detection-warning-signs": { title: "Hidden Water Leak: 5 Warning Signs | J.O. Plumbing", description: "Higher water bills, damp walls or warm floor spots? Five signs of a hidden leak, and how non-invasive leak detection finds it." },
+};
+
+export const STATIC_CONTENT: Record<string, string[]> = {
   "blocked-drains-melbourne": [
     "Blocked drains are by far the most common call-out we get across Melbourne's eastern suburbs, and four issues cause the vast majority of them.",
     "Tree roots are number one. Older clay and earthenware pipes around Melbourne crack with age, and roots find the moisture inside. CCTV inspection is the only way to know for sure.",
@@ -41,6 +47,12 @@ const STATIC_CONTENT: Record<string, string[]> = {
     "Modern leak detection is non-invasive — we use thermal cameras and acoustic listening gear so we don't have to smash walls or dig up floors to find the source.",
   ],
 };
+
+export type LoadedPost =
+  | { kind: "db"; post: DbPost }
+  | { kind: "static"; post: (typeof POSTS)[number]; paragraphs: string[]; seo: { title: string; description: string } };
+
+const routeApi = getRouteApi("/blog/$slug");
 
 type DbPost = {
   slug: string;
@@ -83,24 +95,8 @@ function renderMarkdown(md: string) {
 }
 
 const BlogPost = () => {
-  const { slug } = useParams();
-  const [dbPost, setDbPost] = useState<DbPost | null | undefined>(undefined);
-
-  useEffect(() => {
-    if (!slug) return;
-    supabase
-      .from("blog_posts")
-      .select("slug,title,excerpt,content,category,published_at,meta_title,meta_description,og_title,og_description,og_image,canonical_url,keywords,schema_jsonld")
-      .eq("slug", slug)
-      .eq("status", "published")
-      .maybeSingle()
-      .then(({ data }) => setDbPost((data as unknown as DbPost) ?? null));
-  }, [slug]);
-
-  // Wait for DB lookup before falling back to static
-  if (dbPost === undefined) {
-    return <div className="section"><div className="container-prose">Loading…</div></div>;
-  }
+  const data = routeApi.useLoaderData() as LoadedPost;
+  const dbPost = data.kind === "db" ? data.post : null;
 
   if (dbPost) {
     const seoTitle = dbPost.meta_title || `${dbPost.title} | JO Plumbing`;
@@ -154,9 +150,8 @@ const BlogPost = () => {
   }
 
   // Fallback: static post
-  const post = POSTS.find((p) => p.slug === slug);
-  if (!post) return <Navigate to="/learning-centre" replace />;
-  const paragraphs = STATIC_CONTENT[post.slug] ?? [post.excerpt];
+  if (data.kind !== "static") return null;
+  const { post, paragraphs } = data;
 
   return (
     <>
