@@ -44,7 +44,7 @@ const hash = (s: string) => {
 export type SuburbAnchor = { suburb: string; href: string; anchor: string };
 
 export function getBlogSuburbLinks(slug: string): SuburbAnchor[] {
-  const h = hash("k" + slug);
+  const h = hash("b" + slug);
   const [a, b] = PAIRS[h % PAIRS.length];
   const i = Math.floor(h / 7) % OTHERS.length;
   const j = (i + Math.floor(OTHERS.length / 2)) % OTHERS.length;
