@@ -2,7 +2,6 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 import BlogPost, { STATIC_CONTENT, STATIC_SEO, type LoadedPost } from "@/pages/BlogPost";
 import { POSTS } from "@/lib/blogPosts";
 import { pageHead } from "@/lib/pageHead";
-import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/blog/$slug")({
   component: BlogPost,
@@ -10,6 +9,7 @@ export const Route = createFileRoute("/blog/$slug")({
   // server-rendered HTML (crawlers don't need to run JavaScript).
   loader: async ({ params }): Promise<LoadedPost> => {
     try {
+      const { supabase } = await import("@/integrations/supabase/client");
       const { data } = await supabase
         .from("blog_posts")
         .select("slug,title,excerpt,content,category,published_at,meta_title,meta_description,og_title,og_description,og_image,canonical_url,keywords,schema_jsonld")
