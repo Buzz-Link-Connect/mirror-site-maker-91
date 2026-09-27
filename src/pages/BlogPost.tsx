@@ -3,6 +3,7 @@ import { Link } from "@/lib/router-compat";
 import { Calendar, ChevronRight } from "lucide-react";
 import { Seo } from "@/components/Seo";
 import { CtaBand } from "@/components/CtaBand";
+import { BlogServiceCallout, BlogSuburbLinks } from "@/components/BlogInternalLinks";
 import type { POSTS } from "./Blog";
 
 export const STATIC_SEO: Record<string, { title: string; description: string }> = {
@@ -94,6 +95,17 @@ function renderMarkdown(md: string) {
   return out.join("\n");
 }
 
+// Split rendered HTML after the second paragraph so a callout can sit between.
+function splitAfterTwoParagraphs(html: string): [string, string] {
+  let idx = -1;
+  for (let n = 0; n < 2; n++) {
+    const next = html.indexOf("</p>", idx + 1);
+    if (next === -1) return [html, ""];
+    idx = next + 3;
+  }
+  return [html.slice(0, idx + 1), html.slice(idx + 1)];
+}
+
 const BlogPost = () => {
   const data = routeApi.useLoaderData() as LoadedPost;
   const dbPost = data.kind === "db" ? data.post : null;
@@ -138,10 +150,17 @@ const BlogPost = () => {
               <span className="flex items-center gap-1"><Calendar className="h-3 w-3" />{new Date(dbPost.published_at).toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" })}</span>
             </div>
             <h1 className="mb-6">{dbPost.title}</h1>
-            <div
-              className="prose-content space-y-4 text-lg text-foreground/90 leading-relaxed"
-              dangerouslySetInnerHTML={{ __html: renderMarkdown(dbPost.content) }}
-            />
+            {(() => {
+              const [first, rest] = splitAfterTwoParagraphs(renderMarkdown(dbPost.content));
+              return (
+                <>
+                  <div className="prose-content space-y-4 text-lg text-foreground/90 leading-relaxed" dangerouslySetInnerHTML={{ __html: first }} />
+                  <BlogServiceCallout slug={dbPost.slug} category={dbPost.category} />
+                  {rest && <div className="prose-content space-y-4 text-lg text-foreground/90 leading-relaxed" dangerouslySetInnerHTML={{ __html: rest }} />}
+                </>
+              );
+            })()}
+            <BlogSuburbLinks slug={dbPost.slug} />
           </div>
         </article>
         <CtaBand />
@@ -185,8 +204,15 @@ const BlogPost = () => {
           </div>
           <h1 className="mb-6">{post.title}</h1>
           <div className="prose-content space-y-4 text-lg text-foreground/90 leading-relaxed">
-            {paragraphs.map((p, i) => <p key={i}>{p}</p>)}
+            {paragraphs.slice(0, 2).map((p, i) => <p key={i}>{p}</p>)}
           </div>
+          <BlogServiceCallout slug={post.slug} category={post.category} />
+          {paragraphs.length > 2 && (
+            <div className="prose-content space-y-4 text-lg text-foreground/90 leading-relaxed">
+              {paragraphs.slice(2).map((p, i) => <p key={i}>{p}</p>)}
+            </div>
+          )}
+          <BlogSuburbLinks slug={post.slug} />
         </div>
       </article>
       <CtaBand />
