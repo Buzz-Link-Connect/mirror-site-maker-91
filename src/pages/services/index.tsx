@@ -67,7 +67,7 @@ export const BlockedDrains = () => (
           <li>Blocked drain with camera and jetter: $450–$850</li>
           <li>Call-out: $55 weekday, $185 weekend, $275 after-hours</li>
         </ul>
-        <p>Your price is fixed and confirmed in writing before any work starts. For a full breakdown, read our guide to <Link to="/blog/$slug" params={{ slug: "blocked-drain-cost-melbourne" }}>blocked drain costs in Melbourne</Link>.</p>
+        <p>Your price is fixed and confirmed in writing before any work starts. For a full breakdown, read our guide to <Link to="/blog/blocked-drain-cost-melbourne">blocked drain costs in Melbourne</Link>.</p>
       </>) },
       { heading: "Signs your drain is about to block", content: (<>
         <ul>
@@ -207,7 +207,7 @@ export const LeakDetection = () => (
           <li>Warm spots on the floor (often a hot water pipe leaking under the slab)</li>
           <li>Lush green patches on the lawn while the rest is dry</li>
         </ul>
-        <p>More detail in our guides to <Link to="/blog/$slug" params={{ slug: "hidden-water-leak-signs" }}>hidden water leak signs</Link> and the <Link to="/blog/$slug" params={{ slug: "leak-detection-warning-signs" }}>5 warning signs of a hidden leak</Link>.</p>
+        <p>More detail in our guides to <Link to="/blog/hidden-water-leak-signs">hidden water leak signs</Link> and the <Link to="/blog/leak-detection-warning-signs">5 warning signs of a hidden leak</Link>.</p>
       </>) },
       { heading: "How non-invasive leak detection works", content: (<>
         <p>Modern leak detection is non-invasive. Thermal cameras show where warm water is escaping behind walls and under tiles, and acoustic listening gear picks up the sound of water escaping from pressurised pipes. That means we don't have to smash walls or dig up floors to find the source.</p>
