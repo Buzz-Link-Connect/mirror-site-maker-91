@@ -1,4 +1,5 @@
 import { ServicePage } from "@/components/ServicePage";
+import { Link } from "@/lib/router-compat";
 import drains from "@/assets/service-drains.jpg";
 import cctv from "@/assets/service-cctv.jpg";
 import relining from "@/assets/service-relining.jpg";
@@ -24,11 +25,12 @@ export const BlockedDrains = () => (
   <ServicePage
     slug="blocked-drains"
     title="Blocked Drains"
+    h1="Blocked Drains Melbourne — Same-Day Clearing"
     hero="Drain specialists"
     image={drains}
     metaTitle="Blocked Drains Melbourne | Same-Day | J.O. Plumbing"
     metaDescription="Honest pricing, same-day blocked drain clearing across Melbourne's eastern suburbs. CCTV-verified results so the blockage doesn't come back next month."
-    intro="Most Melbourne homeowners don't actually want a 'blocked drain plumber' — they want the gurgling sound to stop, the bad smell gone, and confidence the same blockage isn't back in six weeks. That's the lens we work through. Here's exactly what causes blockages in eastern-suburbs homes, what fair pricing looks like in 2026, and how to tell whether you need a quick clear or a deeper fix."
+    intro="Looking for a blocked drain plumber in Melbourne's eastern suburbs? Most homeowners don't really want a plumber — they want the gurgling sound to stop, the bad smell gone, and confidence the same blockage isn't back in six weeks. That's the lens we work through. Here's exactly what causes blockages in eastern-suburbs homes, what fair pricing looks like in 2026, and how to tell whether you need a quick clear or a deeper fix."
     bullets={[
       "Transparent pricing published before we arrive — no 'shock quotes' on the doorstep",
       "Every clear is verified with a CCTV camera so you can see the pipe is actually clean",
@@ -45,6 +47,37 @@ export const BlockedDrains = () => (
       { q: "How do I know if my drain is actually blocked or just slow?", a: "Multiple fixtures draining slowly at once, gurgling toilets, or a sewer smell outside near a gully trap usually mean a main-line blockage. A single slow basin is normally a localised hair or grease build-up." },
       { q: "Will clearing the drain fix it permanently?", a: "Only if the cause was something temporary like grease or wipes. If CCTV shows root intrusion or pipe damage, the blockage will return — we'll show you the footage and explain whether relining or excavation is the better long-term fix." },
       { q: "Do you charge extra for after-hours blocked drains?", a: "Our weekend call-out is a flat $185 (Sat & Sun 7am–5pm) and after-hours is $275 (vs $55 weekday). Hourly rate and parts are the same — we don't gouge because it's Sunday night." },
+      { q: "How much does it cost to unblock a drain in Melbourne?", a: "A standard blockage in a sink, basin or toilet is usually $250–$420. A blocked drain that needs a camera and high-pressure jetter is typically $450–$850. You get a fixed written quote before any work starts." },
+      { q: "Can you clear a blocked toilet the same day?", a: "Yes. We offer same-day blocked drain clearing across Melbourne's eastern suburbs, and a blocked toilet is one of the most common jobs we do. For after-hours emergencies we respond 24/7." },
+      { q: "What causes blocked sewer drains?", a: "Tree roots getting into older clay pipes are the number one cause, followed by wet wipes, cooking fat and hair. If roots or pipe damage are the cause, the blockage will come back until the pipe itself is fixed." },
+      { q: "Do I need a CCTV inspection?", a: "Not for every blockage. It's worth it if a drain keeps blocking, if you suspect tree roots or a cracked pipe, or if you're buying an older home. We CCTV-check drains after clearing so you can see the pipe is actually clean." },
+    ]}
+    sections={[
+      { heading: "Blocked toilet? When to call a plumber", content: (<>
+        <p>If a plunger hasn't shifted it after a few tries, stop — forcing it can push the blockage further down the line. Call a plumber straight away if the toilet gurgles when other fixtures drain, water rises in the shower when you flush, or more than one fixture is slow at once. Those are signs the blockage is in the main line, not the toilet itself.</p>
+        <p>We clear blocked toilets the same day across Melbourne's eastern suburbs, with a fixed written quote before we start.</p>
+      </>) },
+      { heading: "Blocked sewer and stormwater drains", content: (<>
+        <p>Sewer blockages usually show up as a sewer smell outside, an overflowing gully trap or several fixtures backing up together. In older eastern-suburbs homes the cause is very often tree roots getting into clay pipes. Stormwater drains block with leaves, silt and roots, and show up as pooling water or overflowing gutters in heavy rain.</p>
+        <p>We clear the line, then check it with a camera. If the pipe is cracked or full of roots, a <Link to="/services/cctv-drain-inspections">CCTV drain inspection</Link> shows you exactly where, and <Link to="/services/drain-relining">drain relining</Link> can repair it without digging up the yard.</p>
+      </>) },
+      { heading: "What a blocked drain costs in Melbourne", content: (<>
+        <ul>
+          <li>Standard blocked drain (sink, basin or toilet): $250–$420</li>
+          <li>Blocked drain with camera and jetter: $450–$850</li>
+          <li>Call-out: $55 weekday, $185 weekend, $275 after-hours</li>
+        </ul>
+        <p>Your price is fixed and confirmed in writing before any work starts. For a full breakdown, read our guide to <Link to="/blog/blocked-drain-cost-melbourne">blocked drain costs in Melbourne</Link>.</p>
+      </>) },
+      { heading: "Signs your drain is about to block", content: (<>
+        <ul>
+          <li>Gurgling sounds from sinks, showers or the toilet</li>
+          <li>Water draining slower than usual</li>
+          <li>Sewer smells inside or near the gully trap outside</li>
+          <li>More than one fixture backing up at the same time</li>
+        </ul>
+        <p>Act on the first sign — it's always cheaper than waiting for a full blockage.</p>
+      </>) },
     ]}
   />
 );
@@ -140,11 +173,12 @@ export const LeakDetection = () => (
   <ServicePage
     slug="leak-detection"
     title="Leak Detection"
+    h1="Leak Detection Melbourne — Find Hidden Leaks Without the Damage"
     hero="Find hidden leaks"
     image={leak}
     metaTitle="Leak Detection Melbourne | Hidden Leaks | J.O. Plumbing"
     metaDescription="Hidden leak in a wall, slab or shower? Non-invasive thermal & acoustic leak detection in Melbourne. Find it before it costs you a renovation."
-    intro="A hidden leak rarely announces itself — usually you notice a damp skirting board, a strange sound in the wall when nothing is running, or a water bill that's quietly doubled. The challenge isn't fixing it; it's locating it without smashing every wall in the house. Here's how modern non-invasive detection works, what it costs, and the warning signs you shouldn't ignore."
+    intro="We provide non-invasive water leak detection across Melbourne's eastern suburbs. A hidden leak rarely announces itself — usually you notice a damp skirting board, a strange sound in the wall when nothing is running, or a water bill that's quietly doubled. The challenge isn't fixing it; it's locating it without smashing every wall in the house. Here's how modern non-invasive detection works, what it costs, and the warning signs you shouldn't ignore."
     bullets={[
       "Thermal imaging cameras reveal warm water leaks behind walls and under tiles",
       "Acoustic ground microphones pinpoint slab leaks to within centimetres",
@@ -160,6 +194,31 @@ export const LeakDetection = () => (
       { q: "Do you have to break tiles or walls to find a leak?", a: "Not to find it — thermal imaging and acoustic detection are non-invasive. Repair access depends on where the leak ends up, and we'll always show you the smallest possible cut before opening anything." },
       { q: "How much does professional leak detection cost in Melbourne?", a: "Detection typically runs $330–$650 depending on the size of the property and whether it's a hot, cold, gas or under-slab leak. Repair is quoted separately once the leak is located." },
       { q: "Will my insurer pay for the detection?", a: "Many home policies cover the cost of finding a leak (not just repairing it) when a claim is involved. We provide an itemised report you can submit to your insurer." },
+      { q: "How do plumbers find a hidden water leak?", a: "We use thermal imaging cameras to spot warm water behind walls and under tiles, acoustic listening gear to hear leaks under slabs, and pressure-loss testing on hot, cold and gas lines." },
+      { q: "Can you find a leak under a concrete slab?", a: "Yes. Acoustic ground microphones pinpoint slab leaks to within centimetres, so repair access can be kept as small as possible." },
+      { q: "How do I know if my shower is leaking?", a: "Look for damp or mouldy skirting boards or walls next to the shower, loose or drummy tiles, stained ceilings below an upstairs bathroom, or a musty smell that won't go away." },
+    ]}
+    sections={[
+      { heading: "Signs of a hidden water leak", content: (<>
+        <ul>
+          <li>A water bill that's suddenly higher with no change in use</li>
+          <li>The sound of running water when nothing is on</li>
+          <li>Damp patches, peeling paint or mould on walls or ceilings</li>
+          <li>Warm spots on the floor (often a hot water pipe leaking under the slab)</li>
+          <li>Lush green patches on the lawn while the rest is dry</li>
+        </ul>
+        <p>More detail in our guides to <Link to="/blog/hidden-water-leak-signs">hidden water leak signs</Link> and the <Link to="/blog/leak-detection-warning-signs">5 warning signs of a hidden leak</Link>.</p>
+      </>) },
+      { heading: "How non-invasive leak detection works", content: (<>
+        <p>Modern leak detection is non-invasive. Thermal cameras show where warm water is escaping behind walls and under tiles, and acoustic listening gear picks up the sound of water escaping from pressurised pipes. That means we don't have to smash walls or dig up floors to find the source.</p>
+        <p>We locate first, then repair — the same licensed team, with no second call-out fee.</p>
+      </>) },
+      { heading: "Shower and bathroom leak detection", content: (<>
+        <p>Bathroom leaks often start as a damp skirting board or mould in the room next door. By the time you see it, the actual leak can be a metre or two away. Thermal imaging lets us trace it back through the wall or under the tiles without pulling the bathroom apart.</p>
+      </>) },
+      { heading: "Leaks under the slab", content: (<>
+        <p>Slab leaks are the trickiest to find and the most expensive to ignore — they undermine the slab and ruin flooring. Warm spots on the floor and a water meter that ticks while everything is off are the classic signs. Acoustic ground microphones pinpoint slab leaks to within centimetres.</p>
+      </>) },
     ]}
   />
 );
