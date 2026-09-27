@@ -91,7 +91,7 @@ const PropertyManagers = () => {
   return (
     <>
       <Seo
-        title="Plumber for Property Managers & Owners Corporations Melbourne"
+        title="Property Manager Plumber Melbourne | J.O. Plumbing"
         description="Same-day attendance, photo reports and 30-day accounts for Melbourne property and OC managers. Trusted by Woodards, Ray White, Harcourts and Jellis Craig."
         path="/property-managers"
         keywords={[
