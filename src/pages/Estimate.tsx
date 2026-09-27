@@ -42,6 +42,12 @@ const Estimate = () => {
             </p>
           </div>
           <div>
+            <h2 className="mb-3">Why we ask about property and urgency</h2>
+            <p className="text-muted-foreground">
+              A blocked drain in a single-storey house is a different job to the same problem in an apartment block with a shared sewer stack, so property type changes the range. Urgency matters because weekend and after-hours call-outs cost more than a weekday visit. If it can safely wait until a weekday, we'll tell you — it'll save you money. If it can't, we answer 24/7.
+            </p>
+          </div>
+          <div>
             <h2 className="mb-3">Call-out fees</h2>
             <ul className="list-disc pl-5 space-y-1 text-muted-foreground">
               <li>{SITE.callOutWeekdayDisplay} weekdays (Mon–Fri 7am–5pm) — comes off the invoice if you go ahead</li>
