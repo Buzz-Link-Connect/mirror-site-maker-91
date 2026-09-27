@@ -1,7 +1,7 @@
 import { Link } from "@/lib/router-compat";
 import { Mail, MapPin, Clock, Phone } from "lucide-react";
 import { SITE, SERVICES, SUBURBS } from "@/lib/site";
-import { slugify } from "@/pages/SuburbPage";
+import { slugify } from "@/lib/slug";
 
 export const Footer = () => (
   <footer className="bg-primary text-primary-foreground mt-16 pb-20 lg:pb-0">

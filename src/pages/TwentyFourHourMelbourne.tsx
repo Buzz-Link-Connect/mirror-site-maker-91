@@ -3,7 +3,7 @@ import { Seo } from "@/components/Seo";
 import { CtaBand } from "@/components/CtaBand";
 import { Clock, Phone, MapPin, AlertTriangle, DollarSign, CheckCircle } from "lucide-react";
 import { SUBURBS, SITE } from "@/lib/site";
-import { slugify } from "./SuburbPage";
+import { slugify } from "@/lib/slug";
 
 const FAQS = [
   {

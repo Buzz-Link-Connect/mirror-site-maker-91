@@ -4,7 +4,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { AlertTriangle, Clock, Phone, MapPin, Droplet, Flame } from "lucide-react";
 import { SUBURBS, SITE } from "@/lib/site";
 import { SUBURB_META } from "@/lib/suburbs";
-import { slugify } from "./SuburbPage";
+import { slugify } from "@/lib/slug";
 
 const REGION_ORDER = [
   "Whitehorse",
