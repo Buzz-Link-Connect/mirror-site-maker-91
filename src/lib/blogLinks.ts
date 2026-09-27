@@ -13,13 +13,14 @@ const NO_MATCH = /rough-in|septic|rainwater|choose-a-plumber|how-to-choose|storm
 const RULES: { test: RegExp; link: ServiceLink }[] = [
   { test: /relin/, link: { href: "/services/drain-relining", anchor: "our drain relining service", lead: "Talk to us about" } },
   { test: /cctv|camera|excavation/, link: { href: "/services/cctv-drain-inspections", anchor: "a CCTV drain inspection", lead: "Book" } },
+  { test: /gas-leak|gas-repair|gas-compliance/, link: { href: "/services/gas-repairs", anchor: "licensed gas repairs", lead: "Book" } },
+  { test: /tap|toilet|cistern/, link: { href: "/services/leaking-taps-toilets", anchor: "toilet and tap repairs", lead: "Book" } },
   { test: /leak/, link: { href: "/services/leak-detection", anchor: "non-invasive leak detection", lead: "Book" } },
   { test: /burst/, link: { href: "/services/burst-pipes", anchor: "24/7 burst pipe repairs", lead: "Call us for" } },
   { test: /drain|sewer|blocked/, link: { href: "/services/blocked-drains", anchor: "same-day blocked drain clearing", lead: "Book" } },
   { test: /hot-water|hot water|heat-pump/, link: { href: "/services/gas-installations", anchor: "hot water unit installation", lead: "Ask about" } },
   { test: /gas-meter|install|gas-vs/, link: { href: "/services/gas-installations", anchor: "licensed gas installations", lead: "Book" } },
   { test: /gas/, link: { href: "/services/gas-repairs", anchor: "licensed gas repairs", lead: "Book" } },
-  { test: /tap|toilet|cistern/, link: { href: "/services/leaking-taps-toilets", anchor: "leaking tap and toilet repairs", lead: "Book" } },
 ];
 
 export function getBlogServiceLink(slug: string, category = ""): ServiceLink {
@@ -43,7 +44,7 @@ const hash = (s: string) => {
 export type SuburbAnchor = { suburb: string; href: string; anchor: string };
 
 export function getBlogSuburbLinks(slug: string): SuburbAnchor[] {
-  const h = hash(slug);
+  const h = hash("k" + slug);
   const [a, b] = PAIRS[h % PAIRS.length];
   const i = Math.floor(h / 7) % OTHERS.length;
   const j = (i + Math.floor(OTHERS.length / 2)) % OTHERS.length;
