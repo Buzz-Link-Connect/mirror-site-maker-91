@@ -1,53 +1,63 @@
-import { createFileRoute } from "@tanstack/react-router";
-import BlogPost from "@/pages/BlogPost";
+import { createFileRoute, redirect } from "@tanstack/react-router";
+import BlogPost, { STATIC_CONTENT, STATIC_SEO, type LoadedPost } from "@/pages/BlogPost";
+import { POSTS } from "@/pages/Blog";
 import { pageHead } from "@/lib/pageHead";
 import { supabase } from "@/integrations/supabase/client";
 
-type PostSeo = {
-  title: string;
-  description: string;
-  ogImage?: string;
-  canonical?: string;
-  keywords?: string[];
-};
-
 export const Route = createFileRoute("/blog/$slug")({
   component: BlogPost,
-  // Fetched in the loader so the post's title/description are present in the
-  // server-rendered HTML instead of only being set after hydration.
-  loader: async ({ params }): Promise<PostSeo | null> => {
+  // Full post is fetched in the loader so the H1 and article body are in the
+  // server-rendered HTML (crawlers don't need to run JavaScript).
+  loader: async ({ params }): Promise<LoadedPost> => {
     try {
       const { data } = await supabase
         .from("blog_posts")
-        .select("title,excerpt,meta_title,meta_description,og_title,og_description,og_image,canonical_url,keywords")
+        .select("slug,title,excerpt,content,category,published_at,meta_title,meta_description,og_title,og_description,og_image,canonical_url,keywords,schema_jsonld")
         .eq("slug", params.slug)
         .eq("status", "published")
         .maybeSingle();
-      if (!data) return null;
-      const post = data as Record<string, string | string[] | null>;
-      const title = (post.meta_title as string) || `${post.title as string} | JO Plumbing`;
-      const description = (post.meta_description as string) || ((post.excerpt as string) ?? "");
-      return {
-        title: (post.og_title as string) || title,
-        description: (post.og_description as string) || description,
-        ogImage: (post.og_image as string) || undefined,
-        canonical: (post.canonical_url as string) || undefined,
-        keywords: (post.keywords as string[]) || undefined,
-      };
+      if (data) return { kind: "db", post: data as unknown as Extract<LoadedPost, { kind: "db" }>["post"] };
     } catch {
-      return null;
+      // fall through to static
     }
+    const post = POSTS.find((p) => p.slug === params.slug);
+    if (!post) throw redirect({ to: "/learning-centre", replace: true });
+    return {
+      kind: "static",
+      post,
+      paragraphs: STATIC_CONTENT[post.slug] ?? [post.excerpt],
+      seo: STATIC_SEO[post.slug] ?? { title: `${post.title} | J.O. Plumbing`, description: post.excerpt },
+    };
   },
-  head: ({ params, loaderData }) =>
-    pageHead({
-      title: loaderData?.title ?? "Plumbing guide | J.O. Plumbing Melbourne",
+  head: ({ params, loaderData }) => {
+    if (loaderData?.kind === "db") {
+      const p = loaderData.post;
+      const title = p.meta_title || `${p.title} | J.O. Plumbing`;
+      const description = p.meta_description || p.excerpt;
+      return pageHead({
+        title,
+        description,
+        path: `/blog/${params.slug}`,
+        canonical: p.canonical_url || undefined,
+        ogImage: p.og_image || undefined,
+        keywords: p.keywords || undefined,
+        ogType: "article",
+      });
+    }
+    if (loaderData?.kind === "static") {
+      return pageHead({
+        title: loaderData.seo.title,
+        description: loaderData.seo.description,
+        path: `/blog/${params.slug}`,
+        ogType: "article",
+      });
+    }
+    return pageHead({
+      title: "Plumbing guide | J.O. Plumbing Melbourne",
       description:
-        loaderData?.description ??
         "Practical plumbing advice from licensed Melbourne plumbers — costs, warning signs and how to fix common problems.",
       path: `/blog/${params.slug}`,
-      canonical: loaderData?.canonical,
-      ogImage: loaderData?.ogImage,
-      keywords: loaderData?.keywords,
       ogType: "article",
-    }),
+    });
+  },
 });
