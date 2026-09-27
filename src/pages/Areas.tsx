@@ -104,7 +104,7 @@ const Areas = () => {
         <div className="container-prose max-w-4xl">
           <h2 className="mb-4">Common plumbing issues in the eastern suburbs</h2>
           <p className="text-muted-foreground text-lg mb-4">
-            A lot of homes in {"Melbourne's"} east were built between the 1950s and 1970s, and the pipes are showing their age. The most common call we get is tree-root blockages in older clay sewer lines — roots find their way into the joints, then catch everything that goes down the drain. Established gardens in suburbs like Blackburn, Balwyn and Donvale make this especially common.
+            A lot of homes in {"Melbourne's"} east are decades old, and so are the pipes under them. The most common call we get is tree-root blockages in older clay sewer lines — roots find their way into the joints, then catch everything that goes down the drain. Leafy streets and established gardens make it one of the most common jobs we do.
           </p>
           <p className="text-muted-foreground text-lg mb-4">
             In older homes you'll also find lead-jointed cast iron and ageing copper that eventually gives up. In areas on a clay soil base, ground movement puts stress on pipe joints over the years, which leads to cracks, leaks and burst water mains. Apartment blocks have their own issues, like shared sewer stacks and grease build-up.
