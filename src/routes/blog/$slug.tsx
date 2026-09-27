@@ -1,6 +1,6 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import BlogPost, { STATIC_CONTENT, STATIC_SEO, type LoadedPost } from "@/pages/BlogPost";
-import { POSTS } from "@/pages/Blog";
+import { POSTS } from "@/lib/blogPosts";
 import { pageHead } from "@/lib/pageHead";
 import { supabase } from "@/integrations/supabase/client";
 

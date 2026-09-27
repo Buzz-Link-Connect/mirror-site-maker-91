@@ -11,7 +11,7 @@ import { EstimateFunnel } from "@/components/EstimateFunnel";
 import { ReviewsStrip } from "@/components/Reviews";
 import { SITE, SERVICES } from "@/lib/site";
 import { faqSchema, localBusinessSchema, teamSchema } from "@/lib/seo";
-import { POSTS } from "./Blog";
+import { POSTS } from "@/lib/blogPosts";
 import hero from "@/assets/hero-plumber-1920.webp";
 import hero800 from "@/assets/hero-plumber-800.webp";
 import hero1280 from "@/assets/hero-plumber-1280.webp";
