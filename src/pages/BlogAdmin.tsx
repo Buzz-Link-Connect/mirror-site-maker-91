@@ -79,7 +79,7 @@ const BlogAdmin = () => {
 
   return (
     <>
-      <Seo title="Blog admin | JO Plumbing" description="Manage scheduled blog topics" path="/blog-admin" robots="noindex, nofollow" />
+      <Seo title="Blog admin | J.O. Plumbing" description="Manage scheduled blog topics" path="/blog-admin" robots="noindex, nofollow" />
       <section className="section">
         <div className="container-prose max-w-3xl space-y-8">
           <div>

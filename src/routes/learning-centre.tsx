@@ -6,7 +6,7 @@ export const Route = createFileRoute("/learning-centre")({
   component: Blog,
   head: () =>
     pageHead({
-    title: "Learning Centre | Plumbing Guides, Costs & FAQs | J.O. Plumbing",
+    title: "Plumbing Guides & Costs | Learning Centre | J.O. Plumbing",
     description: "Everything Melbourne homeowners, renters and property managers need before booking a plumber — costs, emergency steps, drain guides and straight answers.",
     path: "/learning-centre",
     }),

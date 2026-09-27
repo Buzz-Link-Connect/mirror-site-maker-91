@@ -26,7 +26,7 @@ export const BlockedDrains = () => (
     title="Blocked Drains"
     hero="Drain specialists"
     image={drains}
-    metaTitle="Blocked Drains Melbourne | Same-Day Drain Clearing | JO Plumbing"
+    metaTitle="Blocked Drains Melbourne | Same-Day | J.O. Plumbing"
     metaDescription="Honest pricing, same-day blocked drain clearing across Melbourne's eastern suburbs. CCTV-verified results so the blockage doesn't come back next month."
     intro="Most Melbourne homeowners don't actually want a 'blocked drain plumber' — they want the gurgling sound to stop, the bad smell gone, and confidence the same blockage isn't back in six weeks. That's the lens we work through. Here's exactly what causes blockages in eastern-suburbs homes, what fair pricing looks like in 2026, and how to tell whether you need a quick clear or a deeper fix."
     bullets={[
@@ -55,7 +55,7 @@ export const CCTVDrainInspections = () => (
     title="CCTV Camera Inspections"
     hero="See inside your pipes"
     image={cctv}
-    metaTitle="CCTV Drain Inspection Melbourne | JO Plumbing"
+    metaTitle="CCTV Drain Inspection Melbourne | J.O. Plumbing"
     metaDescription="HD CCTV drain camera surveys for property buyers, insurance claims and recurring blockages. Recorded footage you keep — and an honest verdict, not an upsell."
     intro="A CCTV inspection is one of those services where the value isn't the camera — it's the person interpreting what's on screen. The wrong plumber will use it as a sales tool to upsell relining you don't need. The right one uses it to save you thousands. Here's when an inspection genuinely pays off, what fair pricing looks like, and how to read the footage yourself."
     bullets={[
@@ -84,7 +84,7 @@ export const DrainRelining = () => (
     hero="No-dig pipe repair"
     image={relining}
     video="VnK0vaUAgZg"
-    metaTitle="Drain Relining Melbourne | No-Dig Pipe Repair | JO Plumbing"
+    metaTitle="Drain Relining Melbourne | No-Dig Repair | J.O. Plumbing"
     metaDescription="No-dig drain relining vs. excavation in Melbourne — honest comparison, real costs, 50-year warranty. Find out whether relining is the right fix for your pipe."
     intro="Drain relining is one of the biggest decisions a homeowner can be asked to make under pressure — usually right after a CCTV camera has shown roots growing through their sewer. Before you sign anything, here's the honest comparison between relining and traditional excavation, what each costs in Melbourne in 2026, and the situations where relining is genuinely the wrong choice."
     bullets={[
@@ -113,7 +113,7 @@ export const BurstPipes = () => (
     title="Burst Pipes"
     hero="24/7 emergency response"
     image={burst}
-    metaTitle="Burst Pipe Repair Melbourne | 24/7 Emergency Plumber | JO Plumbing"
+    metaTitle="Burst Pipe Repair Melbourne | 24/7 | J.O. Plumbing"
     metaDescription="Burst pipe in Melbourne? Step-by-step what to do right now, fair after-hours pricing, and how we repair properly — not patch — so it doesn't fail again."
     intro="If you're reading this with water spraying somewhere it shouldn't be: turn off your water mains first (usually a tap near your front fence or meter). Then come back. Below is exactly what to do in the next 10 minutes, what fair emergency pricing looks like in Melbourne, and how to spot a plumber who's about to take advantage of your panic."
     bullets={[
@@ -142,7 +142,7 @@ export const LeakDetection = () => (
     title="Leak Detection"
     hero="Find hidden leaks"
     image={leak}
-    metaTitle="Leak Detection Melbourne | Hidden Leak Finders | JO Plumbing"
+    metaTitle="Leak Detection Melbourne | Hidden Leaks | J.O. Plumbing"
     metaDescription="Hidden leak in a wall, slab or shower? Non-invasive thermal & acoustic leak detection in Melbourne. Find it before it costs you a renovation."
     intro="A hidden leak rarely announces itself — usually you notice a damp skirting board, a strange sound in the wall when nothing is running, or a water bill that's quietly doubled. The challenge isn't fixing it; it's locating it without smashing every wall in the house. Here's how modern non-invasive detection works, what it costs, and the warning signs you shouldn't ignore."
     bullets={[
@@ -170,7 +170,7 @@ export const GasRepairs = () => (
     title="Gas Repairs"
     hero="Licensed gas fitters"
     image={gas}
-    metaTitle="Gas Repairs Melbourne | Leaks & Appliances | JO Plumbing"
+    metaTitle="Gas Repairs Melbourne | Leaks & Appliances | J.O. Plumbing"
     metaDescription="Smell gas? What to do right now. Licensed Victorian gas fitters for leaks, cooktops, ovens, heaters & hot water. Compliance certificate every job."
     intro="Gas is the one part of the home where 'have a go yourself' is genuinely dangerous — and where unlicensed work can void your insurance and risk lives. If you can smell gas right now, scroll down to the emergency steps. Otherwise, here's what licensed gas repair actually involves, what it should cost, and how to know whether the person quoting you is properly licensed in Victoria."
     bullets={[
@@ -198,7 +198,7 @@ export const GasInstallations = () => (
     title="Gas Installations"
     hero="New gas, done right"
     image={gas}
-    metaTitle="Gas Installations Melbourne | Cooktops, Hot Water, BBQs | JO Plumbing"
+    metaTitle="Gas Installations Melbourne | J.O. Plumbing"
     metaDescription="Planning a new gas cooktop, hot water unit or outdoor BBQ? Real Melbourne pricing, what's involved, and why a compliant install protects your home and insurance."
     intro="A gas installation looks simple until you realise an uncertified job can void your home insurance, fail a building inspection when you sell, and — worst case — kill someone. Here's what a properly compliant install actually involves in Victoria, what each type of job should cost in 2026, and the questions to ask before you hand over a deposit."
     bullets={[
@@ -226,7 +226,7 @@ export const LeakingTapsToilets = () => (
     title="Leaking Taps & Toilets"
     hero="The everyday fixes"
     image={taps}
-    metaTitle="Leaking Tap & Toilet Repairs Melbourne | Same-Day Service | JO Plumbing"
+    metaTitle="Leaking Tap & Toilet Repairs Melbourne | J.O. Plumbing"
     metaDescription="A dripping tap wastes 20,000L a year; a running toilet doubles your water bill. Real Melbourne prices, repair vs. replace advice, fixed quote in writing."
     intro="The everyday leaks — a tap drip, a toilet that quietly hisses all night — feel too small to call a plumber for, which is exactly why they end up costing the most. A single dripping tap wastes around 20,000 litres a year, and a 'ghost-flushing' toilet can quietly add $200+ to your annual water bill. Here's the honest repair-vs-replace decision for each, with real 2026 Melbourne pricing."
     bullets={[

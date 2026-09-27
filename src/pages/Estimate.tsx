@@ -5,7 +5,7 @@ const Estimate = () => {
   return (
     <>
       <Seo
-        title="Get an Instant Plumbing Estimate | JO Plumbing Melbourne"
+        title="Instant Plumbing Estimate Melbourne | J.O. Plumbing"
         description="Get a fast, no-obligation plumbing estimate online. Tell us your problem, property type and urgency — we'll get back to you in minutes."
         path="/estimate"
       />
