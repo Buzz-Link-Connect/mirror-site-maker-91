@@ -99,7 +99,7 @@ const BlogPost = () => {
   const dbPost = data.kind === "db" ? data.post : null;
 
   if (dbPost) {
-    const seoTitle = dbPost.meta_title || `${dbPost.title} | JO Plumbing`;
+    const seoTitle = dbPost.meta_title || `${dbPost.title} | J.O. Plumbing`;
     const seoDesc = dbPost.meta_description || dbPost.excerpt;
     const jsonLd = (dbPost.schema_jsonld as Record<string, unknown>) || {
       "@context": "https://schema.org",
@@ -156,8 +156,8 @@ const BlogPost = () => {
   return (
     <>
       <Seo
-        title={`${post.title} | JO Plumbing`}
-        description={post.excerpt}
+        title={data.seo.title}
+        description={data.seo.description}
         path={`/blog/${post.slug}`}
         jsonLd={{
           "@context": "https://schema.org",
