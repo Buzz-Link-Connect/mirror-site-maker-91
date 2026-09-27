@@ -8,6 +8,7 @@ import { ReviewsWidget } from "@/components/ReviewsWidget";
 import { SITE, SERVICES } from "@/lib/site";
 import { faqSchema, serviceSchema, localBusinessSchema } from "@/lib/seo";
 import { cn } from "@/lib/utils";
+import type { ReactNode } from "react";
 
 interface ServicePageProps {
   slug: string;
@@ -21,6 +22,10 @@ interface ServicePageProps {
   image: string;
   video?: string;
   faqs?: { q: string; a: string }[];
+  /** Optional custom H1 (defaults to "{title} in Melbourne"). */
+  h1?: string;
+  /** Optional extra server-rendered H2 sections shown after the main content. */
+  sections?: { heading: string; content: ReactNode }[];
 }
 
 /**
@@ -36,7 +41,7 @@ interface ServicePageProps {
  *   7. FAQs (schema.org/FAQPage)
  *   8. Related services + final CtaBand
  */
-export const ServicePage = ({ slug, title, metaTitle, metaDescription, hero, intro, bullets, body, image, video, faqs = [] }: ServicePageProps) => {
+export const ServicePage = ({ slug, title, metaTitle, metaDescription, hero, intro, bullets, body, image, video, faqs = [], h1, sections = [] }: ServicePageProps) => {
   const related = SERVICES.filter((s) => s.slug !== slug).slice(0, 3);
   const tel = `tel:${SITE.phone.replace(/\s/g, "")}`;
 
@@ -71,7 +76,7 @@ export const ServicePage = ({ slug, title, metaTitle, metaDescription, hero, int
               <ShieldCheck className="h-3.5 w-3.5 text-accent" />
               <span>{hero} · Licensed & insured in Victoria</span>
             </div>
-            <h1 className="text-primary-foreground mb-5">{title} in Melbourne</h1>
+            <h1 className="text-primary-foreground mb-5">{h1 ?? `${title} in Melbourne`}</h1>
             <p className="text-lg text-primary-foreground/85 mb-7 max-w-xl">{intro}</p>
 
             <div className="flex flex-wrap gap-3 mb-8">
@@ -215,6 +220,19 @@ export const ServicePage = ({ slug, title, metaTitle, metaDescription, hero, int
           </aside>
         </div>
       </section>
+
+      {sections.length > 0 && (
+        <section className="section pt-0">
+          <div className="container-prose max-w-3xl space-y-10">
+            {sections.map((sec) => (
+              <div key={sec.heading}>
+                <h2 className="mb-3">{sec.heading}</h2>
+                <div className="space-y-3 text-muted-foreground leading-relaxed [&_a]:text-accent [&_a]:underline [&_a]:underline-offset-2 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-1">{sec.content}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* WHAT TO EXPECT — VIDEO PLACEHOLDER */}
       <section className="bg-secondary section">
