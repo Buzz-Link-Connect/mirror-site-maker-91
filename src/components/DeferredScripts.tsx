@@ -71,12 +71,15 @@ export function DeferredScripts() {
     const schedule = () => {
       const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => void })
         .requestIdleCallback;
-      if (ric) ric(run, { timeout: 4000 });
-      else window.setTimeout(run, 2000);
+      // Wait a few seconds after load so the page is interactive before any tag runs.
+      window.setTimeout(() => {
+        if (ric) ric(run, { timeout: 3000 });
+        else run();
+      }, 3500);
     };
 
     const onInteract = () => run();
-    const events: Array<keyof WindowEventMap> = ["pointerdown", "keydown", "touchstart", "scroll"];
+    const events: Array<keyof WindowEventMap> = ["pointerdown", "keydown"];
     events.forEach((e) => window.addEventListener(e, onInteract, { once: true, passive: true }));
 
     if (document.readyState === "complete") schedule();

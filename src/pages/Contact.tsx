@@ -2,6 +2,23 @@ import { useEffect, useRef, useState } from "react";
 import { Mail, Phone, Clock, MapPin } from "lucide-react";
 import { Seo } from "@/components/Seo";
 import { SITE } from "@/lib/site";
+import { Link } from "@/lib/router-compat";
+import { Faq } from "@/components/Faq";
+
+const CONTACT_FAQS = [
+  {
+    q: "Do you charge a call-out fee?",
+    a: "Yes — $55 weekdays (Mon–Fri 7am–5pm), $185 weekends (Sat & Sun 7am–5pm), and $275 after-hours and public holidays. It covers fuel, the van, and our plumber's time getting to you. Only the $55 weekday call-out comes off the invoice if you go ahead with the job. If you decide not to proceed after seeing the quote, you only pay the call-out and we leave. No pressure, no hard sell.",
+  },
+  {
+    q: "How quickly can you actually get here?",
+    a: "Genuine emergencies in Melbourne's eastern suburbs — burst pipe, no water, sewage backing up — usually within the hour. Standard jobs are same-day or first thing next morning. If we're slammed and can't get to you fast enough, we'll say so straight up so you can ring someone else, instead of having you wait around all day.",
+  },
+  {
+    q: "Can the price actually change after you start?",
+    a: "Only if something genuinely changes — and only after we've stopped, shown you, and you've said yes to a new fixed price. We don't just keep going and add it to the bill. We pause, show you the problem, give you a written variation, and you decide. If you say no, you only pay for what was originally quoted. No silent extras. Ever.",
+  },
+];
 
 const FORM_SCRIPT_SRC = "https://link.joplumbing.com.au/js/form_embed.js";
 
@@ -47,7 +64,7 @@ const Contact = () => {
   return (
     <>
       <Seo
-        title="Contact JO Plumbing Melbourne | Get a Quote 24/7"
+        title="Contact J.O. Plumbing Melbourne | Get a Quote 24/7"
         description="Get in touch with JO Plumbing. Call 24/7 for emergencies or request a free quote online. Servicing Melbourne's eastern suburbs."
         path="/contact"
       />
@@ -95,6 +112,25 @@ const Contact = () => {
                 </div>
               </li>
             </ul>
+
+            <h3 className="text-xl mb-3">Emergencies, 24/7</h3>
+            <p className="text-muted-foreground mb-6">
+              Burst pipe, no water, sewage backing up or a gas smell? Call {SITE.phoneDisplay} any time, day or night. Genuine emergencies are usually reached within the hour. If you smell gas, leave the house first and call from outside.
+            </p>
+
+            <h3 className="text-xl mb-3">Where we work</h3>
+            <p className="text-muted-foreground mb-6">
+              We cover 42 suburbs across {"Melbourne's"} east — Whitehorse, Manningham, Boroondara, Maroondah, Knox and Monash. <Link to="/areas" className="text-accent font-medium">See every suburb we service →</Link>
+            </p>
+
+            <h3 className="text-xl mb-3">What to have ready when you call</h3>
+            <ul className="list-disc pl-5 space-y-1 text-muted-foreground">
+              <li>Your address and suburb</li>
+              <li>What's happening — where the problem is and when it started</li>
+              <li>Whether water or gas is shut off (and where your mains are, if you know)</li>
+              <li>A photo or short video, if you can safely take one</li>
+              <li>Whether you're the owner, a tenant or a property manager</li>
+            </ul>
           </div>
 
           <div className="bg-card p-2 sm:p-4 rounded-xl shadow-[var(--shadow-elevated)] border border-border">
@@ -117,6 +153,16 @@ const Contact = () => {
               title="B-008-CUF. Contact Us Form (on the website)"
             />
           </div>
+        </div>
+      </section>
+
+      <section className="section bg-secondary">
+        <div className="container-prose max-w-3xl">
+          <h2 className="mb-4">Before you call — quick answers</h2>
+          <p className="text-muted-foreground text-lg mb-6">
+            Every job gets a fixed price in writing before any work starts. Call-out fees are {SITE.callOutWeekdayDisplay} weekdays, {SITE.callOutWeekendDisplay} weekends and {SITE.callOutAfterHoursDisplay} after hours. Want a ballpark first? Try our <Link to="/estimate" className="text-accent font-medium">60-second estimate</Link>.
+          </p>
+          <Faq items={CONTACT_FAQS} />
         </div>
       </section>
     </>

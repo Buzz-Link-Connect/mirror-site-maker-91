@@ -6,7 +6,7 @@ export const Route = createFileRoute("/contact")({
   component: Contact,
   head: () =>
     pageHead({
-    title: "Contact JO Plumbing Melbourne | Get a Quote 24/7",
+    title: "Contact J.O. Plumbing Melbourne | Get a Quote 24/7",
     description: "Get in touch with JO Plumbing. Call 24/7 for emergencies or request a free quote online. Servicing Melbourne's eastern suburbs.",
     path: "/contact",
     }),

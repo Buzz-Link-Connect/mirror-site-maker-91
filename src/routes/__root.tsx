@@ -22,7 +22,7 @@ const FONTS_HREF =
 
 const FONT_SWAP_SNIPPET = `(function(){var l=document.getElementById('google-fonts');if(!l)return;var swap=function(){l.rel='stylesheet'};if(l.sheet){swap()}else{l.addEventListener('load',swap);setTimeout(swap,0)}})();`;
 
-const SITE_TITLE = "Plumber Near Me — Melbourne's Eastern Suburbs | J.O. Plumbing";
+const SITE_TITLE = "Plumber Near Me — Melbourne's East | J.O. Plumbing";
 const SITE_DESCRIPTION =
   "Looking for a plumber near you in Melbourne? Licensed local plumbers across 42 eastern suburbs. 24/7 emergencies, fixed prices in writing, often there within the hour.";
 const OG_IMAGE =

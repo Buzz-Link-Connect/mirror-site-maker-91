@@ -1,8 +1,8 @@
 import { Link } from "@/lib/router-compat";
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useState } from "react";
+const GalleryLightbox = lazy(() => import("@/components/GalleryLightbox"));
 import { Phone, MessageSquare, Shield, Clock, Star, Wrench, Check, Download, ArrowRight, ArrowDown, Calendar, AlertTriangle, HandHeart } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Seo } from "@/components/Seo";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
@@ -11,7 +11,7 @@ import { EstimateFunnel } from "@/components/EstimateFunnel";
 import { ReviewsStrip } from "@/components/Reviews";
 import { SITE, SERVICES } from "@/lib/site";
 import { faqSchema, localBusinessSchema, teamSchema } from "@/lib/seo";
-import { POSTS } from "./Blog";
+import { POSTS } from "@/lib/blogPosts";
 import hero from "@/assets/hero-plumber-1920.webp";
 import hero800 from "@/assets/hero-plumber-800.webp";
 import hero1280 from "@/assets/hero-plumber-1280.webp";
@@ -77,20 +77,6 @@ const FAQS = [
 const Home = () => {
   const [pulse, setPulse] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  const lightbox = lightboxIndex !== null ? GALLERY[lightboxIndex] : null;
-  const touchStartX = useRef<number | null>(null);
-  const touchStartY = useRef<number | null>(null);
-  const showPrev = () => setLightboxIndex((i) => (i === null ? i : (i - 1 + GALLERY.length) % GALLERY.length));
-  const showNext = () => setLightboxIndex((i) => (i === null ? i : (i + 1) % GALLERY.length));
-  useEffect(() => {
-    if (lightboxIndex === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft") showPrev();
-      if (e.key === "ArrowRight") showNext();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [lightboxIndex]);
   const triggerPulse = () => {
     setPulse(false);
     requestAnimationFrame(() => setPulse(true));
@@ -99,7 +85,7 @@ const Home = () => {
   return (
   <>
     <Seo
-      title="Plumber Near Me — Melbourne's Eastern Suburbs | J.O. Plumbing"
+      title="Plumber Near Me — Melbourne's East | J.O. Plumbing"
       description="Looking for a plumber near you? We cover 42 suburbs across Melbourne's east. Fixed prices in writing, same-day service and 24/7 emergency call-outs."
       path="/"
       keywords={[
@@ -116,7 +102,11 @@ const Home = () => {
 
     {/* HERO */}
     <section className="relative overflow-hidden flex items-center min-h-[640px]">
-      <img src={hero} srcSet={`${hero800} 800w, ${hero1280} 1280w, ${hero} 1920w`} sizes="100vw" alt="J.O. Plumbing Australia team standing in front of branded work van in Melbourne" width={1920} height={1440} fetchPriority="high" decoding="async" className="absolute inset-0 w-full h-full object-cover object-[60%_30%] md:object-[55%_35%]" />
+      <picture>
+        <source media="(max-width: 767px)" srcSet={hero800} />
+        <source media="(min-width: 768px)" srcSet={`${hero1280} 1280w, ${hero} 1920w`} sizes="100vw" />
+        <img src={hero800} alt="J.O. Plumbing Australia team standing in front of branded work van in Melbourne" width={1920} height={1440} fetchPriority="high" decoding="async" className="absolute inset-0 w-full h-full object-cover object-[60%_30%] md:object-[55%_35%]" />
+      </picture>
       {/* Layered overlays for depth + readability */}
       <div className="absolute inset-0 bg-[image:var(--gradient-overlay)]" />
       <div className="absolute inset-0 bg-gradient-to-r from-primary/85 via-primary/55 to-transparent" />
@@ -260,63 +250,11 @@ const Home = () => {
       </div>
     </section>
 
-    <Dialog open={!!lightbox} onOpenChange={(o) => !o && setLightboxIndex(null)}>
-      <DialogContent className="max-w-5xl p-0 bg-background border-border overflow-hidden">
-        {lightbox && (
-          <>
-            <DialogTitle className="sr-only">{lightbox.caption}</DialogTitle>
-            <DialogDescription className="sr-only">{lightbox.alt}</DialogDescription>
-            <div
-              className="relative select-none touch-pan-y"
-              onTouchStart={(e) => {
-                touchStartX.current = e.touches[0].clientX;
-                touchStartY.current = e.touches[0].clientY;
-              }}
-              onTouchEnd={(e) => {
-                if (touchStartX.current === null || touchStartY.current === null) return;
-                const dx = e.changedTouches[0].clientX - touchStartX.current;
-                const dy = e.changedTouches[0].clientY - touchStartY.current;
-                if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
-                  if (dx < 0) showNext();
-                  else showPrev();
-                }
-                touchStartX.current = null;
-                touchStartY.current = null;
-              }}
-            >
-              <img
-                src={lightbox.src}
-                alt={lightbox.alt}
-                draggable={false}
-                className="w-full max-h-[80vh] object-contain bg-black"
-              />
-              <button
-                type="button"
-                onClick={showPrev}
-                aria-label="Previous photo"
-                className="hidden md:flex absolute left-2 top-1/2 -translate-y-1/2 h-10 w-10 items-center justify-center rounded-full bg-background/80 hover:bg-background border border-border text-foreground"
-              >
-                ‹
-              </button>
-              <button
-                type="button"
-                onClick={showNext}
-                aria-label="Next photo"
-                className="hidden md:flex absolute right-2 top-1/2 -translate-y-1/2 h-10 w-10 items-center justify-center rounded-full bg-background/80 hover:bg-background border border-border text-foreground"
-              >
-                ›
-              </button>
-            </div>
-            <div className="p-4 text-sm md:text-base text-foreground flex items-center justify-between gap-4">
-              <span>{lightbox.caption}</span>
-              <span className="text-xs text-muted-foreground tabular-nums">
-                {(lightboxIndex ?? 0) + 1} / {GALLERY.length}
-              </span>
-            </div>
-          </>
-        )}
-      </DialogContent>
-    </Dialog>
+    {lightboxIndex !== null && (
+      <Suspense fallback={null}>
+        <GalleryLightbox items={GALLERY} index={lightboxIndex} onIndexChange={setLightboxIndex} />
+      </Suspense>
+    )}
 
 
     <section className="section">

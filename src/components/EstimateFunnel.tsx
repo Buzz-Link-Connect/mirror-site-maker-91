@@ -2,13 +2,12 @@ import { useEffect, useMemo, useState } from "react";
 import { z } from "zod";
 import { Link, useSearchParams } from "@/lib/router-compat";
 import { ArrowLeft, Check, Download, Loader2, Phone, ShieldCheck } from "lucide-react";
-import jsPDF from "jspdf";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { SITE } from "@/lib/site";
-import { supabase } from "@/integrations/supabase/client";
+
 import { toast } from "sonner";
 
 type Choice = { label: string; value: string };
@@ -187,7 +186,7 @@ const calcEstimate = (
   return { low: round(low), high: round(high), label: service };
 };
 
-const downloadEstimatePdf = ({
+const downloadEstimatePdf = async ({
   est,
   service,
   property,
@@ -202,6 +201,7 @@ const downloadEstimatePdf = ({
   answers: Record<string, string>;
   details: { name: string; email: string; phone: string; suburb: string; message: string };
 }) => {
+  const { default: jsPDF } = await import("jspdf");
   const doc = new jsPDF({ unit: "pt", format: "a4" });
   const pageW = doc.internal.pageSize.getWidth();
   const margin = 48;
@@ -362,6 +362,7 @@ export const EstimateFunnel = ({ variant = "page", source = "estimate-funnel" }:
     const parsed = detailsSchema.safeParse(details);
     if (!parsed.success) { toast.error(parsed.error.issues[0].message); return; }
     setLoading(true);
+    const { supabase } = await import("@/integrations/supabase/client");
     const { error } = await supabase.functions.invoke("submit-lead", {
       body: { ...parsed.data, service, property, urgency, answers: branchAnswers, source },
     });

@@ -11,13 +11,24 @@ const WIDGET_IFRAME_SRC = "https://link.joplumbing.com.au/reputation/widgets/rev
 export const ReviewsWidget = () => {
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
+  // Only load the third-party review script once the section is close to the
+  // viewport, so it never competes with first paint.
   useEffect(() => {
-    if (!document.querySelector(`script[src="${WIDGET_SCRIPT_SRC}"]`)) {
-      const s = document.createElement("script");
-      s.src = WIDGET_SCRIPT_SRC;
-      s.async = true;
-      document.body.appendChild(s);
-    }
+    const el = iframeRef.current;
+    const load = () => {
+      if (!document.querySelector(`script[src="${WIDGET_SCRIPT_SRC}"]`)) {
+        const s = document.createElement("script");
+        s.src = WIDGET_SCRIPT_SRC;
+        s.async = true;
+        document.body.appendChild(s);
+      }
+    };
+    if (!el || !("IntersectionObserver" in window)) { load(); return; }
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { load(); io.disconnect(); }
+    }, { rootMargin: "600px" });
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
   return (
@@ -43,6 +54,7 @@ export const ReviewsWidget = () => {
             src={WIDGET_IFRAME_SRC}
             frameBorder={0}
             scrolling="no"
+            loading="lazy"
             title="JO Plumbing customer reviews"
             style={{ minWidth: "100%", width: "100%", minHeight: 480 }}
           />

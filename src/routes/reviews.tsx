@@ -6,7 +6,7 @@ export const Route = createFileRoute("/reviews")({
   component: Reviews,
   head: () =>
     pageHead({
-    title: "Customer Reviews | JO Plumbing Melbourne",
+    title: "Customer Reviews | J.O. Plumbing Melbourne",
     description: "Real reviews from JO Plumbing customers across Melbourne's eastern suburbs. See what locals say about our service, pricing and workmanship.",
     path: "/reviews",
     }),

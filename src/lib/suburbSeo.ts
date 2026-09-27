@@ -58,7 +58,11 @@ export function buildSuburbSeo(suburb: string, meta: SuburbMeta): SuburbSeo {
   // Offset so title + description rarely use the "same row" — keeps pages varied
   const dIdx = pickIndex(suburb + ":d", descTemplates.length);
 
-  const title = clamp(titleTemplates[tIdx], 65);
+  // Keep titles at 60 chars or fewer: try the chosen template, then the rest,
+  // then fall back to the bare keyword + brand.
+  const ordered = [...titleTemplates.slice(tIdx), ...titleTemplates.slice(0, tIdx)];
+  const title =
+    ordered.find((t) => t.length <= 60) ?? `${primaryKeyword} ${pc} | ${brand}`;
   const description = clamp(descTemplates[dIdx], 158);
 
   const keywords = [
