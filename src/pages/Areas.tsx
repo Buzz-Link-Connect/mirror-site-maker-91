@@ -68,6 +68,17 @@ const Areas = () => {
           </p>
         </div>
       </section>
+      <section className="section pb-0">
+        <div className="container-prose max-w-4xl">
+          <h2 className="mb-4">42 suburbs across {"Melbourne's"} east</h2>
+          <p className="text-muted-foreground text-lg mb-4">
+            {SITE.name} is based in Forest Hill and covers 42 suburbs across Whitehorse, Manningham, Boroondara, Maroondah, Knox and Monash, plus the Glen Eira and Stonnington border. Because we work locally, standard jobs are usually same-day or first thing next morning, and genuine emergencies — burst pipes, no water, sewage backing up — are answered 24/7.
+          </p>
+          <p className="text-muted-foreground text-lg">
+            Wherever you are, it works the same way: we turn up, take a proper look, and give you a fixed price in writing before any work starts. Call-out fees are {SITE.callOutWeekdayDisplay} on weekdays, {SITE.callOutWeekendDisplay} on weekends and {SITE.callOutAfterHoursDisplay} after hours. Pick your suburb below for local information.
+          </p>
+        </div>
+      </section>
       <section className="section">
         <div className="container-prose space-y-12">
           {grouped.map((g) => (
@@ -87,6 +98,23 @@ const Areas = () => {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+      <section className="section bg-secondary">
+        <div className="container-prose max-w-4xl">
+          <h2 className="mb-4">Common plumbing issues in the eastern suburbs</h2>
+          <p className="text-muted-foreground text-lg mb-4">
+            A lot of homes in {"Melbourne's"} east were built between the 1950s and 1970s, and the pipes are showing their age. The most common call we get is tree-root blockages in older clay sewer lines — roots find their way into the joints, then catch everything that goes down the drain. Established gardens in suburbs like Blackburn, Balwyn and Donvale make this especially common.
+          </p>
+          <p className="text-muted-foreground text-lg mb-4">
+            In older homes you'll also find lead-jointed cast iron and ageing copper that eventually gives up. In areas on a clay soil base, ground movement puts stress on pipe joints over the years, which leads to cracks, leaks and burst water mains. Apartment blocks have their own issues, like shared sewer stacks and grease build-up.
+          </p>
+          <p className="text-muted-foreground text-lg">
+            The fix depends on what's actually going on, so we run a{" "}
+            <Link to="/services/cctv-drain-inspections" className="text-accent font-medium">CCTV camera inspection</Link> on anything suspicious and show you the footage. Root-damaged pipes can often be repaired with{" "}
+            <Link to="/services/drain-relining" className="text-accent font-medium">no-dig drain relining</Link>, and simple{" "}
+            <Link to="/services/blocked-drains" className="text-accent font-medium">blocked drains</Link> are usually cleared in under an hour.
+          </p>
         </div>
       </section>
       <CtaBand />
