@@ -553,18 +553,17 @@ const SuburbPage = () => {
                 const m = SUBURB_META[s];
                 if (!m) return null;
                 return (
-                  <Link
+                  <div
                     key={s}
-                    to={`/areas/${slugify(s)}`}
                     className="group bg-card border border-border rounded-lg p-4 hover:border-accent hover:shadow-[var(--shadow-card)] transition-all"
                   >
-                    <p className="font-semibold text-primary group-hover:text-accent transition-colors text-sm leading-snug">
+                    <Link to={`/areas/${slugify(s)}`} className="font-semibold text-primary hover:text-accent transition-colors text-sm leading-snug">
                       {suburbAnchor(s, suburb, "grid")}
-                    </p>
+                    </Link>
                     <p className="text-xs text-muted-foreground mt-1">
                       {m.region} · {m.postcode}
                     </p>
-                  </Link>
+                  </div>
                 );
               })}
             </div>
