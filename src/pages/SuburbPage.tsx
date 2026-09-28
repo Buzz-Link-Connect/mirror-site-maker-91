@@ -19,6 +19,7 @@ import { SITE, SUBURBS, SERVICES } from "@/lib/site";
 import { SUBURB_META } from "@/lib/suburbs";
 import { faqSchema, localBusinessSchema } from "@/lib/seo";
 import { buildSuburbSeo } from "@/lib/suburbSeo";
+import { suburbAnchor } from "@/lib/suburbLinks";
 import { SUBURB_GEO } from "@/lib/suburbGeo";
 
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -365,9 +366,9 @@ const SuburbPage = () => {
               </ul>
             </article>
 
-            {/* Context-aware internal links — varied anchor text to neighbouring suburb pages.
-                Each link describes what we actually do in that suburb so the anchor text is
-                unique across the site (good for crawlers, good for users). */}
+            {/* Context-aware internal links to neighbouring suburb pages.
+                Short, natural anchors only (Round 4 SEO); richer context stays
+                in plain text outside the <a>. */}
             {(sameRegion.length > 0 || otherNearby.length > 0) && (
               <article className="bg-card p-7 rounded-xl shadow-[var(--shadow-card)] border border-border">
                 <div className="flex items-center gap-3 mb-3">
@@ -378,37 +379,29 @@ const SuburbPage = () => {
                   Because we run a local team across {meta.region}, when we're booked into {suburb} we're often only a few minutes from a job in the next suburb over. That means faster response times and the same fixed-price quoting wherever you are.
                 </p>
                 <ul className="space-y-2.5">
-                  {sameRegion.slice(0, 4).map((s, i) => {
+                  {sameRegion.slice(0, 4).map((s) => {
                     const m = SUBURB_META[s];
                     if (!m) return null;
-                    const phrasings = [
-                      `From ${suburb}: ${m.name} ${m.postcode} plumbers — local help with ${m.problem}`,
-                      `${suburb} to ${m.name}: plumber for ${m.problem} near ${m.landmark}`,
-                      `${suburb} team in ${m.name} ${m.postcode} — licensed work on ${m.housing}`,
-                      `${suburb}-based same-day ${m.name} plumber covering ${m.problem}`,
-                    ];
                     return (
                       <li key={s} className="flex gap-2.5 text-muted-foreground">
                         <ChevronRight className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
                         <Link to={`/areas/${slugify(s)}`} className="hover:text-accent transition-colors">
-                          {phrasings[i % phrasings.length]}
+                          {suburbAnchor(s, suburb, "body")}
                         </Link>
+                        <span aria-hidden="true"> — {m.problem} near {m.landmark}</span>
                       </li>
                     );
                   })}
-                  {otherNearby.slice(0, 2).map((s, i) => {
+                  {otherNearby.slice(0, 2).map((s) => {
                     const m = SUBURB_META[s];
                     if (!m) return null;
-                    const phrasings = [
-                      `${suburb} crew also serving ${m.name} ${m.postcode} for ${m.problem}`,
-                      `${m.name} plumbing — ${m.region} response from the ${suburb} team`,
-                    ];
                     return (
                       <li key={s} className="flex gap-2.5 text-muted-foreground">
                         <ChevronRight className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
                         <Link to={`/areas/${slugify(s)}`} className="hover:text-accent transition-colors">
-                          {phrasings[i % phrasings.length]}
+                          {suburbAnchor(s, suburb, "body")}
                         </Link>
+                        <span aria-hidden="true"> — {m.region}</span>
                       </li>
                     );
                   })}
@@ -554,15 +547,11 @@ const SuburbPage = () => {
               {SITE.shortName} services every suburb across {meta.region} — same local team, same upfront pricing. If you're near {suburb}, we're already in your neighbourhood.
             </p>
             <div className="grid sm:grid-cols-2 gap-3">
-              {sameRegion.map((s, i) => {
+              {/* Same-region suburbs already linked in the "Streets and suburbs
+                  we cover near X" list are excluded — each target is linked once. */}
+              {sameRegion.slice(4).map((s) => {
                 const m = SUBURB_META[s];
                 if (!m) return null;
-                const anchors = [
-                  `${suburb} → ${m.name} ${m.postcode}: plumber for ${m.problem}`,
-                  `${suburb} dispatch to ${m.name} — emergency plumbing near ${m.landmark}`,
-                  `Local ${m.name} plumber from our ${suburb} run — ${m.housing}`,
-                  `${suburb} & ${m.name} ${m.postcode} — blocked drains, gas & burst pipes`,
-                ];
                 return (
                   <Link
                     key={s}
@@ -570,7 +559,7 @@ const SuburbPage = () => {
                     className="group bg-card border border-border rounded-lg p-4 hover:border-accent hover:shadow-[var(--shadow-card)] transition-all"
                   >
                     <p className="font-semibold text-primary group-hover:text-accent transition-colors text-sm leading-snug">
-                      {anchors[i % anchors.length]}
+                      {suburbAnchor(s, suburb, "grid")}
                     </p>
                     <p className="text-xs text-muted-foreground mt-1">
                       {m.region} · {m.postcode}
@@ -579,24 +568,16 @@ const SuburbPage = () => {
                 );
               })}
             </div>
-            {otherNearby.length > 0 && (
+            {otherNearby.slice(2).length > 0 && (
               <>
                 <h3 className="mt-10 mb-3 text-base text-muted-foreground font-medium">Other nearby suburbs we service from {suburb}</h3>
                 <div className="flex flex-wrap gap-2">
-                  {otherNearby.map((s, i) => {
-                    const m = SUBURB_META[s];
-                    const anchorOptions = [
-                      `${s} plumber from ${suburb}`,
-                      `Plumbing ${s} ${m?.postcode ?? ""} (via ${suburb})`.replace(/\s+/g, " ").trim(),
-                      `${s} same-day plumbing — ${suburb} team`,
-                      `Licensed plumber in ${s} (${suburb} dispatch)`,
-                    ];
-                    return (
-                      <Link key={s} to={`/areas/${slugify(s)}`} className="px-3 py-1.5 bg-background rounded-full text-sm text-muted-foreground hover:text-accent transition-colors">
-                        {anchorOptions[i % anchorOptions.length]}
-                      </Link>
-                    );
-                  })}
+                  {/* Suburbs already linked in the body list are excluded. */}
+                  {otherNearby.slice(2).map((s) => (
+                    <Link key={s} to={`/areas/${slugify(s)}`} className="px-3 py-1.5 bg-background rounded-full text-sm text-muted-foreground hover:text-accent transition-colors">
+                      {suburbAnchor(s, suburb, "chip")}
+                    </Link>
+                  ))}
                 </div>
               </>
             )}
