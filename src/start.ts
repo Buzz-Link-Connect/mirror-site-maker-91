@@ -1,6 +1,16 @@
 import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/react-start";
 
 import { renderErrorPage } from "./lib/error-page";
+import { getLegacyRedirect } from "./lib/legacyRedirects";
+
+const legacyRedirectMiddleware = createMiddleware().server(async ({ request, next }) => {
+  const url = new URL(request.url);
+  const target = getLegacyRedirect(url.pathname);
+  if (target && target !== url.pathname) {
+    return new Response(null, { status: 301, headers: { Location: `${target}${url.search}` } }) as never;
+  }
+  return next();
+});
 
 // Equivalent of the generated attachSupabaseAuth, but loads the backend client
 // lazily so it isn't shipped in the first-paint bundle on every page.
@@ -35,5 +45,5 @@ const csrfMiddleware = createCsrfMiddleware({
 
 export const startInstance = createStart(() => ({
   functionMiddleware: [attachSupabaseAuthLazy],
-  requestMiddleware: [errorMiddleware, csrfMiddleware],
+  requestMiddleware: [legacyRedirectMiddleware, errorMiddleware, csrfMiddleware],
 }));

@@ -21,7 +21,7 @@ export const Route = createFileRoute("/blog/$slug")({
       // fall through to static
     }
     const post = POSTS.find((p) => p.slug === params.slug);
-    if (!post) throw redirect({ to: "/learning-centre", replace: true });
+    if (!post) throw redirect({ to: "/learning-centre", statusCode: 301 });
     return {
       kind: "static",
       post,
