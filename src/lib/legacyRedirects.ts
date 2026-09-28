@@ -4,6 +4,12 @@ import { slugify } from "./slug";
 const SUBURB_SLUGS = new Set(SUBURBS.map(slugify));
 const SUBURB_ALIASES: Record<string, string> = { "ringwood-east": "ringwood" };
 
+/** /areas/{slug} when the slug is one of our suburbs, otherwise /areas. */
+function suburbTarget(raw: string): string {
+  const slug = SUBURB_ALIASES[raw] ?? raw;
+  return SUBURB_SLUGS.has(slug) ? `/areas/${slug}` : "/areas";
+}
+
 const EXACT: Record<string, string> = {
   "/plumbing/gas-fitter-melbourne": "/services/gas-installations",
   "/plumbing/gas-appliance-repair": "/services/gas-repairs",
@@ -12,7 +18,7 @@ const EXACT: Record<string, string> = {
   "/drain-relining": "/services/drain-relining",
   "/plumbing/dishwasher-installations": "/services",
   "/blog/process-and-benefits-of-trenchless-drain-relining": "/services/drain-relining",
-  "/2020/03/03/plumbing-tools": "/learning-centre",
+  "/2020-03-03/plumbing-tools": "/learning-centre",
 };
 
 /** Returns the 301 target for a legacy/trailing-slash path, or null. */
@@ -24,10 +30,15 @@ export function getLegacyRedirect(pathname: string): string | null {
   if (EXACT[lower]) return EXACT[lower];
 
   const area = lower.match(/^\/(?:vic|service-areas)\/plumber-([a-z0-9-]+)$/);
-  if (area) {
-    const slug = SUBURB_ALIASES[area[1]] ?? area[1];
-    return SUBURB_SLUGS.has(slug) ? `/areas/${slug}` : "/areas";
-  }
+  if (area) return suburbTarget(area[1]);
+
+  // Old root-level suburb pages: /plumber-ashburton → /areas/ashburton
+  const rootArea = lower.match(/^\/plumber-([a-z0-9-]+)$/);
+  if (rootArea) return suburbTarget(rootArea[1]);
+
+  // Old dated WordPress posts and day archives: /2017/12/06/modern-plumbing-history
+  if (/^\/\d{4}\/\d{2}\/\d{2}(?:\/.*)?$/.test(lower)) return "/learning-centre";
+
   if (/^\/plumbing(\/|$)/.test(lower)) return "/services";
   if (/^\/(vic|service-areas)(\/|$)/.test(lower)) return "/areas";
 
