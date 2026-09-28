@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { getLegacyRedirect } from "./lib/legacyRedirects";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -46,6 +47,13 @@ function isH3SwallowedErrorBody(body: string): boolean {
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    // Permanent (301) redirects for old-site URLs and trailing slashes,
+    // handled before the router (which would otherwise answer with a 307).
+    const url = new URL(request.url);
+    const target = getLegacyRedirect(url.pathname);
+    if (target && target !== url.pathname) {
+      return new Response(null, { status: 301, headers: { Location: `${target}${url.search}` } });
+    }
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
