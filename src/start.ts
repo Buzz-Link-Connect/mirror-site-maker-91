@@ -7,7 +7,9 @@ const legacyRedirectMiddleware = createMiddleware().server(async ({ request, nex
   const url = new URL(request.url);
   const target = getLegacyRedirect(url.pathname);
   if (target && target !== url.pathname) {
-    return new Response(null, { status: 301, headers: { Location: `${target}${url.search}` } }) as never;
+    // "/search" redirects to "/" and must drop its query string.
+    const location = target === "/" ? target : `${target}${url.search}`;
+    return new Response(null, { status: 301, headers: { Location: location } }) as never;
   }
   return next();
 });
