@@ -1,3 +1,4 @@
+import type { ErrorComponentProps } from "@tanstack/react-router";
 import { businessReviews } from "@/lib/seo";
 import { useEffect } from "react";
 import type { ReactNode } from "react";
@@ -51,7 +52,6 @@ const LOCAL_BUSINESS_JSONLD = `{
   "paymentAccepted": "Cash, Credit Card, EFT",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "38 Mock St",
     "addressLocality": "Forest Hill",
     "addressRegion": "VIC",
     "postalCode": "3131",
@@ -85,7 +85,7 @@ const LOCAL_BUSINESS_JSONLD = `{
   "aggregateRating": {
     "@type": "AggregateRating",
     "ratingValue": "4.9",
-    "reviewCount": "120"
+    "reviewCount": "331"
   },
   "openingHoursSpecification": [
     {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"07:00","closes":"20:00"},
@@ -206,7 +206,7 @@ function RootDocument({ children }: { children: ReactNode }) {
   );
 }
 
-function RootErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function RootErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {

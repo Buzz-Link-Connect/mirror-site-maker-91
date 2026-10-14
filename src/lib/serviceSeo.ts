@@ -14,7 +14,7 @@ export const SERVICE_SEO: Record<string, { title: string; description: string }>
   "drain-relining": {
     title: "Drain Relining Melbourne | No-Dig Repair | J.O. Plumbing",
     description:
-      "No-dig drain relining vs. excavation in Melbourne — honest comparison, real costs, 50-year warranty. Find out whether relining is the right fix for your pipe.",
+      "No-dig drain relining vs. excavation in Melbourne — honest comparison, real costs, 25-year warranty. Find out whether relining is the right fix for your pipe.",
   },
   "burst-pipes": {
     title: "Burst Pipe Repair Melbourne | 24/7 | J.O. Plumbing",
