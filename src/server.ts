@@ -45,6 +45,28 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+// The root route's head() is static, so the not-found page would otherwise
+// ship the homepage title and "index, follow" robots meta. Rewrite the head
+// of any 404 HTML response so crawlers see the correct signals.
+async function fixNotFoundHead(response: Response): Promise<Response> {
+  if (response.status !== 404) return response;
+  const contentType = response.headers.get("content-type") ?? "";
+  if (!contentType.includes("text/html")) return response;
+
+  let html = await response.text();
+  html = html
+    .replace(/<title>[^<]*<\/title>/, "<title>Page not found | J.O. Plumbing</title>")
+    .replace(
+      /<meta name="robots" content="[^"]*" ?\/?>/,
+      '<meta name="robots" content="noindex, follow" />',
+    )
+    .replace(/<link rel="canonical"[^>]*>/, "");
+
+  const headers = new Headers(response.headers);
+  headers.delete("content-length");
+  return new Response(html, { status: 404, statusText: response.statusText, headers });
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     // Permanent (301) redirects for old-site URLs and trailing slashes,
@@ -52,12 +74,14 @@ export default {
     const url = new URL(request.url);
     const target = getLegacyRedirect(url.pathname);
     if (target && target !== url.pathname) {
-      return new Response(null, { status: 301, headers: { Location: `${target}${url.search}` } });
+      // "/search" redirects to "/" and must drop its query string.
+      const location = target === "/" ? target : `${target}${url.search}`;
+      return new Response(null, { status: 301, headers: { Location: location } });
     }
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      return await fixNotFoundHead(await normalizeCatastrophicSsrResponse(response));
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {
