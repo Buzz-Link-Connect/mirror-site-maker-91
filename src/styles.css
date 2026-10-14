@@ -119,8 +119,8 @@
   /* Darkened for WCAG AA contrast on light surfaces (4.6:1) */
   --accent: 205 96% 36%;
   --accent-foreground: 0 0% 100%;
-  /* Lighter accent for use on dark/navy surfaces */
-  --accent-bright: 200 96% 64%;
+  /* Lighter accent: AA text contrast even at the light end of the navy hero. */
+  --accent-bright: 200 96% 74%;
 
   --secondary: 210 30% 96%;
   --secondary-foreground: 214 78% 22%;

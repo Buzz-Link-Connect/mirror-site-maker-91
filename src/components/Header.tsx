@@ -42,7 +42,7 @@ export const Header = () => {
       <div className="bg-primary text-primary-foreground text-xs">
         <div className="container-prose flex justify-between items-center h-8">
           <span className="hidden sm:inline">{SITE.hours} · Licensed & insured · Servicing {SITE.region}</span>
-          <a href={`mailto:${SITE.email}`} className="hover:text-accent transition-colors">{SITE.email}</a>
+          <a href={`mailto:${SITE.email}`} className="hover:text-accent-bright transition-colors">{SITE.email}</a>
         </div>
       </div>
       <div className="container-prose flex items-center justify-between h-20 gap-4">
