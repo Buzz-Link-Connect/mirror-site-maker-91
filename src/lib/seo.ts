@@ -35,7 +35,7 @@ export const aggregateRatingSchema = {
   worstRating: "1",
 };
 
-const reviewObjectsFor = (itemType: string, itemName: string) =>
+export const businessReviews =
   SERVICE_REVIEWS.map((r) => ({
     "@type": "Review",
     author: { "@type": "Person", name: r.author },
@@ -47,7 +47,6 @@ const reviewObjectsFor = (itemType: string, itemName: string) =>
       bestRating: "5",
       worstRating: "1",
     },
-    itemReviewed: { "@type": itemType, name: itemName },
     publisher: { "@type": "Organization", name: SITE.name },
   }));
 
@@ -91,7 +90,7 @@ export const localBusinessSchema = {
     })),
   ],
   aggregateRating: aggregateRatingSchema,
-  review: reviewObjectsFor("Plumber", SITE.name),
+  review: businessReviews,
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
@@ -178,3 +177,6 @@ export const serviceSchema = (title: string, description: string) => ({
   areaServed: SITE.region,
   provider: { "@id": `${SITE.url}/#business` },
 });
+
+// Pages reference the single sitewide business node (emitted in __root) by @id only.
+export const businessRef = { "@id": `${SITE.url}/#business` };

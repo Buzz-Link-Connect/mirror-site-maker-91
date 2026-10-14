@@ -17,7 +17,7 @@ import { SuburbAiBlock } from "@/components/SuburbAiBlock";
 import { ReviewsWidget } from "@/components/ReviewsWidget";
 import { SITE, SUBURBS, SERVICES } from "@/lib/site";
 import { SUBURB_META } from "@/lib/suburbs";
-import { faqSchema, localBusinessSchema } from "@/lib/seo";
+import { faqSchema } from "@/lib/seo";
 import { buildSuburbSeo } from "@/lib/suburbSeo";
 import { suburbAnchor } from "@/lib/suburbLinks";
 import { SUBURB_GEO } from "@/lib/suburbGeo";
@@ -104,32 +104,8 @@ const SuburbPage = () => {
   const geo = SUBURB_GEO[suburb];
   const suburbBusinessSchema = {
     "@context": "https://schema.org",
-    "@type": ["LocalBusiness", "Plumber"],
-    "@id": `${url}#business`,
-    name: `${SITE.name} — ${suburb}`,
-    parentOrganization: { "@id": `${SITE.url}/#business` },
-    image: `${SITE.url}/og.jpg`,
-    logo: `${SITE.url}/og.jpg`,
-    url,
-    telephone: SITE.phone,
-    email: SITE.email,
-    priceRange: "$$",
-    currenciesAccepted: "AUD",
-    paymentAccepted: "Cash, Credit Card, EFT",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: suburb,
-      postalCode: meta.postcode,
-      addressRegion: "VIC",
-      addressCountry: "AU",
-    },
-    ...(geo && {
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: geo.lat,
-        longitude: geo.lng,
-      },
-    }),
+    // Merges into the single sitewide business node — no extra type/rating.
+    "@id": `${SITE.url}/#business`,
     areaServed: [
       { "@type": "Place", name: `${suburb}, VIC ${meta.postcode}` },
       { "@type": "AdministrativeArea", name: `${meta.region}, Victoria` },
@@ -212,7 +188,7 @@ const SuburbPage = () => {
         ogImage={ogImage}
         jsonLd={{
           "@context": "https://schema.org",
-          "@graph": [localBusinessSchema, suburbBusinessSchema, breadcrumbSchema, faqSchema(faqs)],
+          "@graph": [suburbBusinessSchema, breadcrumbSchema, faqSchema(faqs)],
         }}
       />
 
