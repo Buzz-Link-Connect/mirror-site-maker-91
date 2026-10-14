@@ -17,7 +17,7 @@ export const Footer = () => (
         <h4 className="text-primary-foreground text-sm font-semibold uppercase tracking-wider mb-3">Services</h4>
         <ul className="space-y-2 text-sm text-primary-foreground/80">
           {SERVICES.map((s) => (
-            <li key={s.slug}><Link to={`/services/${s.slug}`} className="hover:text-accent">{s.title}</Link></li>
+            <li key={s.slug}><Link to={`/services/${s.slug}`} className="hover:text-accent-bright">{s.title}</Link></li>
           ))}
         </ul>
       </div>
@@ -25,26 +25,26 @@ export const Footer = () => (
         <h4 className="text-primary-foreground text-sm font-semibold uppercase tracking-wider mb-3">Service Areas</h4>
         <ul className="grid grid-cols-2 gap-x-3 gap-y-1 text-sm text-primary-foreground/80">
           {SUBURBS.slice(0, 12).map((s) => (
-            <li key={s}><Link to={`/areas/${slugify(s)}`} className="hover:text-accent">{s}</Link></li>
+            <li key={s}><Link to={`/areas/${slugify(s)}`} className="hover:text-accent-bright">{s}</Link></li>
           ))}
         </ul>
-        <Link to="/areas" className="text-sm text-accent mt-3 inline-block hover:underline">View all areas →</Link>
+        <Link to="/areas" className="text-sm text-accent-bright mt-3 inline-block hover:underline">View all areas →</Link>
       </div>
       <div>
         <h4 className="text-primary-foreground text-sm font-semibold uppercase tracking-wider mb-3">Contact</h4>
         <ul className="space-y-3 text-sm text-primary-foreground/80">
-          <li className="flex items-start gap-2"><Phone className="h-4 w-4 mt-0.5 text-accent" /><a href={`tel:${SITE.phone.replace(/\s/g,"")}`} className="hover:text-accent">{SITE.phoneDisplay}</a></li>
-          <li className="flex items-start gap-2"><Mail className="h-4 w-4 mt-0.5 text-accent" /><a href={`mailto:${SITE.email}`} className="hover:text-accent">{SITE.email}</a></li>
-          <li className="flex items-start gap-2"><Clock className="h-4 w-4 mt-0.5 text-accent" />{SITE.hours}</li>
-          <li className="flex items-start gap-2"><MapPin className="h-4 w-4 mt-0.5 text-accent" />{SITE.region}</li>
+          <li className="flex items-start gap-2"><Phone className="h-4 w-4 mt-0.5 text-accent-bright" /><a href={`tel:${SITE.phone.replace(/\s/g,"")}`} className="hover:text-accent-bright">{SITE.phoneDisplay}</a></li>
+          <li className="flex items-start gap-2"><Mail className="h-4 w-4 mt-0.5 text-accent-bright" /><a href={`mailto:${SITE.email}`} className="hover:text-accent-bright">{SITE.email}</a></li>
+          <li className="flex items-start gap-2"><Clock className="h-4 w-4 mt-0.5 text-accent-bright" />{SITE.hours}</li>
+          <li className="flex items-start gap-2"><MapPin className="h-4 w-4 mt-0.5 text-accent-bright" />{SITE.region}</li>
         </ul>
         <ul className="mt-4 space-y-1 text-sm text-primary-foreground/80">
-          <li><Link to="/about" className="hover:text-accent">About us</Link></li>
-          <li><Link to="/property-managers" className="hover:text-accent">Property managers & OC</Link></li>
-          <li><Link to="/trusted-partners" className="hover:text-accent">Trusted partners</Link></li>
-          <li><Link to="/pricing" className="hover:text-accent">Pricing guide</Link></li>
-          <li><Link to="/reviews" className="hover:text-accent">Reviews</Link></li>
-          <li><Link to="/learning-centre" className="hover:text-accent">Learning Centre</Link></li>
+          <li><Link to="/about" className="hover:text-accent-bright">About us</Link></li>
+          <li><Link to="/property-managers" className="hover:text-accent-bright">Property managers & OC</Link></li>
+          <li><Link to="/trusted-partners" className="hover:text-accent-bright">Trusted partners</Link></li>
+          <li><Link to="/pricing" className="hover:text-accent-bright">Pricing guide</Link></li>
+          <li><Link to="/reviews" className="hover:text-accent-bright">Reviews</Link></li>
+          <li><Link to="/learning-centre" className="hover:text-accent-bright">Learning Centre</Link></li>
         </ul>
       </div>
     </div>
