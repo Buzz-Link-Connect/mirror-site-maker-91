@@ -134,7 +134,7 @@ export const ServicePage = ({ slug, title, metaTitle, metaDescription, hero, int
                 <div className="flex gap-0.5 text-accent">
                   {[0,1,2,3,4].map(i => <Star key={i} className="h-3.5 w-3.5 fill-current" />)}
                 </div>
-                <p className="text-xs text-muted-foreground mt-0.5">200+ five-star reviews</p>
+                <p className="text-xs text-muted-foreground mt-0.5">330+ Google reviews</p>
               </div>
             </div>
           </div>
@@ -148,7 +148,7 @@ export const ServicePage = ({ slug, title, metaTitle, metaDescription, hero, int
             { icon: BadgeCheck, label: "VBA licensed", sub: "Plumbing & gas" },
             { icon: Clock, label: "Same-day", sub: "Eastern suburbs" },
             { icon: FileText, label: "Fixed price", sub: "Quoted in writing" },
-            { icon: Star, label: "5.0 rating", sub: "200+ reviews" },
+            { icon: Star, label: "5.0 rating", sub: "330+ Google reviews" },
           ].map((t) => (
             <div key={t.label} className="flex items-center gap-3">
               <div className="h-10 w-10 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0">

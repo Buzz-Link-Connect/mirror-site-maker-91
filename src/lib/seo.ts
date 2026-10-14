@@ -30,7 +30,7 @@ export const SERVICE_REVIEWS = [
 export const aggregateRatingSchema = {
   "@type": "AggregateRating",
   ratingValue: "4.9",
-  reviewCount: "120",
+  reviewCount: "331",
   bestRating: "5",
   worstRating: "1",
 };
@@ -53,8 +53,8 @@ export const businessReviews =
 // ---------- LocalBusiness (Plumber) ----------
 // Reviews + AggregateRating live here because Google's Review snippet rich result
 // supports LocalBusiness — not Service.
-// Parse "38 Mock St, Forest Hill VIC 3131"
-const [streetAddress, localityChunk] = SITE.address.split(",").map((s) => s.trim());
+// Parse "Forest Hill VIC 3131" (no street address published)
+const localityChunk = SITE.address.split(",").pop()?.trim();
 const postalMatch = localityChunk?.match(/^(.*)\s+([A-Z]{2,3})\s+(\d{4})$/);
 const addressLocality = postalMatch?.[1] ?? SITE.city;
 const addressRegion = postalMatch?.[2] ?? SITE.state;
@@ -75,7 +75,6 @@ export const localBusinessSchema = {
   paymentAccepted: "Cash, Credit Card, EFT",
   address: {
     "@type": "PostalAddress",
-    streetAddress,
     addressLocality,
     addressRegion,
     postalCode,

@@ -61,6 +61,9 @@ if (suburbNames.length === 0) {
 
 // --- Blog posts (currently published) --------------------------------------
 const blogPosts = [
+  "3-ways-to-block-a-bathtub-drain-without-using-a-plug",
+  "cracked-pipes-signs-causes-repairs-melbourne",
+  "smelly-bathroom-drain-causes-fixes",
   "hot-water-changeover-cost-melbourne",
   "rainwater-tank-installation-cost-melbourne",
   "sewer-connection-cost-melbourne",

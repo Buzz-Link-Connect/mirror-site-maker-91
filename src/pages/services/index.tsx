@@ -118,11 +118,11 @@ export const DrainRelining = () => (
     image={relining}
     video="VnK0vaUAgZg"
     metaTitle="Drain Relining Melbourne | No-Dig Repair | J.O. Plumbing"
-    metaDescription="No-dig drain relining vs. excavation in Melbourne — honest comparison, real costs, 50-year warranty. Find out whether relining is the right fix for your pipe."
+    metaDescription="No-dig drain relining vs. excavation in Melbourne — honest comparison, real costs, 25-year warranty. Find out whether relining is the right fix for your pipe."
     intro="Drain relining is one of the biggest decisions a homeowner can be asked to make under pressure — usually right after a CCTV camera has shown roots growing through their sewer. Before you sign anything, here's the honest comparison between relining and traditional excavation, what each costs in Melbourne in 2026, and the situations where relining is genuinely the wrong choice."
     bullets={[
       "Honest comparison: when relining beats excavation — and when it doesn't",
-      "Up to 50-year manufacturer warranty on cured-in-place liner",
+      "Up to 25-year manufacturer warranty on cured-in-place liner",
       "Typically half the cost of dig-and-replace, with no garden or driveway damage",
       "We'll quote both options if either could work — your choice, not ours",
     ]}
@@ -133,7 +133,7 @@ export const DrainRelining = () => (
     ]}
     faqs={[
       { q: "How much does drain relining cost in Melbourne (2026)?", a: "Most residential jobs are $2,500–$8,000 per section depending on length, depth and diameter. Compared to $6,000–$15,000+ for excavation, relining is normally the cheaper, faster fix." },
-      { q: "How long does a relined pipe actually last?", a: "Manufacturer warranty is up to 50 years and the cured-in-place liner is structurally stronger than the original clay or PVC. In practice, relined sections outlast the rest of the surrounding pipework." },
+      { q: "How long does a relined pipe actually last?", a: "Manufacturer warranty is up to 25 years and the cured-in-place liner is structurally stronger than the original clay or PVC. In practice, relined sections outlast the rest of the surrounding pipework." },
       { q: "Does relining shrink the pipe diameter?", a: "Slightly — usually 4–6mm — which has zero practical effect on flow for residential drains. The smoother internal surface actually improves flow over old, scaled clay pipe." },
       { q: "Will my garden, tiles or driveway be damaged?", a: "No. That's the whole point of relining — we work through existing access points like inspection openings or gully traps." },
     ]}

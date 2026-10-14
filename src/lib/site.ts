@@ -9,7 +9,7 @@ export const SITE = {
   region: "Melbourne's Eastern Suburbs",
   city: "Melbourne",
   state: "VIC",
-  address: "38 Mock St, Forest Hill VIC 3131",
+  address: "Forest Hill VIC 3131",
   founder: "John Oldfield",
   callOutWeekday: 55,
   callOutWeekend: 185,
