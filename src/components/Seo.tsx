@@ -77,7 +77,7 @@ export const Seo = ({
     setMeta("twitter:description", ogDescription || description);
     setMeta("twitter:image", image);
 
-    setLink("canonical", url);
+    if (canonical !== "") setLink("canonical", url);
   }, [title, description, path, ogTitle, ogDescription, ogImage, ogType, ogSiteName, ogLocale, canonical, keywords, robots]);
 
   // JSON-LD is rendered into the markup (not injected via effect) so it is
