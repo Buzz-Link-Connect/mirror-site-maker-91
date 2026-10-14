@@ -15,6 +15,7 @@ const NotFound = () => {
         title="Page not found | J.O. Plumbing"
         description="The page you were looking for doesn't exist. Head back to the J.O. Plumbing homepage."
         robots="noindex, follow"
+        canonical=""
       />
       <div className="flex min-h-screen items-center justify-center bg-muted">
         <div className="text-center">

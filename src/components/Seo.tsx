@@ -58,6 +58,10 @@ export const Seo = ({
     setMeta("robots", robots || "index, follow");
 
     const url = canonical || `https://joplumbing.com.au${path ?? window.location.pathname}`;
+    if (canonical === "") {
+      // Explicitly no canonical (e.g. the 404 page): remove any existing tag.
+      document.head.querySelector('link[rel="canonical"]')?.remove();
+    }
     const image = ogImage || "https://joplumbing.com.au/og.jpg";
     setMeta("og:title", ogTitle || title, "property");
     setMeta("og:description", ogDescription || description, "property");
