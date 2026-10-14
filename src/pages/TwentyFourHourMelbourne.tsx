@@ -96,7 +96,7 @@ const TwentyFourHourMelbourne = () => {
       {/* Hero */}
       <section className="bg-[image:var(--gradient-hero)] text-primary-foreground">
         <div className="container-prose py-20 md:py-28">
-          <p className="eyebrow text-accent flex items-center gap-2">
+          <p className="eyebrow text-accent-bright flex items-center gap-2">
             <Clock className="h-4 w-4" /> Answering calls right now
           </p>
           <h1 className="text-primary-foreground max-w-3xl mb-4">

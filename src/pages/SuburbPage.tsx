@@ -517,6 +517,8 @@ const SuburbPage = () => {
       {sameRegion.length > 0 && (
         <section className="bg-secondary section">
           <div className="container-prose">
+            {sameRegion.slice(4).length > 0 && (
+              <>
             <p className="eyebrow">Service coverage</p>
             <h2 className="mb-3">We also cover {meta.region}</h2>
             <p className="text-muted-foreground mb-6 max-w-3xl">
@@ -543,9 +545,11 @@ const SuburbPage = () => {
                 );
               })}
             </div>
+              </>
+            )}
             {otherNearby.slice(2).length > 0 && (
               <>
-                <h3 className="mt-10 mb-3 text-base text-muted-foreground font-medium">Other nearby suburbs we service from {suburb}</h3>
+                <h3 className={`${sameRegion.slice(4).length > 0 ? "mt-10 " : ""}mb-3 text-base text-muted-foreground font-medium`}>Other nearby suburbs we service from {suburb}</h3>
                 <div className="flex flex-wrap gap-2">
                   {/* Suburbs already linked in the body list are excluded. */}
                   {otherNearby.slice(2).map((s) => (
