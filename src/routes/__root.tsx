@@ -1,3 +1,4 @@
+import type { ErrorComponentProps } from "@tanstack/react-router";
 import { businessReviews } from "@/lib/seo";
 import { useEffect } from "react";
 import type { ReactNode } from "react";
@@ -205,7 +206,7 @@ function RootDocument({ children }: { children: ReactNode }) {
   );
 }
 
-function RootErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function RootErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
