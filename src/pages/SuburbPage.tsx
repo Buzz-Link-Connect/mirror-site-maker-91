@@ -17,7 +17,7 @@ import { SuburbAiBlock } from "@/components/SuburbAiBlock";
 import { ReviewsWidget } from "@/components/ReviewsWidget";
 import { SITE, SUBURBS, SERVICES } from "@/lib/site";
 import { SUBURB_META } from "@/lib/suburbs";
-import { faqSchema, localBusinessSchema } from "@/lib/seo";
+import { faqSchema } from "@/lib/seo";
 import { buildSuburbSeo } from "@/lib/suburbSeo";
 import { suburbAnchor } from "@/lib/suburbLinks";
 import { SUBURB_GEO } from "@/lib/suburbGeo";
@@ -212,7 +212,7 @@ const SuburbPage = () => {
         ogImage={ogImage}
         jsonLd={{
           "@context": "https://schema.org",
-          "@graph": [localBusinessSchema, suburbBusinessSchema, breadcrumbSchema, faqSchema(faqs)],
+          "@graph": [suburbBusinessSchema, breadcrumbSchema, faqSchema(faqs)],
         }}
       />
 

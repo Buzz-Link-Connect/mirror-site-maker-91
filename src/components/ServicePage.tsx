@@ -6,7 +6,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
 import { ReviewsWidget } from "@/components/ReviewsWidget";
 import { SITE, SERVICES } from "@/lib/site";
-import { faqSchema, serviceSchema, localBusinessSchema } from "@/lib/seo";
+import { faqSchema, serviceSchema, businessRef } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
 
@@ -53,7 +53,7 @@ export const ServicePage = ({ slug, title, metaTitle, metaDescription, hero, int
         path={`/services/${slug}`}
         jsonLd={{
           "@context": "https://schema.org",
-          "@graph": [localBusinessSchema, serviceSchema(title, metaDescription), ...(faqs.length ? [faqSchema(faqs)] : [])],
+          "@graph": [businessRef, serviceSchema(title, metaDescription), ...(faqs.length ? [faqSchema(faqs)] : [])],
         }}
       />
 

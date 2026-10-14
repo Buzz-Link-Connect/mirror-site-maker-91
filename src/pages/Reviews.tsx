@@ -11,9 +11,7 @@ const Reviews = () => (
       path="/reviews"
       jsonLd={{
         "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        name: "J.O. Plumbing",
-        aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: REVIEWS.length },
+        "@id": "https://joplumbing.com.au/#business",
         review: REVIEWS.map((r) => ({
           "@type": "Review",
           author: { "@type": "Person", name: r.name },

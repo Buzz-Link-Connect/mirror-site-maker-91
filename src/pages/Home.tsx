@@ -10,7 +10,7 @@ import { ProblemSelector } from "@/components/ProblemSelector";
 import { EstimateFunnel } from "@/components/EstimateFunnel";
 import { ReviewsStrip } from "@/components/Reviews";
 import { SITE, SERVICES } from "@/lib/site";
-import { faqSchema, localBusinessSchema, teamSchema } from "@/lib/seo";
+import { faqSchema, businessRef, teamSchema } from "@/lib/seo";
 import { POSTS } from "@/lib/blogPosts";
 import hero from "@/assets/hero-plumber-1920.webp";
 import hero800 from "@/assets/hero-plumber-800.webp";
@@ -97,7 +97,7 @@ const Home = () => {
         "plumber melbourne",
         "plumber melbourne eastern suburbs",
       ]}
-      jsonLd={{ "@context": "https://schema.org", "@graph": [localBusinessSchema, faqSchema(FAQS), teamSchema(`${SITE.url}/team.jpg`)] }}
+      jsonLd={{ "@context": "https://schema.org", "@graph": [businessRef, faqSchema(FAQS), teamSchema(`${SITE.url}/team.jpg`)] }}
     />
 
     {/* HERO */}

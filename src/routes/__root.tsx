@@ -1,3 +1,4 @@
+import { businessReviews } from "@/lib/seo";
 import { useEffect } from "react";
 import type { ReactNode } from "react";
 import type { QueryClient } from "@tanstack/react-query";
@@ -157,7 +158,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
     ],
     scripts: [
-      { type: "application/ld+json", children: LOCAL_BUSINESS_JSONLD },
+      { type: "application/ld+json", children: JSON.stringify({ ...JSON.parse(LOCAL_BUSINESS_JSONLD), review: businessReviews }) },
       { children: FONT_SWAP_SNIPPET },
     ],
   }),
