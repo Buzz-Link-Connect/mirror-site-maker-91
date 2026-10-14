@@ -19,6 +19,21 @@ const EXACT: Record<string, string> = {
   "/plumbing/dishwasher-installations": "/services",
   "/blog/process-and-benefits-of-trenchless-drain-relining": "/services/drain-relining",
   "/2020-03-03/plumbing-tools": "/learning-centre",
+  "/blog": "/learning-centre",
+  "/about-us": "/about",
+  "/contact-us": "/contact",
+  "/request-callback": "/contact",
+  "/past-jobs": "/reviews",
+  "/search": "/",
+  "/how-long-does-drain-relining-last": "/services/drain-relining",
+  "/how-long-does-drain-relining-take": "/services/drain-relining",
+  "/plumbing/leak-detection": "/services/leak-detection",
+  "/plumbing/burst-pipes": "/services/burst-pipes",
+  "/plumbing/blocked-drain": "/services/blocked-drains",
+  "/plumbing/leaking-taps-and-toilets": "/services/leaking-taps-toilets",
+  "/plumbing/toilet-repairs": "/services/leaking-taps-toilets",
+  "/plumbing/toilet-cistern": "/services/leaking-taps-toilets",
+  "/plumbing/emergency-plumbing": "/emergency-plumber-melbourne",
 };
 
 /** Returns the 301 target for a legacy/trailing-slash path, or null. */
@@ -38,6 +53,14 @@ export function getLegacyRedirect(pathname: string): string | null {
 
   // Old dated WordPress posts and day archives: /2017/12/06/modern-plumbing-history
   if (/^\/\d{4}\/\d{2}\/\d{2}(?:\/.*)?$/.test(lower)) return "/learning-centre";
+
+  // Old location pages: /locations/ringwood → /areas/ringwood
+  const location = lower.match(/^\/locations\/([a-z0-9-]+)$/);
+  if (location) return suburbTarget(location[1]);
+
+  // WordPress web stories and blog category/tag archives.
+  if (/^\/web-stories(\/|$)/.test(lower)) return "/learning-centre";
+  if (/^\/blog\/(?:category|tag)(\/|$)/.test(lower)) return "/learning-centre";
 
   if (/^\/plumbing(\/|$)/.test(lower)) return "/services";
   if (/^\/(vic|service-areas)(\/|$)/.test(lower)) return "/areas";
