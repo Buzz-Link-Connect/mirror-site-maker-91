@@ -166,7 +166,7 @@ async function buildBuzzLinkCustomFields(apiKey: string, locationId: string, lea
     { candidates: ["price_range", "estimator_price_range", "indicative_range", "indicative range", "estimate", "estimated_price"], value: calculateIndicativeRange(lead) },
     { candidates: ["answers_summary", "estimator_issue_details", "estimator_job_notes", "answers", "issue_details", "job_notes", "details", "notes"], value: answersText },
     { candidates: ["inquiry_message", "customer_message", "message"], value: lead.message?.trim() || "None provided" },
-    { candidates: ["estimate_submitted_at"], value: new Date().toISOString().slice(0, 10) },
+    { candidates: ["estimate_submitted_at"], value: new Date().toLocaleDateString("en-CA", { timeZone: "Australia/Melbourne" }) },
   ];
 
   const usedIds = new Set<string>();
