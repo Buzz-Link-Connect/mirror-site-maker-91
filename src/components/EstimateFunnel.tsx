@@ -364,7 +364,15 @@ export const EstimateFunnel = ({ variant = "page", source = "estimate-funnel" }:
     setLoading(true);
     const { supabase } = await import("@/integrations/supabase/client");
     const { error } = await supabase.functions.invoke("submit-lead", {
-      body: { ...parsed.data, service, property, urgency, answers: branchAnswers, source },
+      body: {
+        ...parsed.data, service, property, urgency, answers: branchAnswers, source,
+        answers_readable: branchQuestions
+          .filter((q) => branchAnswers[q.id])
+          .map((q) => ({
+            question: q.title,
+            answer: q.choices.find((c) => c.value === branchAnswers[q.id])?.label || branchAnswers[q.id],
+          })),
+      },
     });
     setLoading(false);
     if (error) {
