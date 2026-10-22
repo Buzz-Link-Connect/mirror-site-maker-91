@@ -18,6 +18,10 @@ const LeadSchema = z.object({
   message: z.string().trim().max(4000).optional().default(""),
   answers: z.record(z.string(), z.union([z.string(), z.number(), z.boolean()])).optional().default({}),
   source: z.string().max(100).optional().default("estimate-funnel"),
+  answers_readable: z.array(z.object({
+    question: z.string().trim().max(300),
+    answer: z.string().trim().max(300),
+  })).max(20).optional(),
 });
 
 const BUZZLINK_BASE = "https://services.leadconnectorhq.com";
@@ -85,12 +89,31 @@ function formatAnswers(answers: Lead["answers"]) {
     .join("\n");
 }
 
+function buildAnswersSummary(lead: Lead) {
+  const readable = (lead.answers_readable || []).filter((a) => a.question || a.answer);
+  if (readable.length) return readable.map((a) => `${a.question} ${a.answer}`.trim()).join(" · ");
+  const fallback = formatAnswers(lead.answers);
+  if (fallback) return fallback;
+  if (!lead.service || lead.service === "Other") return "No extra questions (Something else selected)";
+  return "";
+}
+
 function normalizeFieldName(value = "") {
   return value.toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
 function findCustomFieldId(fields: any[], candidates: string[], usedIds: Set<string>) {
   const normalizedCandidates = candidates.map(normalizeFieldName);
+
+  // Pass 0: exact fieldKey "contact.<candidate>"
+  for (const candidate of candidates) {
+    const want = `contact.${candidate}`.toLowerCase();
+    for (const field of fields) {
+      if (usedIds.has(field.id)) continue;
+      if (String(field?.fieldKey || "").toLowerCase() === want) return field.id;
+    }
+  }
+
 
   // Pass 1: exact match on name/fieldKey/key/label/placeholder
   for (const candidate of normalizedCandidates) {
@@ -134,7 +157,7 @@ async function buildBuzzLinkCustomFields(apiKey: string, locationId: string, lea
 
   const json = await res.json();
   const fields = json?.customFields || json?.fields || [];
-  const answersText = formatAnswers(lead.answers);
+  const answersText = buildAnswersSummary(lead);
   const values = [
     { candidates: ["suburb", "estimator_postcode", "postcode"], value: lead.suburb },
     { candidates: ["service_label", "estimator_service", "service", "service_type", "job_type"], value: lead.service },
@@ -142,6 +165,8 @@ async function buildBuzzLinkCustomFields(apiKey: string, locationId: string, lea
     { candidates: ["property_type", "estimator_property_type", "property"], value: lead.property },
     { candidates: ["price_range", "estimator_price_range", "indicative_range", "indicative range", "estimate", "estimated_price"], value: calculateIndicativeRange(lead) },
     { candidates: ["answers_summary", "estimator_issue_details", "estimator_job_notes", "answers", "issue_details", "job_notes", "details", "notes"], value: answersText },
+    { candidates: ["inquiry_message", "customer_message", "message"], value: lead.message?.trim() || "None provided" },
+    { candidates: ["estimate_submitted_at"], value: new Date().toLocaleDateString("en-CA", { timeZone: "Australia/Melbourne" }) },
   ];
 
   const usedIds = new Set<string>();
