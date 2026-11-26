@@ -71,41 +71,54 @@ const southEastSuburbs = [
 const LASTMOD = Object.fromEntries(southEastSuburbs.map((s) => [`/areas/${s}`, "2026-11-27"]));
 
 // --- Blog posts (currently published) --------------------------------------
-const blogPosts = [
-  "3-ways-to-block-a-bathtub-drain-without-using-a-plug",
-  "cracked-pipes-signs-causes-repairs-melbourne",
-  "smelly-bathroom-drain-causes-fixes",
-  "hot-water-changeover-cost-melbourne",
-  "rainwater-tank-installation-cost-melbourne",
-  "sewer-connection-cost-melbourne",
-  "bathroom-renovation-plumbing-cost-melbourne",
-  "hydronic-heating-installation-cost-melbourne",
-  "gas-meter-upgrade-cost-melbourne",
-  "septic-system-cost-melbourne",
-  "new-build-rough-in-plumbing-cost-melbourne",
-  "backflow-prevention-device-cost-melbourne",
-  "stormwater-drain-installation-cost-melbourne",
-  "how-to-choose-a-plumber-melbourne",
-  "burst-pipes-home-insurance-australia",
-  "gas-compliance-vba-melbourne",
-  "low-water-pressure-causes-melbourne",
-  "cost-install-replace-toilet-melbourne",
-  "tree-roots-in-drains-melbourne",
-  "cost-replace-sewer-line-melbourne",
-  "gas-vs-electric-vs-heat-pump-hot-water",
-  "no-hot-water-troubleshooting-melbourne",
-  "how-much-replace-hot-water-system-melbourne",
-  "gas-repairs-installation-cost-melbourne",
-  "gas-leak-warning-signs-what-to-do",
-  "pipe-relining-methods-reviewed",
-  "best-blocked-drain-plumbers-melbourne",
-  "hidden-water-leak-signs",
-  "drain-relining-cost-melbourne",
-  "drain-relining-vs-replacement",
-  "cctv-inspection-vs-excavation",
-  "drain-blockage-warning-signs",
-  "blocked-drain-cost-melbourne",
+// [slug, publish date]. Published rows in the blog_posts table (published_at)
+// followed by the 4 built-in posts in src/lib/blogPosts.ts (date). Add a line
+// here when a new post is published.
+const blogPostDates = [
+  ["3-ways-to-block-a-bathtub-drain-without-using-a-plug", "2026-10-14"],
+  ["cracked-pipes-signs-causes-repairs-melbourne", "2026-10-14"],
+  ["smelly-bathroom-drain-causes-fixes", "2026-10-14"],
+  ["best-plumber-melbourne-how-to-judge", "2026-05-28"],
+  ["plumber-cost-melbourne-callout-hourly-after-hours", "2026-05-27"],
+  ["local-plumber-melbourne-how-to-find-trustworthy", "2026-05-26"],
+  ["emergency-plumber-near-me-first-10-minutes", "2026-05-25"],
+  ["hot-water-changeover-cost-melbourne", "2026-05-01"],
+  ["rainwater-tank-installation-cost-melbourne", "2026-04-30"],
+  ["sewer-connection-cost-melbourne", "2026-04-29"],
+  ["bathroom-renovation-plumbing-cost-melbourne", "2026-04-28"],
+  ["hydronic-heating-installation-cost-melbourne", "2026-04-27"],
+  ["gas-meter-upgrade-cost-melbourne", "2026-04-26"],
+  ["septic-system-cost-melbourne", "2026-04-25"],
+  ["new-build-rough-in-plumbing-cost-melbourne", "2026-04-24"],
+  ["backflow-prevention-device-cost-melbourne", "2026-04-23"],
+  ["stormwater-drain-installation-cost-melbourne", "2026-04-22"],
+  ["how-to-choose-a-plumber-melbourne", "2026-04-21"],
+  ["burst-pipes-home-insurance-australia", "2026-04-20"],
+  ["gas-compliance-vba-melbourne", "2026-04-19"],
+  ["low-water-pressure-causes-melbourne", "2026-04-18"],
+  ["cost-install-replace-toilet-melbourne", "2026-04-17"],
+  ["tree-roots-in-drains-melbourne", "2026-04-16"],
+  ["cost-replace-sewer-line-melbourne", "2026-04-15"],
+  ["gas-vs-electric-vs-heat-pump-hot-water", "2026-04-14"],
+  ["no-hot-water-troubleshooting-melbourne", "2026-04-13"],
+  ["how-much-replace-hot-water-system-melbourne", "2026-04-12"],
+  ["gas-repairs-installation-cost-melbourne", "2026-04-11"],
+  ["gas-leak-warning-signs-what-to-do", "2026-04-10"],
+  ["pipe-relining-methods-reviewed", "2026-04-09"],
+  ["best-blocked-drain-plumbers-melbourne", "2026-04-08"],
+  ["hidden-water-leak-signs", "2026-04-07"],
+  ["drain-relining-cost-melbourne", "2026-04-06"],
+  ["drain-relining-vs-replacement", "2026-04-05"],
+  ["cctv-inspection-vs-excavation", "2026-04-04"],
+  ["drain-blockage-warning-signs", "2026-04-03"],
+  ["blocked-drain-cost-melbourne", "2026-04-02"],
+  ["blocked-drains-melbourne", "2026-04-12"],
+  ["hot-water-system-buying-guide", "2026-03-28"],
+  ["burst-pipe-emergency-checklist", "2026-03-10"],
+  ["leak-detection-warning-signs", "2026-02-22"],
 ];
+const blogPosts = blogPostDates.map(([slug]) => slug);
+for (const [slug, date] of blogPostDates) LASTMOD[`/blog/${slug}`] = date;
 
 // --- Build XML --------------------------------------------------------------
 const urls = [
@@ -115,6 +128,15 @@ const urls = [
   ...southEastSuburbs.map((s) => ({ path: `/areas/${s}`, priority: 0.8, changefreq: "monthly" })),
   ...blogPosts.map((s) => ({ path: `/blog/${s}`, priority: 0.5, changefreq: "monthly" })),
 ];
+
+const seen = new Set();
+for (const { path } of urls) {
+  if (seen.has(path)) {
+    console.error(`⚠️  Duplicate sitemap URL: ${path}`);
+    process.exit(1);
+  }
+  seen.add(path);
+}
 
 const xml =
   `<?xml version="1.0" encoding="UTF-8"?>\n` +
