@@ -10,7 +10,7 @@ J.O. Plumbing is a Melbourne-based plumbing business covering 42 suburbs across 
 - [About](/about): About the business, licensing (Victorian Building Authority), and service approach.
 - [Services](/services): Full list of plumbing services offered.
 - [Pricing](/pricing): Pricing guide and how quotes work.
-- [Service Areas](/areas): All 42 Melbourne eastern suburbs we service.
+- [Service Areas](/areas): All 42 Melbourne eastern suburbs we service, plus South-East Melbourne (Casey and Cardinia): [Berwick](/areas/berwick), [Cranbourne](/areas/cranbourne), [Clyde](/areas/clyde), [Clyde North](/areas/clyde-north), [Officer](/areas/officer), [Hampton Park](/areas/hampton-park), [Narre Warren](/areas/narre-warren), [Pakenham](/areas/pakenham).
 - [Reviews](/reviews): Customer reviews and testimonials.
 - [Learning Centre](/learning-centre): Plumbing tips, guides and cost articles.
 - [Get an Estimate](/estimate): Request a free job estimate.

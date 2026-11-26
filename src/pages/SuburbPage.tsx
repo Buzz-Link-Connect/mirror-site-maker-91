@@ -1,5 +1,7 @@
 import { useParams, Link } from "@/lib/router-compat";
 import NotFound from "@/pages/NotFound";
+import SouthEastSuburbPage from "@/pages/SouthEastSuburbPage";
+import { seSuburbBySlug } from "@/lib/southEastSuburbs";
 import { useState } from "react";
 import {
   Check, Phone, ChevronRight, MapPin, Star, Mail, Send,
@@ -34,6 +36,8 @@ const SuburbPage = () => {
   const [form, setForm] = useState({ name: "", phone: "", email: "", message: "" });
   const [submitting, setSubmitting] = useState(false);
 
+  const seSuburb = seSuburbBySlug(slug);
+  if (seSuburb) return <SouthEastSuburbPage suburb={seSuburb} />;
   if (!suburb || !meta) return <NotFound />;
 
   const sameRegion = SUBURBS.filter((s) => s !== suburb && SUBURB_META[s]?.region === meta.region);

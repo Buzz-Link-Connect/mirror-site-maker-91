@@ -3,6 +3,7 @@ import { Seo } from "@/components/Seo";
 import { CtaBand } from "@/components/CtaBand";
 import { Clock, Phone, MapPin, AlertTriangle, DollarSign, CheckCircle } from "lucide-react";
 import { SUBURBS, SITE } from "@/lib/site";
+import { SE_REGION, SE_SUBURBS } from "@/lib/southEastSuburbs";
 import { slugify } from "@/lib/slug";
 
 const FAQS = [
@@ -199,6 +200,19 @@ const TwentyFourHourMelbourne = () => {
           </p>
           <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
             {[...SUBURBS].sort().map((s) => (
+              <Link
+                key={s}
+                to={`/areas/${slugify(s)}`}
+                className="rounded-md border bg-card px-4 py-3 text-sm font-medium hover:border-accent hover:text-accent transition-colors flex items-center gap-2"
+              >
+                <MapPin className="h-3.5 w-3.5 text-accent shrink-0" />
+                24/7 plumber {s}
+              </Link>
+            ))}
+          </div>
+          <h3 className="mt-10 mb-4">{SE_REGION}</h3>
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+            {[...SE_SUBURBS].sort().map((s) => (
               <Link
                 key={s}
                 to={`/areas/${slugify(s)}`}

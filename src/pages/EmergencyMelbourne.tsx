@@ -4,6 +4,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { AlertTriangle, Clock, Phone, MapPin, Droplet, Flame } from "lucide-react";
 import { SUBURBS, SITE } from "@/lib/site";
 import { SUBURB_META } from "@/lib/suburbs";
+import { SE_REGION, SE_SUBURBS } from "@/lib/southEastSuburbs";
 import { slugify } from "@/lib/slug";
 
 const REGION_ORDER = [
@@ -23,7 +24,9 @@ const grouped = REGION_ORDER.map((region) => ({
   region,
   slug: slugifyRegion(region),
   suburbs: SUBURBS.filter((s) => SUBURB_META[s]?.region === region).sort(),
-})).filter((g) => g.suburbs.length > 0);
+}))
+  .filter((g) => g.suburbs.length > 0)
+  .concat([{ region: SE_REGION, slug: slugifyRegion(SE_REGION), suburbs: [...SE_SUBURBS].sort() }]);
 
 const FAQS = [
   {

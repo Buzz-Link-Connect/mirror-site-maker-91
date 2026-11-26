@@ -5,3 +5,5 @@
 - Blog posts emit Article + BreadcrumbList through `articleSchema`/`breadcrumbSchema`; service and suburb pages emit BreadcrumbList. Why: keeps structured data consistent across page types.
 - Titles and meta descriptions are never truncated in code; pick a template that fits or store a shorter value (blog: `meta_title`/`meta_description` rows). Why: cut-off text reads badly in search results.
 - Unknown URLs must end in `notFound()` (real 404), except unknown `/blog/{slug}`, which 301s to `/learning-centre`. Why: avoids soft 404s while keeping old backlink value.
+- South-east suburbs live in `src/lib/southEastSuburbs.ts` and render through `SouthEastSuburbPage`, separate from `SUBURBS`/`SUBURB_META`. Why: adding them to `SUBURBS` would change existing suburb pages and blog link rotation.
+- Sitemap `<lastmod>` comes only from the page-specific `LASTMOD` map in `scripts/generate-sitemap.mjs`, never the build date. Why: build-date lastmod is meaningless to crawlers.

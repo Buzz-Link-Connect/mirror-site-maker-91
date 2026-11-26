@@ -1,7 +1,8 @@
 import { SUBURBS } from "./site";
+import { SE_SUBURBS } from "./southEastSuburbs";
 import { slugify } from "./slug";
 
-const SUBURB_SLUGS = new Set(SUBURBS.map(slugify));
+const SUBURB_SLUGS = new Set([...SUBURBS, ...SE_SUBURBS].map(slugify));
 const SUBURB_ALIASES: Record<string, string> = { "ringwood-east": "ringwood" };
 
 /** /areas/{slug} when the slug is one of our suburbs, otherwise /areas. */

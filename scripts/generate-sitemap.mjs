@@ -15,7 +15,9 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, "..");
 
 const SITE_URL = "https://joplumbing.com.au";
-const today = new Date().toISOString().slice(0, 10);
+// <lastmod> is only written for pages with a real, page-specific date (see
+// LASTMOD below). It is never derived from the build date: a date that changes
+// on every build tells search engines nothing.
 
 const slugify = (s) =>
   s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -59,6 +61,15 @@ if (suburbNames.length === 0) {
   process.exit(1);
 }
 
+// --- South-east Melbourne suburbs (src/lib/southEastSuburbs.ts) --------------
+const southEastSuburbs = [
+  "berwick", "cranbourne", "clyde", "clyde-north",
+  "officer", "hampton-park", "narre-warren", "pakenham",
+];
+
+// Page-specific dates: when the page was created or its content last changed.
+const LASTMOD = Object.fromEntries(southEastSuburbs.map((s) => [`/areas/${s}`, "2026-11-27"]));
+
 // --- Blog posts (currently published) --------------------------------------
 const blogPosts = [
   "3-ways-to-block-a-bathtub-drain-without-using-a-plug",
@@ -101,6 +112,7 @@ const urls = [
   ...staticPages.map((p) => ({ ...p })),
   ...services.map((s) => ({ path: `/services/${s}`, priority: 0.9, changefreq: "monthly" })),
   ...suburbNames.map((n) => ({ path: `/areas/${slugify(n)}`, priority: 0.8, changefreq: "monthly" })),
+  ...southEastSuburbs.map((s) => ({ path: `/areas/${s}`, priority: 0.8, changefreq: "monthly" })),
   ...blogPosts.map((s) => ({ path: `/blog/${s}`, priority: 0.5, changefreq: "monthly" })),
 ];
 
@@ -112,7 +124,7 @@ const xml =
       ({ path, priority, changefreq }) =>
         `  <url>\n` +
         `    <loc>${SITE_URL}${path}</loc>\n` +
-        `    <lastmod>${today}</lastmod>\n` +
+        (LASTMOD[path] ? `    <lastmod>${LASTMOD[path]}</lastmod>\n` : "") +
         `    <changefreq>${changefreq}</changefreq>\n` +
         `    <priority>${priority.toFixed(1)}</priority>\n` +
         `  </url>`

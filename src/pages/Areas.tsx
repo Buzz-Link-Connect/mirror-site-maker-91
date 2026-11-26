@@ -5,6 +5,7 @@ import { MapPin } from "lucide-react";
 import { SUBURBS, SITE } from "@/lib/site";
 import { SUBURB_META } from "@/lib/suburbs";
 import { slugify } from "@/lib/slug";
+import { SE_REGION, SE_SUBURBS } from "@/lib/southEastSuburbs";
 
 const REGION_ORDER = [
   "Whitehorse",
@@ -23,7 +24,9 @@ const grouped = REGION_ORDER.map((region) => ({
   region,
   slug: slugifyRegion(region),
   suburbs: SUBURBS.filter((s) => SUBURB_META[s]?.region === region).sort(),
-})).filter((g) => g.suburbs.length > 0);
+}))
+  .filter((g) => g.suburbs.length > 0)
+  .concat([{ region: SE_REGION, slug: slugifyRegion(SE_REGION), suburbs: [...SE_SUBURBS].sort() }]);
 
 const Areas = () => {
   // Top-level breadcrumb: Home › Service Areas
