@@ -2,6 +2,7 @@ import { Star } from "lucide-react";
 import { Seo } from "@/components/Seo";
 import { CtaBand } from "@/components/CtaBand";
 import { REVIEWS } from "@/components/Reviews";
+import { visibleReviewsGraph } from "@/lib/seo";
 
 const Reviews = () => (
   <>
@@ -9,16 +10,7 @@ const Reviews = () => (
       title="Customer Reviews | J.O. Plumbing Melbourne"
       description="Real reviews from JO Plumbing customers across Melbourne's eastern suburbs. See what locals say about our service, pricing and workmanship."
       path="/reviews"
-      jsonLd={{
-        "@context": "https://schema.org",
-        "@id": "https://joplumbing.com.au/#business",
-        review: REVIEWS.map((r) => ({
-          "@type": "Review",
-          author: { "@type": "Person", name: r.name },
-          reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5 },
-          reviewBody: r.text,
-        })),
-      }}
+      jsonLd={{ "@context": "https://schema.org", "@graph": visibleReviewsGraph(REVIEWS) }}
     />
     <section className="bg-[image:var(--gradient-hero)] text-primary-foreground">
       <div className="container-prose py-20 md:py-28">

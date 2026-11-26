@@ -89,7 +89,7 @@ export const CCTVDrainInspections = () => (
     hero="See inside your pipes"
     image={cctv}
     metaTitle="CCTV Drain Inspection Melbourne | J.O. Plumbing"
-    metaDescription="HD CCTV drain camera surveys for property buyers, insurance claims and recurring blockages. Recorded footage you keep — and an honest verdict, not an upsell."
+    metaDescription="HD CCTV drain camera surveys for property buyers, insurance claims and recurring blockages. Footage you keep and an honest verdict, not an upsell."
     intro="A CCTV inspection is one of those services where the value isn't the camera — it's the person interpreting what's on screen. The wrong plumber will use it as a sales tool to upsell relining you don't need. The right one uses it to save you thousands. Here's when an inspection genuinely pays off, what fair pricing looks like, and how to read the footage yourself."
     bullets={[
       "On-screen walkthrough as we go — you see exactly what we see",
@@ -118,7 +118,7 @@ export const DrainRelining = () => (
     image={relining}
     video="VnK0vaUAgZg"
     metaTitle="Drain Relining Melbourne | No-Dig Repair | J.O. Plumbing"
-    metaDescription="No-dig drain relining vs. excavation in Melbourne — honest comparison, real costs, 25-year warranty. Find out whether relining is the right fix for your pipe."
+    metaDescription="No-dig drain relining vs. excavation in Melbourne — honest comparison, real costs, 25-year warranty. Find out if relining is the right fix for your pipe."
     intro="Drain relining is one of the biggest decisions a homeowner can be asked to make under pressure — usually right after a CCTV camera has shown roots growing through their sewer. Before you sign anything, here's the honest comparison between relining and traditional excavation, what each costs in Melbourne in 2026, and the situations where relining is genuinely the wrong choice."
     bullets={[
       "Honest comparison: when relining beats excavation — and when it doesn't",
@@ -258,7 +258,7 @@ export const GasInstallations = () => (
     hero="New gas, done right"
     image={gas}
     metaTitle="Gas Installations Melbourne | J.O. Plumbing"
-    metaDescription="Planning a new gas cooktop, hot water unit or outdoor BBQ? Real Melbourne pricing, what's involved, and why a compliant install protects your home and insurance."
+    metaDescription="Planning a new gas cooktop, hot water unit or outdoor BBQ? Real Melbourne pricing, what's involved, and why a compliant install protects your home."
     intro="A gas installation looks simple until you realise an uncertified job can void your home insurance, fail a building inspection when you sell, and — worst case — kill someone. Here's what a properly compliant install actually involves in Victoria, what each type of job should cost in 2026, and the questions to ask before you hand over a deposit."
     bullets={[
       "VBA compliance certificate supplied within 7 days — keep it forever",

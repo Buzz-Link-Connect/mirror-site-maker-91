@@ -1,5 +1,4 @@
 import type { ErrorComponentProps } from "@tanstack/react-router";
-import { businessReviews } from "@/lib/seo";
 import { useEffect } from "react";
 import type { ReactNode } from "react";
 import type { QueryClient } from "@tanstack/react-query";
@@ -82,11 +81,6 @@ const LOCAL_BUSINESS_JSONLD = `{
       {"@type":"Offer","itemOffered":{"@type":"Service","name":"CCTV Drain Inspections"}}
     ]
   },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "reviewCount": "331"
-  },
   "openingHoursSpecification": [
     {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"07:00","closes":"20:00"},
     {"@type":"OpeningHoursSpecification","description":"24/7 Emergency Response","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"}
@@ -158,7 +152,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
     ],
     scripts: [
-      { type: "application/ld+json", children: JSON.stringify({ ...JSON.parse(LOCAL_BUSINESS_JSONLD), review: businessReviews }) },
+      { type: "application/ld+json", children: JSON.stringify(JSON.parse(LOCAL_BUSINESS_JSONLD)) },
       { children: FONT_SWAP_SNIPPET },
     ],
   }),

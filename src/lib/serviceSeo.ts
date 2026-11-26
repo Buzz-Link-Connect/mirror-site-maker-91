@@ -9,12 +9,12 @@ export const SERVICE_SEO: Record<string, { title: string; description: string }>
   "cctv-drain-inspections": {
     title: "CCTV Drain Inspection Melbourne | J.O. Plumbing",
     description:
-      "HD CCTV drain camera surveys for property buyers, insurance claims and recurring blockages. Recorded footage you keep — and an honest verdict, not an upsell.",
+      "HD CCTV drain camera surveys for property buyers, insurance claims and recurring blockages. Footage you keep and an honest verdict, not an upsell.",
   },
   "drain-relining": {
     title: "Drain Relining Melbourne | No-Dig Repair | J.O. Plumbing",
     description:
-      "No-dig drain relining vs. excavation in Melbourne — honest comparison, real costs, 25-year warranty. Find out whether relining is the right fix for your pipe.",
+      "No-dig drain relining vs. excavation in Melbourne — honest comparison, real costs, 25-year warranty. Find out if relining is the right fix for your pipe.",
   },
   "burst-pipes": {
     title: "Burst Pipe Repair Melbourne | 24/7 | J.O. Plumbing",
@@ -34,7 +34,7 @@ export const SERVICE_SEO: Record<string, { title: string; description: string }>
   "gas-installations": {
     title: "Gas Installations Melbourne | J.O. Plumbing",
     description:
-      "Planning a new gas cooktop, hot water unit or outdoor BBQ? Real Melbourne pricing, what's involved, and why a compliant install protects your home and insurance.",
+      "Planning a new gas cooktop, hot water unit or outdoor BBQ? Real Melbourne pricing, what's involved, and why a compliant install protects your home.",
   },
   "leaking-taps-toilets": {
     title: "Leaking Tap & Toilet Repairs Melbourne | J.O. Plumbing",

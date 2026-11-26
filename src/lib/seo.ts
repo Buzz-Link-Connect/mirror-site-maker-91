@@ -1,32 +1,9 @@
 import { SITE, SUBURBS } from "./site";
 
 // ---------- Reviews ----------
-// Representative verified reviews used for Review structured data.
-// Per Google's policies, reviews in markup MUST reflect genuine customer feedback.
-export const SERVICE_REVIEWS = [
-  {
-    author: "Jessica M.",
-    location: "Box Hill, VIC",
-    rating: 5,
-    date: "2026-03-14",
-    body: "Showed up on time, explained everything before charging a dollar, and the price he quoted was the price we paid. First plumber I've actually trusted.",
-  },
-  {
-    author: "Sam K.",
-    location: "Glen Waverley, VIC",
-    rating: 5,
-    date: "2026-02-08",
-    body: "Cleared a blocked sewer same-day and showed me the CCTV footage so I could see it was actually clean. Fair price, no upsell.",
-  },
-  {
-    author: "Rachel P.",
-    location: "Camberwell, VIC",
-    rating: 5,
-    date: "2026-01-22",
-    body: "Found a hidden leak under our slab without smashing tiles. Fixed it the same day and provided a full report for our insurer.",
-  },
-] as const;
-
+// Rating + Review markup is emitted ONLY on pages that visibly show those
+// reviews (home, /reviews), as standalone nodes that point at the business by
+// @id. The sitewide business node itself carries no rating or reviews.
 export const aggregateRatingSchema = {
   "@type": "AggregateRating",
   ratingValue: "4.9",
@@ -35,24 +12,18 @@ export const aggregateRatingSchema = {
   worstRating: "1",
 };
 
-export const businessReviews =
-  SERVICE_REVIEWS.map((r) => ({
+export const visibleReviewsGraph = (reviews: readonly { name: string; rating: number; text: string }[]) => [
+  { ...aggregateRatingSchema, itemReviewed: { "@id": `${SITE.url}/#business` } },
+  ...reviews.map((r) => ({
     "@type": "Review",
-    author: { "@type": "Person", name: r.author },
-    datePublished: r.date,
-    reviewBody: r.body,
-    reviewRating: {
-      "@type": "Rating",
-      ratingValue: String(r.rating),
-      bestRating: "5",
-      worstRating: "1",
-    },
-    publisher: { "@type": "Organization", name: SITE.name },
-  }));
+    itemReviewed: { "@id": `${SITE.url}/#business` },
+    author: { "@type": "Person", name: r.name },
+    reviewBody: r.text,
+    reviewRating: { "@type": "Rating", ratingValue: String(r.rating), bestRating: "5", worstRating: "1" },
+  })),
+];
 
 // ---------- LocalBusiness (Plumber) ----------
-// Reviews + AggregateRating live here because Google's Review snippet rich result
-// supports LocalBusiness — not Service.
 // Parse "Forest Hill VIC 3131" (no street address published)
 const localityChunk = SITE.address.split(",").pop()?.trim();
 const postalMatch = localityChunk?.match(/^(.*)\s+([A-Z]{2,3})\s+(\d{4})$/);
@@ -88,8 +59,6 @@ export const localBusinessSchema = {
       containedInPlace: { "@type": "AdministrativeArea", name: SITE.state, "address": { "@type": "PostalAddress", addressCountry: "AU" } },
     })),
   ],
-  aggregateRating: aggregateRatingSchema,
-  review: businessReviews,
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
@@ -120,38 +89,6 @@ export const localBusinessSchema = {
   },
 };
 
-// ---------- Team / Organization Members ----------
-// Person entries for the team. Replace placeholder names with real ones for best SEO value.
-export const TEAM_MEMBERS: { name: string; jobTitle: string; description?: string }[] = [
-  { name: "Jordan O.", jobTitle: "Founder & Licensed Plumber", description: "Founder of J.O. Plumbing Australia. Victorian-licensed plumber and gas fitter serving Melbourne's eastern suburbs." },
-  { name: "Team Member", jobTitle: "Licensed Plumber", description: "Licensed Victorian plumber on the J.O. Plumbing team." },
-  { name: "Team Member", jobTitle: "Licensed Plumber", description: "Licensed Victorian plumber on the J.O. Plumbing team." },
-];
-
-export const teamSchema = (teamImageUrl: string) => ({
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": `${SITE.url}/#organization`,
-  name: SITE.name,
-  url: SITE.url,
-  logo: `${SITE.url}/og.jpg`,
-  image: teamImageUrl,
-  numberOfEmployees: { "@type": "QuantitativeValue", value: TEAM_MEMBERS.length },
-  employee: TEAM_MEMBERS.map((m) => ({
-    "@type": "Person",
-    name: m.name,
-    jobTitle: m.jobTitle,
-    description: m.description,
-    worksFor: { "@id": `${SITE.url}/#business` },
-    image: teamImageUrl,
-  })),
-  member: TEAM_MEMBERS.map((m) => ({
-    "@type": "Person",
-    name: m.name,
-    jobTitle: m.jobTitle,
-  })),
-});
-
 // ---------- FAQ ----------
 export const faqSchema = (faqs: { q: string; a: string }[]) => ({
   "@context": "https://schema.org",
@@ -179,3 +116,38 @@ export const serviceSchema = (title: string, description: string) => ({
 
 // Pages reference the single sitewide business node (emitted in __root) by @id only.
 export const businessRef = { "@id": `${SITE.url}/#business` };
+
+// ---------- Breadcrumbs ----------
+export const breadcrumbSchema = (items: { name: string; path: string }[]) => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: items.map((it, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: it.name,
+    item: `${SITE.url}${it.path === "/" ? "" : it.path}`,
+  })),
+});
+
+// ---------- Article (blog posts) ----------
+// Author and publisher point at the single business node rather than
+// repeating an Organization block on every post.
+export const articleSchema = (
+  a: { slug: string; headline: string; description: string; datePublished: string; dateModified?: string; image?: string | null },
+  base: Record<string, unknown> = {},
+) => {
+  const url = `${SITE.url}/blog/${a.slug}`;
+  return {
+    ...base,
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: a.headline,
+    description: a.description,
+    datePublished: a.datePublished,
+    dateModified: a.dateModified ?? a.datePublished,
+    author: businessRef,
+    publisher: businessRef,
+    image: a.image || `${SITE.url}/og-default.jpg`,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+  };
+};

@@ -2,6 +2,7 @@ import { getRouteApi } from "@tanstack/react-router";
 import { Link } from "@/lib/router-compat";
 import { Calendar, ChevronRight } from "lucide-react";
 import { Seo } from "@/components/Seo";
+import { articleSchema, breadcrumbSchema } from "@/lib/seo";
 import { CtaBand } from "@/components/CtaBand";
 import { BlogServiceCallout, BlogSuburbLinks } from "@/components/BlogInternalLinks";
 import type { POSTS } from "./Blog";
@@ -113,13 +114,28 @@ const BlogPost = () => {
   if (dbPost) {
     const seoTitle = dbPost.meta_title || `${dbPost.title} | J.O. Plumbing`;
     const seoDesc = dbPost.meta_description || dbPost.excerpt;
-    const jsonLd = (dbPost.schema_jsonld as Record<string, unknown>) || {
+    const stored = dbPost.schema_jsonld as Record<string, unknown> | null;
+    const base = stored && stored["@type"] === "Article" ? stored : {};
+    const jsonLd = {
       "@context": "https://schema.org",
-      "@type": "Article",
-      headline: dbPost.title,
-      datePublished: dbPost.published_at,
-      author: { "@type": "Organization", name: "J.O. Plumbing" },
-      description: dbPost.excerpt,
+      "@graph": [
+        articleSchema(
+          {
+            slug: dbPost.slug,
+            headline: dbPost.title,
+            description: seoDesc,
+            datePublished: dbPost.published_at,
+            ...(typeof base["dateModified"] === "string" ? { dateModified: base["dateModified"] } : {}),
+            image: dbPost.og_image,
+          },
+          base,
+        ),
+        breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Learning Centre", path: "/learning-centre" },
+          { name: dbPost.title, path: `/blog/${dbPost.slug}` },
+        ]),
+      ],
     };
     return (
       <>
@@ -180,11 +196,19 @@ const BlogPost = () => {
         path={`/blog/${post.slug}`}
         jsonLd={{
           "@context": "https://schema.org",
-          "@type": "Article",
-          headline: post.title,
-          datePublished: post.date,
-          author: { "@type": "Organization", name: "J.O. Plumbing" },
-          description: post.excerpt,
+          "@graph": [
+            articleSchema({
+              slug: post.slug,
+              headline: post.title,
+              description: data.seo.description,
+              datePublished: post.date,
+            }),
+            breadcrumbSchema([
+              { name: "Home", path: "/" },
+              { name: "Learning Centre", path: "/learning-centre" },
+              { name: post.title, path: `/blog/${post.slug}` },
+            ]),
+          ],
         }}
       />
       <section className="bg-secondary border-b border-border">

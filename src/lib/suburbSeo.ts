@@ -6,7 +6,7 @@
 // This avoids the "every page has the same <title> formula" duplicate-pattern
 // signal that hurts local SEO.
 //
-// Title is kept under ~60 chars where possible; description under ~158 chars.
+// Title is kept under 60 chars; description under 155 chars.
 
 import type { SuburbMeta } from "./suburbs";
 import { SITE } from "./site";
@@ -62,8 +62,13 @@ export function buildSuburbSeo(suburb: string, meta: SuburbMeta): SuburbSeo {
   // then fall back to the bare keyword + brand.
   const ordered = [...titleTemplates.slice(tIdx), ...titleTemplates.slice(0, tIdx)];
   const title =
-    ordered.find((t) => t.length <= 60) ?? `${primaryKeyword} ${pc} | ${brand}`;
-  const description = clamp(descTemplates[dIdx], 158);
+    ordered.find((t) => t.length < 60) ?? `${primaryKeyword} ${pc} | ${brand}`;
+  // Same approach for descriptions: use the first template that fits under
+  // 155 characters whole, so nothing is ever cut off mid-sentence.
+  const orderedDesc = [...descTemplates.slice(dIdx), ...descTemplates.slice(0, dIdx)];
+  const description =
+    orderedDesc.find((d) => d.length < 155) ??
+    clamp(`Local plumber in ${suburb} ${pc}. 24/7 emergency response and fixed-price quotes. Call ${SITE.phoneDisplay}.`, 154);
 
   const keywords = [
     primaryKeyword.toLowerCase(),
