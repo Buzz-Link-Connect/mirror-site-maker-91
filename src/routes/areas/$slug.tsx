@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import SuburbPage from "@/pages/SuburbPage";
 import { pageHead } from "@/lib/pageHead";
 import { SITE, SUBURBS } from "@/lib/site";
@@ -10,18 +10,22 @@ const slugify = (s: string) =>
 
 export const Route = createFileRoute("/areas/$slug")({
   component: SuburbPage,
+  // Only real suburbs render a page; anything else is a true 404.
+  beforeLoad: ({ params }) => {
+    const suburb = SUBURBS.find((s) => slugify(s) === params.slug);
+    if (!suburb || !SUBURB_META[suburb]) throw notFound();
+  },
   head: ({ params }) => {
     const suburb = SUBURBS.find((s) => slugify(s) === params.slug);
     const meta = suburb ? SUBURB_META[suburb] : undefined;
 
     if (!suburb || !meta) {
-      return pageHead({
-        title: "Plumbers Melbourne Eastern Suburbs | J.O. Plumbing",
-        description:
-          "Licensed plumbers across Melbourne's eastern suburbs — find your suburb for local response times, pricing and services.",
-        path: "/areas",
-        robots: "noindex, follow",
-      });
+      return {
+        meta: [
+          { title: "Page not found | J.O. Plumbing" },
+          { name: "robots", content: "noindex, follow" },
+        ],
+      };
     }
 
     const seo = buildSuburbSeo(suburb, meta);

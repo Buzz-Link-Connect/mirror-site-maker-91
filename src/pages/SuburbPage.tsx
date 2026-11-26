@@ -1,4 +1,5 @@
-import { useParams, Link, Navigate } from "@/lib/router-compat";
+import { useParams, Link } from "@/lib/router-compat";
+import NotFound from "@/pages/NotFound";
 import { useState } from "react";
 import {
   Check, Phone, ChevronRight, MapPin, Star, Mail, Send,
@@ -33,7 +34,7 @@ const SuburbPage = () => {
   const [form, setForm] = useState({ name: "", phone: "", email: "", message: "" });
   const [submitting, setSubmitting] = useState(false);
 
-  if (!suburb || !meta) return <Navigate to="/areas" replace />;
+  if (!suburb || !meta) return <NotFound />;
 
   const sameRegion = SUBURBS.filter((s) => s !== suburb && SUBURB_META[s]?.region === meta.region);
   const otherNearby = SUBURBS.filter((s) => s !== suburb && SUBURB_META[s]?.region !== meta.region).slice(0, 8);
