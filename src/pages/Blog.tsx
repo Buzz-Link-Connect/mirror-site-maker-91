@@ -12,7 +12,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { supabase } from "@/integrations/supabase/client";
 import { SITE } from "@/lib/site";
 import logo from "@/assets/logo.webp";
-import { TIPS_BLOG_URL, TIPS_BLOG_TITLE, TIPS_BLOG_SUMMARY } from "@/lib/plumbingTips";
+import { TIPS_BLOG_TITLE, TIPS_BLOG_SUMMARY } from "@/lib/plumbingTips";
 import {
   LC_AUDIENCES, LC_FAQS, LC_PAGES, LC_TOPICS, LC_TYPES, START_HERE_IDS,
   type LCAudience, type LCTopic, type LCType,
@@ -313,9 +313,6 @@ const Blog = () => {
             <h2 className="mt-1 text-2xl md:text-3xl">{TIPS_BLOG_TITLE}</h2>
             <p className="mt-2 max-w-2xl text-muted-foreground">{TIPS_BLOG_SUMMARY}</p>
           </div>
-          <Button asChild size="lg" className="bg-accent hover:bg-accent/90 shrink-0">
-            <a href={TIPS_BLOG_URL}>Visit the Plumbing Tips blog <ArrowRight className="ml-2 h-4 w-4" /></a>
-          </Button>
         </div>
       </section>
 
