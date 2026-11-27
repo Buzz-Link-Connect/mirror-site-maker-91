@@ -75,6 +75,20 @@ const LASTMOD = Object.fromEntries(southEastSuburbs.map((s) => [`/areas/${s}`, "
 // followed by the 4 built-in posts in src/lib/blogPosts.ts (date). Add a line
 // here when a new post is published.
 const blogPostDates = [
+  ["blocked-drains-forest-hill", "2026-11-27"],
+  ["emergency-plumber-box-hill", "2026-11-27"],
+  ["hot-water-systems-blackburn", "2026-11-27"],
+  ["gas-fitting-mitcham", "2026-11-27"],
+  ["leaking-taps-and-toilets-nunawading", "2026-11-27"],
+  ["burst-pipes-and-leak-detection-vermont", "2026-11-27"],
+  ["drain-relining-and-cctv-inspections-burwood", "2026-11-27"],
+  ["plumber-cost-and-quotes-burwood-east", "2026-11-27"],
+  ["blocked-drains-glen-waverley", "2026-11-27"],
+  ["emergency-plumber-mount-waverley", "2026-11-27"],
+  ["hot-water-systems-wheelers-hill", "2026-11-27"],
+  ["gas-fitting-mulgrave", "2026-11-27"],
+  ["leaking-taps-toilets-notting-hill", "2026-11-27"],
+  ["burst-pipes-leak-detection-clayton", "2026-11-27"],
   ["emergency-plumber-pakenham-what-to-do-before-we-arrive", "2026-11-27"],
   ["hot-water-system-repair-pakenham-guide", "2026-11-27"],
   ["blocked-drains-pakenham-causes-diy-fixes", "2026-11-27"],
