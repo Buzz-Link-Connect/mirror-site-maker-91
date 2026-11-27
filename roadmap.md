@@ -5,3 +5,5 @@
 - [x] Fix and audit formatting for every blog post before 27 November 2026.
 - [x] Replace placeholder business phone numbers and report other numbers without changing them.
 - [x] Show featured images or a branded logo fallback on blog list cards and verify them.
+- [x] Replace only the 14 specified blog images, preserve all other post fields, and verify featured/share/Article images.
+- [ ] Publish the verified image updates and list all 14 image assignments.
