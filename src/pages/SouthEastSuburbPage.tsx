@@ -13,7 +13,6 @@ import { useToast } from "@/hooks/use-toast";
 import { Seo } from "@/components/Seo";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
-import { SuburbGuideLink } from "@/components/PlumbingTipsLinks";
 import { ReviewsWidget } from "@/components/ReviewsWidget";
 import { SITE, SERVICES } from "@/lib/site";
 import { faqSchema, breadcrumbSchema, businessRef } from "@/lib/seo";
@@ -395,7 +394,6 @@ const SouthEastSuburbPage = ({ suburb }: { suburb: (typeof SE_SUBURBS)[number] }
             <p className="text-muted-foreground">Still not sure? Call us on {SITE.phoneDisplay}.</p>
           </div>
           <Faq items={meta.faqs} />
-          <SuburbGuideLink slug={slug} suburb={suburb} />
         </div>
       </section>
 

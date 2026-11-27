@@ -8,7 +8,6 @@ import { ReviewsWidget } from "@/components/ReviewsWidget";
 import { SITE, SERVICES } from "@/lib/site";
 import { faqSchema, serviceSchema, businessRef, breadcrumbSchema } from "@/lib/seo";
 import { cn } from "@/lib/utils";
-import { ServiceGuides } from "@/components/PlumbingTipsLinks";
 import type { ReactNode } from "react";
 
 interface ServicePageProps {
@@ -338,9 +337,6 @@ export const ServicePage = ({ slug, title, metaTitle, metaDescription, hero, int
           </div>
         </div>
       </section>
-
-      {/* HELPFUL GUIDES (Plumbing Tips blog) */}
-      <ServiceGuides slug={slug} />
 
       <CtaBand
         title={`Book your ${title.toLowerCase()} job today`}

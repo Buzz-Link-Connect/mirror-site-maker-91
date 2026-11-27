@@ -12,7 +12,6 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { supabase } from "@/integrations/supabase/client";
 import { SITE } from "@/lib/site";
 import logo from "@/assets/logo.webp";
-import { TIPS_BLOG_TITLE, TIPS_BLOG_SUMMARY } from "@/lib/plumbingTips";
 import {
   LC_AUDIENCES, LC_FAQS, LC_PAGES, LC_TOPICS, LC_TYPES, START_HERE_IDS,
   type LCAudience, type LCTopic, type LCType,
@@ -304,17 +303,6 @@ const Blog = () => {
           </div>
         </section>
       )}
-
-      {/* PLUMBING TIPS BLOG */}
-      <section className="border-b border-border py-14">
-        <div className="container-prose flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-          <div>
-            <p className="eyebrow text-accent">More reading</p>
-            <h2 className="mt-1 text-2xl md:text-3xl">{TIPS_BLOG_TITLE}</h2>
-            <p className="mt-2 max-w-2xl text-muted-foreground">{TIPS_BLOG_SUMMARY}</p>
-          </div>
-        </div>
-      </section>
 
       {/* HUB BODY */}
       <section className="section">
