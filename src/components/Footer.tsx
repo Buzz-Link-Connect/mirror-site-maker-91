@@ -2,6 +2,7 @@ import { Link } from "@/lib/router-compat";
 import { Mail, MapPin, Clock, Phone } from "lucide-react";
 import { SITE, SERVICES, SUBURBS } from "@/lib/site";
 import { slugify } from "@/lib/slug";
+import { TIPS_BLOG_URL, TIPS_BLOG_TITLE } from "@/lib/plumbingTips";
 
 export const Footer = () => (
   <footer className="bg-primary text-primary-foreground mt-16 pb-20 lg:pb-0">
@@ -12,6 +13,10 @@ export const Footer = () => (
           Licensed Melbourne plumbers delivering fast, reliable service 24 hours a day, 7 days a week across Melbourne's eastern suburbs.
         </p>
         <Link to="/estimate" className="inline-block px-4 py-2 bg-accent text-accent-foreground rounded-md text-sm font-semibold hover:bg-accent/90">60-sec instant estimate</Link>
+        <h4 className="text-primary-foreground text-sm font-semibold uppercase tracking-wider mt-8 mb-3">Resources</h4>
+        <ul className="space-y-2 text-sm text-primary-foreground/80">
+          <li><a href={TIPS_BLOG_URL} className="hover:text-accent-bright">{TIPS_BLOG_TITLE}</a></li>
+        </ul>
       </div>
       <div>
         <h4 className="text-primary-foreground text-sm font-semibold uppercase tracking-wider mb-3">Services</h4>

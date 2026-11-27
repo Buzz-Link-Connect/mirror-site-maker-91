@@ -16,6 +16,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Seo } from "@/components/Seo";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
+import { SuburbGuideLink } from "@/components/PlumbingTipsLinks";
 import { SuburbAiBlock } from "@/components/SuburbAiBlock";
 import { ReviewsWidget } from "@/components/ReviewsWidget";
 import { SITE, SUBURBS, SERVICES } from "@/lib/site";
@@ -581,6 +582,7 @@ const SuburbPage = () => {
             <p className="text-muted-foreground">Still not sure? Call us — there's no charge for a phone conversation.</p>
           </div>
           <Faq items={faqs} />
+          <SuburbGuideLink slug={slugify(suburb)} suburb={suburb} />
         </div>
       </section>
 
