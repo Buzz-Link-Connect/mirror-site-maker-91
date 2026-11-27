@@ -45,5 +45,6 @@ J.O. Plumbing is a Melbourne-based plumbing business covering 42 suburbs across 
 ## Optional
 
 - [Learning Centre](/learning-centre): Long-form articles and seasonal plumbing advice.
+- [Blog](/blog): Plumbing guides, cost articles and local suburb guides.
 - [Plumbing Tips blog](https://plumbertips.joplumbing.com.au/tips): Plumbing guides and suburb-by-suburb articles on blocked drains, hot water, gas, leaks and costs.
 - [Full plain-text service summary](/llms-full.txt): What each service is, when to use it, pricing, quotes, emergency availability and contact details in one file.
