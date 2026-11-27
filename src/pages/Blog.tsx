@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { supabase } from "@/integrations/supabase/client";
 import { SITE } from "@/lib/site";
+import logo from "@/assets/logo.webp";
 import { TIPS_BLOG_URL, TIPS_BLOG_TITLE, TIPS_BLOG_SUMMARY } from "@/lib/plumbingTips";
 import {
   LC_AUDIENCES, LC_FAQS, LC_PAGES, LC_TOPICS, LC_TYPES, START_HERE_IDS,
@@ -21,7 +22,7 @@ import {
 import { POSTS } from "@/lib/blogPosts";
 export { POSTS };
 
-type DbPost = { slug: string; title: string; excerpt: string; category: string; published_at: string };
+type DbPost = { slug: string; title: string; excerpt: string; category: string; published_at: string; og_image: string | null; og_image_alt: string | null };
 
 type LCItem = {
   id: string;
@@ -34,6 +35,8 @@ type LCItem = {
   date?: string;
   answer?: string;
   keywords: string;
+  image?: string | null;
+  imageAlt?: string | null;
 };
 
 const TYPE_ICON: Record<LCType, typeof BookOpen> = {
@@ -71,7 +74,7 @@ const Blog = () => {
   useEffect(() => {
     supabase
       .from("blog_posts")
-      .select("slug,title,excerpt,category,published_at")
+      .select("slug,title,excerpt,category,published_at,og_image,og_image_alt")
       .eq("status", "published")
       .order("published_at", { ascending: false })
       .then(({ data }) => setDbPosts(data ?? []));
@@ -80,7 +83,7 @@ const Blog = () => {
   const items = useMemo<LCItem[]>(() => {
     const posts = [
       ...dbPosts.map((p) => ({ ...p, date: p.published_at })),
-      ...POSTS.filter((s) => !dbPosts.some((d) => d.slug === s.slug)),
+      ...POSTS.filter((s) => !dbPosts.some((d) => d.slug === s.slug)).map((p) => ({ ...p, og_image: null, og_image_alt: null })),
     ];
     const list: LCItem[] = [];
 
@@ -95,6 +98,8 @@ const Blog = () => {
         audiences: ["Homeowners", "Renters"],
         date: p.date,
         keywords: `${p.title} ${p.excerpt} ${p.category}`.toLowerCase(),
+        image: p.og_image,
+        imageAlt: p.og_image_alt,
       });
     }
     for (const e of LC_PAGES) {
@@ -213,6 +218,22 @@ const Blog = () => {
     }
     return (
       <Link to={it.href} className="group bg-card border border-border rounded-xl p-6 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-elevated)] hover:border-accent transition-all flex flex-col">
+        {it.id.startsWith("blog:") && (
+          <div className="relative aspect-video shrink-0 -mx-6 -mt-6 mb-6 overflow-hidden rounded-t-xl bg-blog-image-fallback flex items-center justify-center">
+            <img src={logo} alt="J.O. Plumbing logo" width={260} height={110} loading="lazy" className="w-3/5 max-w-64 h-auto object-contain" />
+            {it.image && (
+              <img
+                src={it.image}
+                alt={it.imageAlt || it.title}
+                loading="lazy"
+                width={1200}
+                height={675}
+                className="absolute inset-0 h-full w-full object-cover"
+                onError={(event) => { event.currentTarget.hidden = true; }}
+              />
+            )}
+          </div>
+        )}
         {body}
         <span className="mt-4 text-accent text-sm font-semibold inline-flex items-center gap-1">
           {it.date && (

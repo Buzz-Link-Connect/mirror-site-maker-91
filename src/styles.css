@@ -33,6 +33,7 @@
   --color-muted: hsl(var(--muted));
   --color-muted-foreground: hsl(var(--muted-foreground));
   --color-accent: hsl(var(--accent));
+  --color-blog-image-fallback: var(--blog-image-fallback);
   --color-accent-bright: hsl(var(--accent-bright));
   --color-accent-foreground: hsl(var(--accent-foreground));
   --color-destructive: hsl(var(--destructive));
@@ -118,6 +119,7 @@
   /* Accent: bright trades blue */
   /* Darkened for WCAG AA contrast on light surfaces (4.6:1) */
   --accent: 205 96% 36%;
+  --blog-image-fallback: #046AB4;
   --accent-foreground: 0 0% 100%;
   /* Lighter accent: AA text contrast even at the light end of the navy hero. */
   --accent-bright: 200 96% 74%;

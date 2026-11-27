@@ -5,6 +5,7 @@ import { Seo } from "@/components/Seo";
 import { articleSchema, breadcrumbSchema } from "@/lib/seo";
 import { CtaBand } from "@/components/CtaBand";
 import { BlogServiceCallout, BlogSuburbLinks } from "@/components/BlogInternalLinks";
+import { renderBlogContent } from "@/lib/blogContent";
 import type { POSTS } from "./Blog";
 
 export const STATIC_SEO: Record<string, { title: string; description: string }> = {
@@ -73,39 +74,6 @@ type DbPost = {
   keywords: string[] | null;
   schema_jsonld: Record<string, unknown> | null;
 };
-
-// Posts stored as HTML (h2, h3, p, ul, li only) are used as written; the
-// classes below only give them the same look as markdown posts.
-function styleHtml(html: string) {
-  return html
-    .replace(/<h2>/g, '<h2 class="text-2xl font-bold mt-8 mb-3">')
-    .replace(/<h3>/g, '<h3 class="text-xl font-bold mt-6 mb-2">')
-    .replace(/<ul>/g, '<ul class="list-disc pl-6 space-y-1 my-4">');
-}
-
-// Lightweight markdown → HTML for headings, bold, lists, paragraphs
-function renderMarkdown(md: string) {
-  if (md.trimStart().startsWith("<")) return styleHtml(md);
-  const lines = md.split("\n");
-  const out: string[] = [];
-  let inList = false;
-  const flushList = () => { if (inList) { out.push("</ul>"); inList = false; } };
-  for (const raw of lines) {
-    const line = raw.trim();
-    if (!line) { flushList(); continue; }
-    if (line.startsWith("## ")) { flushList(); out.push(`<h2 class="text-2xl font-bold mt-8 mb-3">${line.slice(3)}</h2>`); continue; }
-    if (line.startsWith("# ")) { flushList(); out.push(`<h2 class="text-2xl font-bold mt-8 mb-3">${line.slice(2)}</h2>`); continue; }
-    if (line.startsWith("- ") || line.startsWith("* ")) {
-      if (!inList) { out.push('<ul class="list-disc pl-6 space-y-1 my-4">'); inList = true; }
-      out.push(`<li>${line.slice(2).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</li>`);
-      continue;
-    }
-    flushList();
-    out.push(`<p>${line.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</p>`);
-  }
-  flushList();
-  return out.join("\n");
-}
 
 // Split rendered HTML after the second paragraph so a callout can sit between.
 function splitAfterTwoParagraphs(html: string): [string, string] {
@@ -188,7 +156,7 @@ const BlogPost = () => {
               />
             )}
             {(() => {
-              const [first, rest] = splitAfterTwoParagraphs(renderMarkdown(dbPost.content));
+              const [first, rest] = splitAfterTwoParagraphs(renderBlogContent(dbPost.content));
               return (
                 <>
                   <div className="prose-content space-y-4 text-lg text-foreground/90 leading-relaxed" dangerouslySetInnerHTML={{ __html: first }} />
