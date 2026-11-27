@@ -64,7 +64,8 @@ const LOCAL_BUSINESS_JSONLD = `{
     {"@type":"City","name":"Doncaster"},{"@type":"City","name":"Templestowe"},{"@type":"City","name":"Bulleen"},{"@type":"City","name":"Donvale"},{"@type":"City","name":"Park Orchards"},{"@type":"City","name":"Warrandyte"},
     {"@type":"City","name":"Croydon"},{"@type":"City","name":"Bayswater"},{"@type":"City","name":"Boronia"},{"@type":"City","name":"Wantirna"},{"@type":"City","name":"Knoxfield"},{"@type":"City","name":"Rowville"},
     {"@type":"City","name":"Ferntree Gully"},{"@type":"City","name":"Scoresby"},{"@type":"City","name":"Mulgrave"},{"@type":"City","name":"Notting Hill"},{"@type":"City","name":"Clayton"},{"@type":"City","name":"Oakleigh"},
-    {"@type":"City","name":"Chadstone"},{"@type":"City","name":"Ashburton"},{"@type":"City","name":"Ashwood"},{"@type":"City","name":"Carnegie"},{"@type":"City","name":"Murrumbeena"},{"@type":"City","name":"Hughesdale"}
+    {"@type":"City","name":"Chadstone"},{"@type":"City","name":"Ashburton"},{"@type":"City","name":"Ashwood"},{"@type":"City","name":"Carnegie"},{"@type":"City","name":"Murrumbeena"},{"@type":"City","name":"Hughesdale"},
+    {"@type":"City","name":"Springvale"},{"@type":"City","name":"Beaconsfield"},{"@type":"City","name":"Koo Wee Rup"},{"@type":"City","name":"Emerald"},{"@type":"City","name":"Bunyip"}
   ],
   "knowsAbout": ["plumber near me","emergency plumber","24 hour plumber","blocked drains","burst pipes","gas plumbing","hot water systems","leak detection","drain relining","CCTV drain inspection"],
   "hasOfferCatalog": {

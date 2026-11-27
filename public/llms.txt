@@ -1,8 +1,8 @@
 # J.O. Plumbing
 
-> Licensed Melbourne plumbers providing 24/7 emergency plumbing, blocked drains, gas fitting, leak detection and hot water services across Melbourne's eastern suburbs and south-east Melbourne (Casey and Cardinia areas).
+> Licensed Melbourne plumbers providing 24/7 emergency plumbing, blocked drains, gas fitting, leak detection and hot water services across Melbourne's eastern suburbs and south-east Melbourne.
 
-J.O. Plumbing is a Melbourne-based plumbing business covering 42 suburbs across the eastern suburbs (Boroondara, Whitehorse, Manningham, Maroondah, Knox, Monash and the Whitehorse–Frankston corridor), plus south-east Melbourne in the Casey and Cardinia areas (Berwick, Cranbourne, Clyde, Clyde North, Officer, Hampton Park, Narre Warren and Pakenham). We handle blocked drains, CCTV drain inspections, drain relining, burst pipes, leak detection, gas repairs and installations, leaking taps and toilets, and 24/7 emergency callouts. Pricing is quoted in writing before work starts: $55 weekday call-out, $185 weekend call-out (Sat & Sun 7am-5pm), $275 after-hours call-out.
+J.O. Plumbing is a Melbourne-based plumbing business covering 42 suburbs across the eastern suburbs (Boroondara, Whitehorse, Manningham, Maroondah, Knox, Monash and the Whitehorse–Frankston corridor), plus south-east Melbourne (Berwick, Cranbourne, Clyde, Clyde North, Officer, Hampton Park, Narre Warren, Pakenham, Springvale, Beaconsfield, Koo Wee Rup, Emerald and Bunyip). We handle blocked drains, CCTV drain inspections, drain relining, burst pipes, leak detection, gas repairs and installations, leaking taps and toilets, and 24/7 emergency callouts. Pricing is quoted in writing before work starts: $55 weekday call-out, $185 weekend call-out (Sat & Sun 7am-5pm), $275 after-hours call-out.
 
 ## Pages
 
@@ -10,7 +10,7 @@ J.O. Plumbing is a Melbourne-based plumbing business covering 42 suburbs across 
 - [About](/about): About the business, licensing (Victorian Building Authority), and service approach.
 - [Services](/services): Full list of plumbing services offered.
 - [Pricing](/pricing): Pricing guide and how quotes work.
-- [Service Areas](/areas): All 42 Melbourne eastern suburbs we service, plus south-east Melbourne (Casey and Cardinia).
+- [Service Areas](/areas): All 42 Melbourne eastern suburbs we service, plus south-east Melbourne.
 - [Reviews](/reviews): Customer reviews and testimonials.
 - [Learning Centre](/learning-centre): Plumbing tips, guides and cost articles.
 - [Get an Estimate](/estimate): Request a free job estimate.
@@ -41,6 +41,11 @@ J.O. Plumbing is a Melbourne-based plumbing business covering 42 suburbs across 
 - [Plumber Hampton Park](/areas/hampton-park): Hampton Park plumber (City of Casey) for gas repairs, burst pipes and blocked drains, with 24/7 emergency service.
 - [Plumber Narre Warren](/areas/narre-warren): Plumber in Narre Warren (City of Casey) for drain relining, CCTV drain inspections and blocked drains.
 - [Plumber Pakenham](/areas/pakenham): Pakenham plumber (Cardinia Shire) with clear call-out fees, written fixed-price quotes and same-day standard jobs.
+- [Plumber Springvale](/areas/springvale): Springvale plumber on call 24/7 for plumbing emergencies, with same-day standard jobs and a written fixed-price quote first.
+- [Plumber Beaconsfield](/areas/beaconsfield): Plumber in Beaconsfield for CCTV drain inspections, blocked drains and repairs, with a fixed price in writing before work starts.
+- [Plumber Koo Wee Rup](/areas/koo-wee-rup): Koo Wee Rup plumber for blocked drains, taps, toilets, leaks and gas, with same-day service for standard jobs.
+- [Plumber Emerald](/areas/emerald): Plumber in Emerald for gas repairs, gas installations and household plumbing, with the fixed price in writing up front.
+- [Plumber Bunyip](/areas/bunyip): Bunyip plumber for burst pipes, leak detection and leaking fixtures, with 24/7 emergency service.
 
 ## Optional
 

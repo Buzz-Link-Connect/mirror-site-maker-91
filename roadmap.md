@@ -7,3 +7,4 @@
 - [x] Show featured images or a branded logo fallback on blog list cards and verify them.
 - [x] Replace only the 14 specified blog images, preserve all other post fields, and verify featured/share/Article images.
 - [x] Publish requested for the verified image updates; listed all 14 image assignments.- [x] Add the 14 eastern-suburb blog posts from the second posts file, list them in the sitemap and verify each page.
+- [x] Add 5 south-east suburb pages (Springvale, Beaconsfield, Koo Wee Rup, Emerald, Bunyip), rename the group to South-East Melbourne and update sitemap, llms files and service area lists.

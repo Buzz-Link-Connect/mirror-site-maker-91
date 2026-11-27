@@ -3,8 +3,8 @@ import { SE_SUBURBS, SE_SUBURB_META, seSuburbBySlug, seSuburbTitle } from "./sou
 import { SUBURBS } from "./site";
 
 describe("south-east suburb pages", () => {
-  it("has the 8 requested slugs and rejects others", () => {
-    const slugs = ["berwick", "cranbourne", "clyde", "clyde-north", "officer", "hampton-park", "narre-warren", "pakenham"];
+  it("has the 13 requested slugs and rejects others", () => {
+    const slugs = ["berwick", "cranbourne", "clyde", "clyde-north", "officer", "hampton-park", "narre-warren", "pakenham", "springvale", "beaconsfield", "koo-wee-rup", "emerald", "bunyip"];
     expect(slugs.map((s) => seSuburbBySlug(s))).toEqual([...SE_SUBURBS]);
     expect(seSuburbBySlug("dandenong")).toBeUndefined();
     expect(SUBURBS).toHaveLength(42);
@@ -12,7 +12,7 @@ describe("south-east suburb pages", () => {
 
   it("gives each suburb a unique title, a unique description under 155 chars and 3 FAQs", () => {
     const descs = SE_SUBURBS.map((s) => SE_SUBURB_META[s]!.description);
-    expect(new Set(descs).size).toBe(8);
+    expect(new Set(descs).size).toBe(13);
     for (const s of SE_SUBURBS) {
       const m = SE_SUBURB_META[s]!;
       expect(m.description.length).toBeLessThan(155);

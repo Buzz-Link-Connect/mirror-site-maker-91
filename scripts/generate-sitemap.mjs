@@ -65,6 +65,7 @@ if (suburbNames.length === 0) {
 const southEastSuburbs = [
   "berwick", "cranbourne", "clyde", "clyde-north",
   "officer", "hampton-park", "narre-warren", "pakenham",
+  "springvale", "beaconsfield", "koo-wee-rup", "emerald", "bunyip",
 ];
 
 // Page-specific dates: when the page was created or its content last changed.

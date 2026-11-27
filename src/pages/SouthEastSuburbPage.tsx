@@ -24,7 +24,7 @@ import { SE_REGION, SE_SUBURBS, SE_SUBURB_META, SE_CALL_OUT_FEES, seSuburbTitle 
 const AREA = "south-east Melbourne";
 
 /**
- * Suburb page for the south-east Melbourne suburbs (Casey and Cardinia).
+ * Suburb page for the south-east Melbourne suburbs.
  * Same layout and styling as SuburbPage, but the copy uses business facts
  * only — see the content rule in src/lib/southEastSuburbs.ts.
  */
@@ -108,7 +108,7 @@ const SouthEastSuburbPage = ({ suburb }: { suburb: (typeof SE_SUBURBS)[number] }
           <div>
             <div className="inline-flex items-center gap-2 bg-primary-foreground/10 backdrop-blur px-3 py-1.5 rounded-full text-xs font-medium text-primary-foreground/90 mb-5 border border-primary-foreground/15">
               <MapPin className="h-3.5 w-3.5 text-accent-bright" />
-              <span>{suburb}, VIC · {meta.council}</span>
+              <span>{suburb}, VIC{meta.council ? ` · ${meta.council}` : ""}</span>
             </div>
             <h1 className="text-primary-foreground mb-5">Plumber {suburb}</h1>
             <p className="text-lg text-primary-foreground/85 mb-6 max-w-xl">{meta.intro}</p>
@@ -248,7 +248,9 @@ const SouthEastSuburbPage = ({ suburb }: { suburb: (typeof SE_SUBURBS)[number] }
                     <Link to={`/areas/${slugify(s)}`} className="hover:text-accent transition-colors">
                       {suburbAnchor(s, suburb, "body")}
                     </Link>
-                    <span aria-hidden="true"> — {SE_SUBURB_META[s]?.council}</span>
+                    {meta.council && SE_SUBURB_META[s]?.council && (
+                      <span aria-hidden="true"> — {SE_SUBURB_META[s]?.council}</span>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -323,7 +325,7 @@ const SouthEastSuburbPage = ({ suburb }: { suburb: (typeof SE_SUBURBS)[number] }
                 <MapPin className="h-4 w-4 text-accent" />
                 <p className="text-xs uppercase tracking-wider text-primary font-semibold">Service area</p>
               </div>
-              <p className="text-sm text-muted-foreground">{suburb} ({meta.council}) and nearby {AREA} suburbs.</p>
+              <p className="text-sm text-muted-foreground">{suburb}{meta.council ? ` (${meta.council})` : ""} and nearby {AREA} suburbs.</p>
             </div>
           </aside>
         </div>
@@ -375,7 +377,9 @@ const SouthEastSuburbPage = ({ suburb }: { suburb: (typeof SE_SUBURBS)[number] }
                 <Link to={`/areas/${slugify(s)}`} className="font-semibold text-primary hover:text-accent transition-colors text-sm leading-snug">
                   {suburbAnchor(s, suburb, "grid")}
                 </Link>
-                <p className="text-xs text-muted-foreground mt-1">{SE_SUBURB_META[s]?.council}</p>
+                {meta.council && SE_SUBURB_META[s]?.council && (
+                  <p className="text-xs text-muted-foreground mt-1">{SE_SUBURB_META[s]?.council}</p>
+                )}
               </div>
             ))}
           </div>
