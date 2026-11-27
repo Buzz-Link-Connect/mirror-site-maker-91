@@ -27,6 +27,7 @@ export type Database = {
           meta_title: string | null
           og_description: string | null
           og_image: string | null
+          og_image_alt: string | null
           og_title: string | null
           published_at: string
           schema_jsonld: Json | null
@@ -46,6 +47,7 @@ export type Database = {
           meta_title?: string | null
           og_description?: string | null
           og_image?: string | null
+          og_image_alt?: string | null
           og_title?: string | null
           published_at?: string
           schema_jsonld?: Json | null
@@ -65,6 +67,7 @@ export type Database = {
           meta_title?: string | null
           og_description?: string | null
           og_image?: string | null
+          og_image_alt?: string | null
           og_title?: string | null
           published_at?: string
           schema_jsonld?: Json | null

@@ -55,7 +55,7 @@ const topicForCategory = (c: string): LCTopic => {
   const k = (c || "").toLowerCase();
   if (k.includes("emergency")) return "Emergency & Urgent";
   if (k.includes("drain")) return "Blocked Drains";
-  if (k.includes("leak") || k.includes("pipe")) return "Leaks & Burst Pipes";
+  if (k.includes("leak") || k.includes("pipe") || k.includes("tap") || k.includes("toilet")) return "Leaks & Burst Pipes";
   if (k.includes("gas") || k.includes("hot water")) return "Gas & Hot Water";
   if (k.includes("cost") || k.includes("pric")) return "Cost & Pricing";
   return "Choosing a Plumber";

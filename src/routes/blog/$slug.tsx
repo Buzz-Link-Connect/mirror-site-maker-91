@@ -12,7 +12,7 @@ export const Route = createFileRoute("/blog/$slug")({
       const { supabase } = await import("@/integrations/supabase/client");
       const { data } = await supabase
         .from("blog_posts")
-        .select("slug,title,excerpt,content,category,published_at,meta_title,meta_description,og_title,og_description,og_image,canonical_url,keywords,schema_jsonld")
+        .select("slug,title,excerpt,content,category,published_at,meta_title,meta_description,og_title,og_description,og_image,og_image_alt,canonical_url,keywords,schema_jsonld")
         .eq("slug", params.slug)
         .eq("status", "published")
         .maybeSingle();

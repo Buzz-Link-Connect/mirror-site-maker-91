@@ -75,6 +75,20 @@ const LASTMOD = Object.fromEntries(southEastSuburbs.map((s) => [`/areas/${s}`, "
 // followed by the 4 built-in posts in src/lib/blogPosts.ts (date). Add a line
 // here when a new post is published.
 const blogPostDates = [
+  ["emergency-plumber-pakenham-what-to-do-before-we-arrive", "2026-11-27"],
+  ["hot-water-system-repair-pakenham-guide", "2026-11-27"],
+  ["blocked-drains-pakenham-causes-diy-fixes", "2026-11-27"],
+  ["gas-leak-warning-signs-gas-fitting-victoria", "2026-11-27"],
+  ["leaking-taps-toilets-small-drip-expensive-problem", "2026-11-27"],
+  ["plumber-cost-pakenham-pricing-factors", "2026-11-27"],
+  ["blocked-drains-berwick", "2026-11-27"],
+  ["emergency-plumber-cranbourne", "2026-11-27"],
+  ["hot-water-systems-clyde", "2026-11-27"],
+  ["gas-fitting-clyde-north", "2026-11-27"],
+  ["leaking-taps-toilets-officer", "2026-11-27"],
+  ["burst-pipes-leak-detection-hampton-park", "2026-11-27"],
+  ["drain-relining-cctv-inspections-narre-warren", "2026-11-27"],
+  ["plumber-cost-quotes-pakenham", "2026-11-27"],
   ["3-ways-to-block-a-bathtub-drain-without-using-a-plug", "2026-10-14"],
   ["cracked-pipes-signs-causes-repairs-melbourne", "2026-10-14"],
   ["smelly-bathroom-drain-causes-fixes", "2026-10-14"],

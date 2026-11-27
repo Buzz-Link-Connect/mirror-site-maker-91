@@ -68,13 +68,24 @@ type DbPost = {
   og_title: string | null;
   og_description: string | null;
   og_image: string | null;
+  og_image_alt: string | null;
   canonical_url: string | null;
   keywords: string[] | null;
   schema_jsonld: Record<string, unknown> | null;
 };
 
+// Posts stored as HTML (h2, h3, p, ul, li only) are used as written; the
+// classes below only give them the same look as markdown posts.
+function styleHtml(html: string) {
+  return html
+    .replace(/<h2>/g, '<h2 class="text-2xl font-bold mt-8 mb-3">')
+    .replace(/<h3>/g, '<h3 class="text-xl font-bold mt-6 mb-2">')
+    .replace(/<ul>/g, '<ul class="list-disc pl-6 space-y-1 my-4">');
+}
+
 // Lightweight markdown → HTML for headings, bold, lists, paragraphs
 function renderMarkdown(md: string) {
+  if (md.trimStart().startsWith("<")) return styleHtml(md);
   const lines = md.split("\n");
   const out: string[] = [];
   let inList = false;
@@ -166,6 +177,16 @@ const BlogPost = () => {
               <span className="flex items-center gap-1"><Calendar className="h-3 w-3" />{new Date(dbPost.published_at).toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" })}</span>
             </div>
             <h1 className="mb-6">{dbPost.title}</h1>
+            {dbPost.og_image && dbPost.og_image_alt && (
+              <img
+                src={dbPost.og_image}
+                alt={dbPost.og_image_alt}
+                width={1200}
+                height={670}
+                fetchPriority="high"
+                className="w-full h-auto rounded-xl mb-8"
+              />
+            )}
             {(() => {
               const [first, rest] = splitAfterTwoParagraphs(renderMarkdown(dbPost.content));
               return (
