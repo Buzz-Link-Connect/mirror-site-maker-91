@@ -43,3 +43,23 @@ export const SUBURBS = [
   "Ferntree Gully","Scoresby","Mulgrave","Notting Hill","Clayton","Oakleigh",
   "Chadstone","Ashburton","Ashwood","Carnegie","Murrumbeena","Hughesdale",
 ];
+
+// South-east Melbourne suburbs with their own /areas pages. Kept separate from
+// SUBURBS so the 42 eastern-suburb pages and blog link rotation are unaffected.
+export const SE_REGION = "South-East Melbourne";
+
+export const SE_SUBURBS = [
+  "Berwick",
+  "Cranbourne",
+  "Clyde",
+  "Clyde North",
+  "Officer",
+  "Hampton Park",
+  "Narre Warren",
+  "Pakenham",
+  "Springvale",
+  "Beaconsfield",
+  "Koo Wee Rup",
+  "Emerald",
+  "Bunyip",
+] as const;

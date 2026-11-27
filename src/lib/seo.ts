@@ -1,4 +1,4 @@
-import { SITE, SUBURBS } from "./site";
+import { SITE, SUBURBS, SE_SUBURBS } from "./site";
 
 // ---------- Reviews ----------
 // Rating + Review markup is emitted ONLY on pages that visibly show those
@@ -53,7 +53,7 @@ export const localBusinessSchema = {
   },
   areaServed: [
     { "@type": "AdministrativeArea", name: SITE.region },
-    ...SUBURBS.map((s) => ({
+    ...[...SUBURBS, ...SE_SUBURBS].map((s) => ({
       "@type": "City",
       name: s,
       containedInPlace: { "@type": "AdministrativeArea", name: SITE.state, "address": { "@type": "PostalAddress", addressCountry: "AU" } },

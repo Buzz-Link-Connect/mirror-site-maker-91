@@ -5,6 +5,7 @@
 - Blog posts emit Article + BreadcrumbList through `articleSchema`/`breadcrumbSchema`; service and suburb pages emit BreadcrumbList. Why: keeps structured data consistent across page types.
 - Titles and meta descriptions are never truncated in code; pick a template that fits or store a shorter value (blog: `meta_title`/`meta_description` rows). Why: cut-off text reads badly in search results.
 - Unknown URLs must end in `notFound()` (real 404), except unknown `/blog/{slug}`, which 301s to `/learning-centre`. Why: avoids soft 404s while keeping old backlink value.
+- The south-east suburb name list (`SE_SUBURBS`, `SE_REGION`) is defined once in `src/lib/site.ts`; the business `areaServed`, footer and area lists all read it. Why: one edit keeps every suburb list and the structured data in step.
 - South-east suburbs live in `src/lib/southEastSuburbs.ts` and render through `SouthEastSuburbPage`, separate from `SUBURBS`/`SUBURB_META`. Why: adding them to `SUBURBS` would change existing suburb pages and blog link rotation.
 - Sitemap `<lastmod>` comes only from the page-specific `LASTMOD` map in `scripts/generate-sitemap.mjs`, never the build date. Why: build-date lastmod is meaningless to crawlers.
 - Every link to the Plumbing Tips blog (plumbertips subdomain) is built from `src/lib/plumbingTips.ts` and rendered by `src/components/PlumbingTipsLinks.tsx` as a plain same-tab `<a>` with no `rel`/`target`. Why: exact article addresses get swapped in from one place, and the links must pass SEO value.

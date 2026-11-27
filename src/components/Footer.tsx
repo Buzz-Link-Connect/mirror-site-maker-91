@@ -1,11 +1,8 @@
 import { Link } from "@/lib/router-compat";
 import { Mail, MapPin, Clock, Phone } from "lucide-react";
-import { SITE, SERVICES, SUBURBS } from "@/lib/site";
+import { SITE, SERVICES, SUBURBS, SE_REGION, SE_SUBURBS } from "@/lib/site";
 import { slugify } from "@/lib/slug";
 import { TIPS_BLOG_URL, TIPS_BLOG_TITLE } from "@/lib/plumbingTips";
-
-// South-east suburb pages also linked from the footer list.
-const FOOTER_SOUTH_EAST = ["Springvale", "Beaconsfield", "Koo Wee Rup", "Emerald", "Bunyip"];
 
 export const Footer = () => (
   <footer className="bg-primary text-primary-foreground mt-16 pb-20 lg:pb-0">
@@ -32,7 +29,13 @@ export const Footer = () => (
       <div>
         <h4 className="text-primary-foreground text-sm font-semibold uppercase tracking-wider mb-3">Service Areas</h4>
         <ul className="grid grid-cols-2 gap-x-3 gap-y-1 text-sm text-primary-foreground/80">
-          {[...SUBURBS.slice(0, 12), ...FOOTER_SOUTH_EAST].map((s) => (
+          {SUBURBS.slice(0, 12).map((s) => (
+            <li key={s}><Link to={`/areas/${slugify(s)}`} className="hover:text-accent-bright">{s}</Link></li>
+          ))}
+        </ul>
+        <h4 className="text-primary-foreground text-sm font-semibold uppercase tracking-wider mt-5 mb-3">{SE_REGION}</h4>
+        <ul className="grid grid-cols-2 gap-x-3 gap-y-1 text-sm text-primary-foreground/80">
+          {SE_SUBURBS.map((s) => (
             <li key={s}><Link to={`/areas/${slugify(s)}`} className="hover:text-accent-bright">{s}</Link></li>
           ))}
         </ul>

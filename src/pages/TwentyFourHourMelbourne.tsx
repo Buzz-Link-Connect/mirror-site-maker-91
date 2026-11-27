@@ -64,7 +64,7 @@ const TwentyFourHourMelbourne = () => {
     name: "24 Hour Plumber Melbourne",
     serviceType: "24/7 Emergency Plumbing",
     provider: { "@id": `${SITE.url}/#business` },
-    areaServed: SUBURBS.map((s) => ({ "@type": "City", name: s })),
+    areaServed: [...SUBURBS, ...SE_SUBURBS].map((s) => ({ "@type": "City", name: s })),
     url: `${SITE.url}/24-hour-plumber-melbourne`,
     hoursAvailable: {
       "@type": "OpeningHoursSpecification",

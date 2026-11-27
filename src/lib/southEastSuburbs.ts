@@ -4,25 +4,9 @@
 // insured, written fixed-price quote before work starts, same-day service for
 // standard jobs, 24/7 emergency service, the site phone number and the
 // call-out fee table. No landmarks, local claims, reviews or statistics.
-import { SITE } from "./site";
+import { SITE, SE_REGION, SE_SUBURBS } from "./site";
 
-export const SE_REGION = "South-East Melbourne";
-
-export const SE_SUBURBS = [
-  "Berwick",
-  "Cranbourne",
-  "Clyde",
-  "Clyde North",
-  "Officer",
-  "Hampton Park",
-  "Narre Warren",
-  "Pakenham",
-  "Springvale",
-  "Beaconsfield",
-  "Koo Wee Rup",
-  "Emerald",
-  "Bunyip",
-] as const;
+export { SE_REGION, SE_SUBURBS };
 
 export type SeSuburbMeta = {
   name: string;

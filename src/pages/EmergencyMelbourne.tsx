@@ -82,7 +82,7 @@ const EmergencyMelbourne = () => {
     name: "24/7 Emergency Plumber Melbourne",
     serviceType: "Emergency Plumbing",
     provider: { "@id": `${SITE.url}/#business` },
-    areaServed: SUBURBS.map((s) => ({ "@type": "City", name: s })),
+    areaServed: [...SUBURBS, ...SE_SUBURBS].map((s) => ({ "@type": "City", name: s })),
     url: `${SITE.url}/emergency-plumber-melbourne`,
   };
 
