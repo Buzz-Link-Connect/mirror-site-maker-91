@@ -20,10 +20,14 @@ export const COMMON = [
   { job: "Drain relining (no-dig)", price: "$2,500 – $8,000", note: "Per section · vs $6,000–$15,000+ for excavation · VIC average" },
 ];
 
-// The four jobs shown in the "Plumbing prices in {Suburb}" section.
+// The jobs shown in the "Plumbing prices in {Suburb}" section — the only
+// price list on a suburb page.
 const SUBURB_JOBS = [
   "Blocked drain (standard)",
+  "Drain jetting + CCTV",
   "Hot water service repair",
+  "Hot water unit replacement",
+  "Toilet suite replacement",
   "Leak detection (non-invasive)",
   "Burst pipe repair",
 ];

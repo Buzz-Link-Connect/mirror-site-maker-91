@@ -197,7 +197,7 @@ export const LeakDetection = () => (
     ]}
     faqs={[
       { q: "Do you have to break tiles or walls to find a leak?", a: "Not to find it — thermal imaging and acoustic detection are non-invasive. Repair access depends on where the leak ends up, and we'll always show you the smallest possible cut before opening anything." },
-      { q: "How much does professional leak detection cost in Melbourne?", a: "Detection typically runs $330–$650 depending on the size of the property and whether it's a hot, cold, gas or under-slab leak. Repair is quoted separately once the leak is located." },
+      { q: "How much does professional leak detection cost in Melbourne?", a: "Detection typically runs $330–$660 depending on the size of the property and whether it's a hot, cold, gas or under-slab leak. Repair is quoted separately once the leak is located." },
       { q: "Will my insurer pay for the detection?", a: "Many home policies cover the cost of finding a leak (not just repairing it) when a claim is involved. We provide an itemised report you can submit to your insurer." },
       { q: "How do plumbers find a hidden water leak?", a: "We use thermal imaging cameras to spot warm water behind walls and under tiles, acoustic listening gear to hear leaks under slabs, and pressure-loss testing on hot, cold and gas lines." },
       { q: "Can you find a leak under a concrete slab?", a: "Yes. Acoustic ground microphones pinpoint slab leaks to within centimetres, so repair access can be kept as small as possible." },

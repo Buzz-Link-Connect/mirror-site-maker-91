@@ -351,7 +351,7 @@ const SuburbPage = () => {
               </ul>
             </article>
 
-            <div>
+            <div id="prices" className="scroll-mt-24">
               <h2 className="mb-2">Plumbing prices in {suburb}</h2>
               <p className="text-muted-foreground mb-4">
                 Our call-out fees are the same in {suburb} as everywhere else we work — there are no travel surcharges by suburb.

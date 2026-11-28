@@ -20,39 +20,6 @@ export const SuburbAiBlock = ({
 }) => {
   const tel = `tel:${SITE.phone.replace(/\s/g, "")}`;
 
-  const commonJobs = [
-    {
-      job: "Blocked drain (jet & camera)",
-      typical: "$380 – $650",
-      time: "1 – 2 hrs",
-    },
-    {
-      job: "Burst pipe — accessible repair",
-      typical: "$280 – $520",
-      time: "1 – 2 hrs",
-    },
-    {
-      job: "Gas hot water unit swap (storage)",
-      typical: "$1,800 – $2,800",
-      time: "Half day",
-    },
-    {
-      job: "Toilet suite replacement (like-for-like)",
-      typical: "$450 – $650",
-      time: "1 – 2 hrs",
-    },
-    {
-      job: "Tap or mixer replacement",
-      typical: "$220 – $320",
-      time: "30 – 60 min",
-    },
-    {
-      job: "Leak detection (thermal + acoustic)",
-      typical: "$380 – $620",
-      time: "1 – 2 hrs",
-    },
-  ];
-
   return (
     <section className="section bg-muted/30">
       <div className="container-prose space-y-14">
@@ -91,28 +58,12 @@ export const SuburbAiBlock = ({
             fixed-price quote in writing before any work starts. No vague hourly
             estimates that balloon on-site.
           </p>
-          <div className="overflow-x-auto rounded-lg border bg-card">
-            <table className="w-full text-sm">
-              <thead className="bg-secondary text-primary">
-                <tr>
-                  <th className="text-left p-3 font-semibold">Common job</th>
-                  <th className="text-left p-3 font-semibold">Typical {suburb} price</th>
-                  <th className="text-left p-3 font-semibold">Time on site</th>
-                </tr>
-              </thead>
-              <tbody>
-                {commonJobs.map((j) => (
-                  <tr key={j.job} className="border-t border-border">
-                    <td className="p-3 text-foreground">{j.job}</td>
-                    <td className="p-3 text-foreground font-medium">{j.typical}</td>
-                    <td className="p-3 text-muted-foreground">{j.time}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
           <p className="text-sm text-muted-foreground mt-3">
-            Median Melbourne metro prices for 2026, inc GST. Full breakdown:{" "}
+            Estimate ranges for common jobs are in the{" "}
+            <a href="#prices" className="text-accent underline-offset-4 hover:underline">
+              {suburb} price list
+            </a>{" "}
+            above. Full breakdown:{" "}
             <Link
               to="/blog/plumber-cost-melbourne-callout-hourly-after-hours"
               className="text-accent underline-offset-4 hover:underline"
