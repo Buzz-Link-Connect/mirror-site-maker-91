@@ -13,3 +13,4 @@
 - Alt text for the six shared blog featured pictures is defined only in `src/lib/blogImageAlt.ts`; build `og_image_alt` with `blogImageAlt(image, suburb)` when adding posts. Why: alt text must describe the picture, consistently, not summarise the post.
 - Estimate job price ranges live only in `src/lib/pricing.ts` (`COMMON`); the pricing page and suburb pages read it. Why: one figure per job, so pages never show different prices.
 - Analytics events go through `window.dataLayer` (`src/lib/analytics.ts`) to GTM only; no direct gtag.js / GA4 config tag in code. Why: a second direct GA4 tag double-counted traffic.
+- Search Atlas (OTTO) scripts and its robots.txt block were removed at the owner's request; never re-add them. Why: the owner does not want Search Atlas on the site.

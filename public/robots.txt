@@ -6,10 +6,6 @@ Allow: /
 Disallow: /internal/
 Disallow: /blog-admin
 
-# Search Atlas / BuzzLink crawlers
-User-agent: SearchAtlas
-Allow: /
-
 User-agent: Googlebot
 Allow: /
 

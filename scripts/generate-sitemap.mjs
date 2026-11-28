@@ -197,10 +197,6 @@ const robots =
   `Disallow: /internal/\n` +
   `Disallow: /blog-admin\n` +
   `\n` +
-  `# Search Atlas / BuzzLink crawlers\n` +
-  `User-agent: SearchAtlas\n` +
-  `Allow: /\n` +
-  `\n` +
   `User-agent: Googlebot\n` +
   `Allow: /\n` +
   `\n` +
