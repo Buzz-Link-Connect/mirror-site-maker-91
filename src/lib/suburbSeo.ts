@@ -18,9 +18,6 @@ export type SuburbSeo = {
   primaryKeyword: string;
 };
 
-const clamp = (s: string, max: number) =>
-  s.length <= max ? s : s.slice(0, max - 1).trimEnd() + "…";
-
 // Stable hash so each suburb consistently picks the same template variant.
 const pickIndex = (key: string, length: number) => {
   let h = 0;
@@ -34,24 +31,27 @@ export function buildSuburbSeo(suburb: string, meta: SuburbMeta): SuburbSeo {
   const pc = meta.postcode;
   const region = meta.region;
 
-  // Title templates — primary keyword always appears first.
+  const phone = SITE.phoneDisplay;
+
+  // Title templates — primary keyword always appears first, each with a
+  // trust or price hook.
   const titleTemplates = [
-    `${primaryKeyword} ${pc} | 24/7 Local Plumbing | ${brand}`,
-    `${primaryKeyword} | Same-Day ${region} Plumbing | ${brand}`,
-    `${primaryKeyword} ${pc} — Licensed Local Plumbers | ${brand}`,
-    `${primaryKeyword} | Emergency & Fixed-Price | ${brand}`,
-    `${primaryKeyword} ${pc} | Trusted ${region} Plumber | ${brand}`,
+    `${primaryKeyword} | 4.9★ Rated, 24/7 | ${brand}`,
+    `${primaryKeyword} ${pc} | $55 Call-Out | ${brand}`,
+    `${primaryKeyword} | 4.9★, 330+ Reviews | ${brand}`,
+    `${primaryKeyword} ${pc} | 24/7, Fixed Quotes | ${brand}`,
+    `${primaryKeyword} | $55 Call-Out, 24/7 | ${brand}`,
   ];
 
-  // Description templates — each weaves in unique suburb metadata
-  // (problem, housing, landmark) so the meta description stays distinct
-  // across every page.
+  // Description templates — each carries a concrete trust or price hook and
+  // weaves in unique suburb metadata (problem, housing, landmark, postcode,
+  // region) so the meta description stays distinct across every page.
   const descTemplates = [
-    `Local ${suburb} ${pc} plumbers fixing ${meta.problem} in ${meta.housing}. 24/7 emergency, fixed-price quotes, ${SITE.phoneDisplay}.`,
-    `Need a plumber in ${suburb}? Same-day help with ${meta.problem} near ${meta.landmark}. Licensed VBA team, upfront pricing — ${SITE.phoneDisplay}.`,
-    `${brand} services ${suburb} ${pc} every day — ${meta.problem}, hot water, gas & drains. Fixed prices, no after-hours surcharge.`,
-    `Plumbing in ${suburb} ${pc}: blocked drains, burst pipes, hot water & gas. Local ${region} team, fixed-price quotes before any work.`,
-    `Trusted ${suburb} plumber for ${meta.problem} in ${meta.housing}. 24/7 across ${region}, workmanship guaranteed. Call ${SITE.phoneDisplay}.`,
+    `Plumber in ${suburb} ${pc} for ${meta.problem}. 4.9★ from 330+ Google reviews, 24/7 emergency. Call ${phone}.`,
+    `${suburb} plumber near ${meta.landmark}: $55 weekday call-out (credited if you go ahead), fixed written quote before work starts. ${phone}.`,
+    `Licensed VBA plumbers in ${suburb} ${pc} for ${meta.housing}. $55 weekday call-out, fixed written quote before work starts. ${phone}.`,
+    `Local ${region} plumbers in ${suburb} ${pc}. 4.9★ from 330+ Google reviews, $55 weekday call-out (credited if you go ahead). Call ${phone}.`,
+    `${suburb} plumber for ${meta.housing} near ${meta.landmark}. Licensed VBA plumbers, 24/7 emergency, $55 weekday call-out. ${phone}.`,
   ];
 
   const tIdx = pickIndex(suburb, titleTemplates.length);
@@ -68,7 +68,7 @@ export function buildSuburbSeo(suburb: string, meta: SuburbMeta): SuburbSeo {
   const orderedDesc = [...descTemplates.slice(dIdx), ...descTemplates.slice(0, dIdx)];
   const description =
     orderedDesc.find((d) => d.length < 155) ??
-    clamp(`Local plumber in ${suburb} ${pc}. 24/7 emergency response and fixed-price quotes. Call ${SITE.phoneDisplay}.`, 154);
+    `Plumber in ${suburb} ${pc}. 4.9★ from 330+ Google reviews, 24/7 emergency, fixed written quote before work starts. Call ${phone}.`;
 
   const keywords = [
     primaryKeyword.toLowerCase(),

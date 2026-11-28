@@ -388,4 +388,4 @@ export const SE_SUBURB_META: Record<string, SeSuburbMeta> = {
 export const seSuburbBySlug = (slug: string | undefined) =>
   SE_SUBURBS.find((s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-") === slug);
 
-export const seSuburbTitle = (suburb: string) => `Plumber ${suburb} | ${SITE.shortName}`;
+export const seSuburbTitle = (suburb: string) => `Plumber ${suburb} | ${SITE.callOutWeekdayDisplay} Call-Out, 24/7 | ${SITE.shortName}`;

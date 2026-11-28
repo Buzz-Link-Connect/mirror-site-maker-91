@@ -76,6 +76,8 @@ const LASTMOD = Object.fromEntries(southEastSuburbs.map((s) => [`/areas/${s}`, "
 // followed by the 4 built-in posts in src/lib/blogPosts.ts (date). Add a line
 // here when a new post is published.
 const blogPostDates = [
+  ["leak-detection-cost-melbourne", "2026-11-28"],
+  ["burst-pipe-repair-cost-melbourne", "2026-11-28"],
   ["blocked-drains-forest-hill", "2026-11-27"],
   ["emergency-plumber-box-hill", "2026-11-27"],
   ["hot-water-systems-blackburn", "2026-11-27"],

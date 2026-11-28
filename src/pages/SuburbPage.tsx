@@ -24,6 +24,7 @@ import { faqSchema } from "@/lib/seo";
 import { buildSuburbSeo } from "@/lib/suburbSeo";
 import { suburbAnchor } from "@/lib/suburbLinks";
 import { SUBURB_GEO } from "@/lib/suburbGeo";
+import { SUBURB_PRICE_JOBS } from "@/lib/pricing";
 
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
@@ -220,6 +221,9 @@ const SuburbPage = () => {
             <p className="text-lg text-primary-foreground/85 mb-6 max-w-xl">
               {meta.intro}
             </p>
+            <p className="text-sm font-medium text-primary-foreground/90 mb-6">
+              4.9★ from 330+ Google reviews · Licensed VBA plumbers · Fixed written quotes
+            </p>
 
             <div className="flex flex-wrap gap-3 mb-7">
               <Button asChild size="lg" className="bg-accent hover:bg-accent/90 shadow-[var(--shadow-cta)]">
@@ -346,6 +350,34 @@ const SuburbPage = () => {
                 ))}
               </ul>
             </article>
+
+            <div>
+              <h2 className="mb-2">Plumbing prices in {suburb}</h2>
+              <p className="text-muted-foreground mb-4">
+                Our call-out fees are the same in {suburb} as everywhere else we work — there are no travel surcharges by suburb.
+              </p>
+              <ul className="space-y-2.5 mb-5">
+                {[
+                  `${SITE.callOutWeekdayDisplay} call-out, Mon–Fri 7am–5pm — credited toward the job if you go ahead`,
+                  `${SITE.callOutWeekendDisplay} call-out, Sat–Sun 7am–5pm`,
+                  `${SITE.callOutAfterHoursDisplay} call-out, after-hours & public holidays`,
+                ].map((b) => (
+                  <li key={b} className="flex gap-2.5 text-muted-foreground"><Check className="h-5 w-5 text-success flex-shrink-0 mt-0.5" />{b}</li>
+                ))}
+              </ul>
+              <div className="bg-card rounded-xl border border-border overflow-hidden">
+                {SUBURB_PRICE_JOBS.map((c, i) => (
+                  <div key={c.job} className={`flex items-start justify-between gap-4 p-4 ${i % 2 ? "bg-secondary/40" : ""}`}>
+                    <div className="font-medium text-primary">{c.job}</div>
+                    <span className="text-accent font-semibold whitespace-nowrap">{c.price}</span>
+                  </div>
+                ))}
+              </div>
+              <p className="text-xs text-muted-foreground mt-3">
+                <strong>Estimates only.</strong> Ranges reflect the Victorian residential plumbing market average. Your price is confirmed in a fixed written quote on site, before any work starts.{" "}
+                <Link to="/pricing" className="text-accent hover:underline">See our full pricing guide</Link>.
+              </p>
+            </div>
 
             {/* Context-aware internal links to neighbouring suburb pages.
                 Short, natural anchors only (Round 4 SEO); richer context stays

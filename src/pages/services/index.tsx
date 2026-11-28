@@ -166,6 +166,11 @@ export const BurstPipes = () => (
       { q: "Will my home insurance cover the damage?", a: "Sudden burst-pipe damage is normally covered. Damage from a slow ongoing leak usually isn't. Our written report distinguishes between the two — important for your claim." },
       { q: "Can I just clamp the pipe myself until tomorrow?", a: "A pipe-repair clamp from Bunnings buys you time but not a permanent fix — and any further damage caused by a DIY repair failing can void your insurance claim." },
     ]}
+    sections={[
+      { heading: "What a burst pipe repair costs", content: (
+        <p>Your price is fixed and confirmed in writing before any work starts. For typical ranges and what changes the price, read our <Link to="/blog/burst-pipe-repair-cost-melbourne">burst pipe repair cost guide</Link>.</p>
+      ) },
+    ]}
   />
 );
 
@@ -207,7 +212,7 @@ export const LeakDetection = () => (
           <li>Warm spots on the floor (often a hot water pipe leaking under the slab)</li>
           <li>Lush green patches on the lawn while the rest is dry</li>
         </ul>
-        <p>More detail in our guides to <Link to="/blog/hidden-water-leak-signs">hidden water leak signs</Link> and the <Link to="/blog/leak-detection-warning-signs">5 warning signs of a hidden leak</Link>.</p>
+        <p>More detail in our guides to <Link to="/blog/hidden-water-leak-signs">hidden water leak signs</Link> and the <Link to="/blog/leak-detection-warning-signs">5 warning signs of a hidden leak</Link>. For pricing, read our <Link to="/blog/leak-detection-cost-melbourne">leak detection cost guide</Link>.</p>
       </>) },
       { heading: "How non-invasive leak detection works", content: (<>
         <p>Modern leak detection is non-invasive. Thermal cameras show where warm water is escaping behind walls and under tiles, and acoustic listening gear picks up the sound of water escaping from pressurised pipes. That means we don't have to smash walls or dig up floors to find the source.</p>

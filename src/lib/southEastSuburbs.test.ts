@@ -16,7 +16,8 @@ describe("south-east suburb pages", () => {
     for (const s of SE_SUBURBS) {
       const m = SE_SUBURB_META[s]!;
       expect(m.description.length).toBeLessThan(155);
-      expect(seSuburbTitle(s)).toBe(`Plumber ${s} | J.O. Plumbing`);
+      expect(seSuburbTitle(s)).toBe(`Plumber ${s} | $55 Call-Out, 24/7 | J.O. Plumbing`);
+      expect(seSuburbTitle(s).length).toBeLessThan(60);
       expect(m.faqs).toHaveLength(3);
     }
   });
